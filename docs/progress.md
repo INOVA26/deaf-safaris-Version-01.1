@@ -1,5 +1,13 @@
 # Project progress
 
+## 6 October 2026 — Free Vercel deployment
+
+- Signed into Vercel through the user's browser authorization and deployed the production site to `https://deaf-safaris-version-01-1.vercel.app/`.
+- Anonymous `Invoke-WebRequest` returned HTTP 200 for the production alias; the deployed `#place-serengeti` route rendered with the new gallery and route/distance panel. Vercel CLI printed a Deployment Protection notice, so anonymous browser access still needs a signed-out confirmation.
+- Release commits: `d2059d7` (site and destination-page updates) and `16cf7da` (deployment ignore rules). Neither is pushed to GitHub. Pre-existing staged reference/editor files remain staged and outside these two commits.
+- Vercel's deployment upload initially failed because a broad case-insensitive `Images/` exclusion also omitted `src/assets/images/`. Narrowed `.vercelignore` to exact root reference files, excluded docs/tests/staff-console assets, then redeployed successfully. A Vercel-added `.gitignore` change remains pending review/commit.
+- Next: preserve the Vercel `.gitignore` protection for `.vercel` and local environment files, update the handoff, confirm access from a signed-out browser, and obtain verified route kilometres before publishing exact distance figures.
+
 ## 6 October 2026 — Richer destination detail pages
 
 - Expanded all 11 existing destination detail pages with up to three local photos, a styled route/distance/time panel, readable highlights, planning details, and a more informative enquiry card.
@@ -7,8 +15,8 @@
 - Added regression coverage for photo counts, route-panel presence, existing Kilimanjaro facts, unknown-distance disclosures, and the formatted-km rendering branch.
 - Files: `src/components/DestinationPages.js`, `src/data/destinations.js`, `src/styles/components.css`, `tests/website.test.js`, `docs/handoff.md`, and this log.
 - `npm run check` passes; all 44 tests pass; production build succeeds. Browser review at desktop and 390px mobile showed the photo gallery, route facts, responsive sticky/stacked planning card, and no horizontal overflow. No full interaction sweep was performed.
-- No commit, push, or deployment. Existing staged and unrelated work remains preserved. Workspace diagnostics show existing shared-stylesheet compatibility warnings unrelated to the added detail styles.
-- Next: obtain verified starting points, selected routes, distance scope (one-way/return), and operator-sourced kilometre totals before replacing placeholders; complete a broader interaction review before publishing.
+- Commits and deployment status are recorded in the release entry above. Existing staged and unrelated work remains preserved. Workspace diagnostics show existing shared-stylesheet compatibility warnings unrelated to the added detail styles.
+- Next: obtain verified starting points, selected routes, distance scope (one-way/return), and operator-sourced kilometre totals before replacing placeholders; confirm anonymous production access.
 
 ## 6 October 2026 — final validation and free deployment handoff
 

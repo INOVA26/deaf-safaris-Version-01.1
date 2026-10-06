@@ -9,17 +9,17 @@ Last updated: 6 October 2026 (Africa/Dar_es_Salaam).
 - Route data needed to complete mileage: approved start/end points, route or trail, one-way vs. return distance, and the operator-verified kilometres/source for each visit. TANAPA’s fetched Kilimanjaro park overview did not provide route mileage.
 - Changed for this task: `src/components/DestinationPages.js`, `src/data/destinations.js`, `src/styles/components.css`, `tests/website.test.js`, and this handoff/progress documentation.
 - Validation: `npm run check` passes; all 44 tests pass; `npm run build` succeeds. Local browser review confirmed the destination layout at desktop and 390px mobile; no horizontal overflow was detected. The new route/km panels and photo gallery render, with mobile facts stacking cleanly. Workspace diagnostics show pre-existing CSS browser-compatibility warnings elsewhere in the large shared stylesheet; none point to the added destination rules.
-- Git/deployment: no commit, push, or deployment. Pre-existing staged and unrelated work remains preserved.
-- Next: obtain approved starting points, routes/trails, whether each distance is one-way or return, and operator-verified kilometre totals; add only confirmed figures to the destination data. Complete a broader interaction review before publishing.
+- Git/deployment: site update committed in `d2059d7`; Vercel deployment exclusions committed in `16cf7da`. Production is live at https://deaf-safaris-version-01-1.vercel.app/ and an unauthenticated HTTP request returned 200. The Vercel CLI displayed a Deployment Protection notice, so public access should be rechecked from a signed-out browser. These commits are local and have not been pushed to GitHub. Pre-existing staged and unrelated reference files remain staged and were not included.
+- Next: recheck anonymous access in a signed-out browser; obtain approved starting points, routes/trails, whether each distance is one-way or return, and operator-verified kilometre totals; add only confirmed figures to the destination data. No deployment or domain claim beyond the verified Vercel alias is implied.
 
 ## Final status — 6 October 2026
 
 - Objective: complete the visual and content work, confirm the site is stable, then publish it to a free hosting service under a simple name such as Deafsafaris before a custom domain is purchased.
 - Completed work: homepage polish and layout tuning, coffee-brown tour accent, carousel pagination cleanup, mission/vision and certificates pages, and the final validation pass.
 - Verification: `npm test` passes 44/44, `npm run check` passes, and `npm run build` succeeds.
-- Deployment status: free deployment was attempted via Vercel with the project name `deafsafaris`, but the environment is not signed in to a Vercel account. No live production URL is confirmed yet.
-- Blocking issue: external authentication is required for the publishing step; there are no remaining code-level blockers.
-- Next concrete step: complete Vercel sign-in from a browser or use a logged-in hosting account, then publish and check the live site on mobile and desktop widths.
+- Deployment status: deployed to Vercel’s Hobby/free tier at https://deaf-safaris-version-01-1.vercel.app/; unauthenticated HTTP verification returned 200, and the production destination detail route rendered in the browser. The CLI also showed a deployment-protection notice; verify from a signed-out browser before treating access as fully public.
+- Git status: release commits `d2059d7` and `16cf7da` are local and have not been pushed to GitHub. Pre-existing staged reference documents, domain CNAME and editor/agent instructions remain uncommitted.
+- Next concrete step: verify signed-out access and browser layouts; push only if requested. Precise destination kilometre values remain pending route/operator confirmation.
 
 ## GitHub commit and push — 5 October 2026
 
