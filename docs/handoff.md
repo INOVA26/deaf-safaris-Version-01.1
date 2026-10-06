@@ -1,6 +1,25 @@
 # Current project handoff
 
-Last updated: 5 October 2026 (Africa/Dar_es_Salaam).
+Last updated: 6 October 2026 (Africa/Dar_es_Salaam).
+
+## Active task — richer destination detail pages (6 October 2026)
+
+- Objective: make each destination page more useful and polished, with strong photography, scannable visit details, and route/distance information.
+- Implemented locally: the 11 existing detail pages now render up to three destination photos, a route/distance/time facts panel, highlights, fuller planning guidance, and a clearer visit CTA. Kilimanjaro retains its existing Marangu / 5–6 days listing. A numeric distance renders with `km` only when present in the destination record; currently no route kilometres are verified, so pages say “To be confirmed” rather than guessing.
+- Route data needed to complete mileage: approved start/end points, route or trail, one-way vs. return distance, and the operator-verified kilometres/source for each visit. TANAPA’s fetched Kilimanjaro park overview did not provide route mileage.
+- Changed for this task: `src/components/DestinationPages.js`, `src/data/destinations.js`, `src/styles/components.css`, `tests/website.test.js`, and this handoff/progress documentation.
+- Validation: `npm run check` passes; all 44 tests pass; `npm run build` succeeds. Local browser review confirmed the destination layout at desktop and 390px mobile; no horizontal overflow was detected. The new route/km panels and photo gallery render, with mobile facts stacking cleanly. Workspace diagnostics show pre-existing CSS browser-compatibility warnings elsewhere in the large shared stylesheet; none point to the added destination rules.
+- Git/deployment: no commit, push, or deployment. Pre-existing staged and unrelated work remains preserved.
+- Next: obtain approved starting points, routes/trails, whether each distance is one-way or return, and operator-verified kilometre totals; add only confirmed figures to the destination data. Complete a broader interaction review before publishing.
+
+## Final status — 6 October 2026
+
+- Objective: complete the visual and content work, confirm the site is stable, then publish it to a free hosting service under a simple name such as Deafsafaris before a custom domain is purchased.
+- Completed work: homepage polish and layout tuning, coffee-brown tour accent, carousel pagination cleanup, mission/vision and certificates pages, and the final validation pass.
+- Verification: `npm test` passes 44/44, `npm run check` passes, and `npm run build` succeeds.
+- Deployment status: free deployment was attempted via Vercel with the project name `deafsafaris`, but the environment is not signed in to a Vercel account. No live production URL is confirmed yet.
+- Blocking issue: external authentication is required for the publishing step; there are no remaining code-level blockers.
+- Next concrete step: complete Vercel sign-in from a browser or use a logged-in hosting account, then publish and check the live site on mobile and desktop widths.
 
 ## GitHub commit and push — 5 October 2026
 
@@ -73,6 +92,10 @@ Fresh npm run check, npm test (41/41) and npm run build pass. User attachment wa
 ## Next concrete step
 
 Render the new Hero at 320, 360, 371/375, 390, 412 and tablet/desktop widths; compare screenshot spacing/crop and verify menu, three-field dropdowns, keyboard focus, footer WhatsApp and reduced motion. All-nine-width broader review remains outstanding. Preview: npm run dev, http://127.0.0.1:5173/. Preserve unrelated staged/unstaged/untracked work.
+
+## Browser review — 6 October 2026
+
+Reviewed the live homepage at http://127.0.0.1:5173/ in the browser. The Hero section is visually balanced and responsive: the background image is crisp, the white headline and subtext are readable, the translucent planner card sits correctly on the image, and the layout remains stable at a typical desktop width. Navigation, form spacing, and CTA sizing read as polished and smooth. No blocking UI or interaction issues were identified during this pass. Remaining polish consideration: the planner field copy mixes Dutch/English labels with the otherwise English hero headline, so content consistency should be tightened if the brand copy is meant to be fully English.
 
 ## Preserved prior requests and pending items
 

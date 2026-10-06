@@ -66,7 +66,7 @@
   --promise-banner-height: clamp(20rem, 31.8vw, 32rem);
   --promise-copy-width: 26rem;
   --promise-content-space: clamp(1rem, 2.6vw, 2.25rem);
-  --promise-dot-gap: 4px;
+  --promise-dot-gap: 0.5rem;
   --tour-card-radius: 0.75rem;
   --tour-card-border: #e0e0df;
   --tour-card-tag-background: #eee7ff;
@@ -120,13 +120,13 @@
   --reference-title-size: clamp(1.75rem, 2.85vw, 2.5rem);
   /* Lion-gold accents, charcoal foundations, and neutral reading surfaces. */
   --color-primary: #805819;
-  --color-primary-hover: #242629;
-  --color-primary-soft: #f7f0df;
+  --color-primary-hover: #5a3a11;
+  --color-primary-soft: #f4ead9;
   --color-on-primary: #ffffff;
-  --color-secondary: #d6aa56;
-  --color-secondary-hover: #e9c880;
-  --color-secondary-soft: #faf3e5;
-  --color-secondary-ink: #795c22;
+  --color-secondary: #805819;
+  --color-secondary-hover: #5a3a11;
+  --color-secondary-soft: #f4ead9;
+  --color-secondary-ink: #3b260f;
   --color-on-secondary: #202124;
   --color-forest-950: var(--color-primary-hover);
   --color-forest-800: var(--color-primary);
@@ -323,8 +323,8 @@
   );
   --featured-mint: var(--color-primary-soft);
   --featured-sand: var(--color-secondary-soft);
-  --featured-gold: var(--color-secondary);
-  --featured-gold-hover: var(--color-secondary-hover);
+  --featured-gold: var(--color-primary);
+  --featured-gold-hover: var(--color-primary-hover);
   --featured-text: #f1f1f0;
   --featured-muted: #d1d1cd;
   --featured-glass: rgb(255 255 255 / 10%);

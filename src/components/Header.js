@@ -18,6 +18,8 @@ export function Header() {
             <li><a href="#traveller-destinations">National Park</a></li>
             <li><a href="#place-kilimanjaro" data-i18n="nav.kilimanjaro">Kilimanjaro</a></li>
             <li><a href="#place-culture">Cultures</a></li>
+            <li><a href="#mission-vision">Mission &amp; Vision</a></li>
+            <li><a href="#certificates">Certificates</a></li>
             <li><a href="#about">About us</a></li>
             <li><a href="#photo-gallery">Gallery</a></li>
             <li class="site-nav__mobile-action"><a class="button site-header__plan" href="#enquiries" data-i18n="nav.plan">Plan your Safari</a></li>

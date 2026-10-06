@@ -18,6 +18,8 @@ import { About } from './components/About.js';
 import { Guides } from './components/Guides.js';
 import { PhotoGallery, initPhotoGallery } from './components/PhotoGallery.js';
 import { AboutPage, initAboutPage } from './components/AboutPage.js';
+import { MissionVisionPage } from './components/MissionVisionPage.js';
+import { CertificatesPage } from './components/CertificatesPage.js';
 import { Planning, initPlanning } from './components/Planning.js';
 import { Reviews, initReviews } from './components/Reviews.js';
 import { ReviewPreview, initReviewPreview } from './components/ReviewPreview.js';
@@ -52,6 +54,8 @@ app.innerHTML = `
       ${FeaturedTrips()}
       ${SafariResults()}
       ${AboutPage()}
+      ${MissionVisionPage()}
+      ${CertificatesPage()}
       ${Planning()}
       ${PhotoGallery()}
       ${DestinationListings()}
@@ -168,6 +172,8 @@ function syncPageView() {
     'planning',
     'photo-gallery',
     'traveller-destinations',
+    'mission-vision',
+    'certificates',
     ...detailPlaces.map((place) => `place-${place.id}`),
   ];
   const extraPage = extraPages.find((id) => window.location.hash === `#${id}`);
@@ -195,6 +201,8 @@ function syncPageView() {
     planning: 'Planning your journey',
     'photo-gallery': 'Photo gallery',
     'traveller-destinations': 'Explore Tanzania',
+    'mission-vision': 'Our mission & vision',
+    certificates: 'Certificates',
   };
   const banner = document.querySelector('#page-banner');
   const showBanner = Boolean(activePage && !safariPage);

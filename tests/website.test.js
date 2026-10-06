@@ -1168,6 +1168,8 @@ test('rendered sections have unique IDs, working internal links, and labelled in
       'Guides',
       'PhotoGallery',
       'AboutPage',
+      'MissionVisionPage',
+      'CertificatesPage',
       'Planning',
       'ReviewPreview',
       'DestinationListings',
@@ -1319,7 +1321,39 @@ test('destination pages retain card identities and prices, and banners escape pa
     assert.ok(html.includes('150K / per person'));
     assert.ok(html.includes('No visit fee'));
     assert.equal(
-      html.split('The page banner is illustrative of Tanzania.').length - 1,
+      [...html.matchAll(/class="destination-page__photo/g)].length,
+      detailPlaces.reduce(
+        (count, place) => count + Math.min(place.photos?.length || 0, 3),
+        0,
+      ),
+    );
+    assert.equal(
+      [
+        ...html.matchAll(
+          /<h3 id="place-[^"]+-route-heading">Route &amp; distance<\/h3>/g,
+        ),
+      ].length,
+      detailPlaces.length,
+    );
+    assert.equal(
+      [...html.matchAll(/<dd>To be confirmed<\/dd>/g)].length,
+      detailPlaces.length,
+    );
+    assert.ok(html.includes('<dd>Marangu route</dd>'));
+    assert.ok(html.includes('<dd>5–6 days</dd>'));
+    assert.ok(html.includes('role="group" aria-label="Photographs of Serengeti"'));
+    assert.ok(html.includes('Serengeti <span>· Landscape view</span>'));
+    assert.doesNotMatch(html, /Scene 2|Scene 3/);
+    assert.ok(html.includes('No unverified kilometre estimate is shown.'));
+    const kilimanjaro = detailPlaces.find((place) => place.id === 'kilimanjaro');
+    kilimanjaro.route.distanceKm = 42;
+    try {
+      assert.ok(DestinationPages().includes('<dd>42 km</dd>'));
+    } finally {
+      kilimanjaro.route.distanceKm = null;
+    }
+    assert.equal(
+      html.split('The banner image is illustrative of Tanzania.').length - 1,
       2,
     );
     const banner = PageBanner({ title: '<script>Example</script>' });

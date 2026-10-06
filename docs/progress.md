@@ -1,5 +1,30 @@
 # Project progress
 
+## 6 October 2026 — Richer destination detail pages
+
+- Expanded all 11 existing destination detail pages with up to three local photos, a styled route/distance/time panel, readable highlights, planning details, and a more informative enquiry card.
+- Preserved existing confirmed listing details for Kilimanjaro (Marangu route, 5–6 days) and existing prices/visit-fee copy. Kilometres are data-driven and display with `km` when verified; currently they remain “To be confirmed” because no operator route-mileage records are available. No distances were inferred or fabricated.
+- Added regression coverage for photo counts, route-panel presence, existing Kilimanjaro facts, unknown-distance disclosures, and the formatted-km rendering branch.
+- Files: `src/components/DestinationPages.js`, `src/data/destinations.js`, `src/styles/components.css`, `tests/website.test.js`, `docs/handoff.md`, and this log.
+- `npm run check` passes; all 44 tests pass; production build succeeds. Browser review at desktop and 390px mobile showed the photo gallery, route facts, responsive sticky/stacked planning card, and no horizontal overflow. No full interaction sweep was performed.
+- No commit, push, or deployment. Existing staged and unrelated work remains preserved. Workspace diagnostics show existing shared-stylesheet compatibility warnings unrelated to the added detail styles.
+- Next: obtain verified starting points, selected routes, distance scope (one-way/return), and operator-sourced kilometre totals before replacing placeholders; complete a broader interaction review before publishing.
+
+## 6 October 2026 — final validation and free deployment handoff
+
+- Verified the project is in a clean, reviewed state: `npm test` passes 44/44, `npm run check` passes, and a production build succeeds.
+- Finished the homepage polish pass, added Mission & Vision and Certificates pages, and updated the shared brown tour accent and carousel controls.
+- Attempted a free Vercel deployment with the project name `deafsafaris`, but the environment is not authenticated to a Vercel account yet. The deployment step therefore remains pending user sign-in or a logged-in CLI session; no live production URL is claimed.
+- The local app remains ready for the next step: either complete Vercel sign-in in the browser and publish, or move to another free host once the account is available.
+- Current stopping point: local validation is complete; live deployment is blocked only by external authentication, not by code issues.
+
+## 6 October 2026 — Homepage browser review
+
+- Visual review completed at the local preview: http://127.0.0.1:5173/.
+- Homepage hero, translucent planner card, navigation, and spacing read as smooth and well-balanced on desktop.
+- No blocking UI defects were found during this pass.
+- Minor content consistency note: the planner labels still mix Dutch-language copy with the otherwise English hero page, which should be standardized if the site is intended to be fully English.
+
 ## 3 October 2026 — Reference-led Gallery with three automatic slides
 
 - Replaced the prior photo mosaic with the new reference composition: centered title/subtitle, resource label, tall left photo with white inset copy, middle copy above photo and right photo above copy. Three distinct themes use existing Tanzania imagery and factual copy. Omitted the reference's unapproved competition promotion.

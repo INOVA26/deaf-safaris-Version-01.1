@@ -33,6 +33,11 @@ const places = [
     id: 'kilimanjaro',
     name: 'Kilimanjaro',
     eyebrow: 'Big mountain dreams begin with a conversation.',
+    route: {
+      name: 'Marangu route',
+      duration: '5–6 days',
+      distanceKm: null,
+    },
     description:
       'Kilimanjaro rises from forested slopes to Africa’s highest summit. Share what draws you to the mountain, your experience and your communication preferences; routes, physical demands and support need individual discussion.',
     symbol: 'mountain',

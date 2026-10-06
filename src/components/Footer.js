@@ -1,12 +1,10 @@
 import logoUrl from '../assets/images/deaf-safaris-logo-512.png';
-import { PawTrail } from './PawTrail.js';
 import { ContactPrompt } from './ContactPrompt.js';
 
 export function Footer() {
   return `
     <footer class="site-footer">
       <div class="container">
-        <div class="site-footer__paw" aria-hidden="true">${PawTrail()}</div>
         <div class="site-footer__grid">
           <div class="site-footer__brand">
             <a class="reference-footer-brand" href="#home" aria-label="Deaf Safaris home"><img src="${logoUrl}" alt="Deaf Safaris" class="site-footer__logo" width="1774" height="887" loading="lazy" /></a>
@@ -16,6 +14,8 @@ export function Footer() {
             <h2>Quick Navigation</h2>
             <a href="#traveller-destinations">All Destinations</a>
             <a href="#guides">About Our Guides</a>
+            <a href="#mission-vision">Mission &amp; Vision</a>
+            <a href="#certificates">Certificates</a>
             <a href="#enquiries">Custom Itineraries</a>
             <a href="#planning">Planning Your Journey</a>
           </nav>
