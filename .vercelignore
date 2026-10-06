@@ -1,0 +1,20 @@
+# Deploy only the public website source and build inputs.
+
+/Images/2026.pdf
+/Images/Kilimanjaro_Expedition_Notice (1).docx
+/Images/Kilimanjaro_Expedition_Notice.docx
+/Images/Tanzania_Safari_Proposal.docx
+/Images/images_Logo.jpg
+release-artifacts/
+docs/
+tests/
+scripts/
+server/
+.cursor/
+AGENTS.md
+README.md
+file.jpe
+file.png
+public/CNAME
+public/staff.html
+public/staff.js
