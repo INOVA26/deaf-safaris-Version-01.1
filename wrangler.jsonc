@@ -1,6 +1,6 @@
 {
-  "name": "deaf-safari-version-01-1",
-  "compatibility_date": "2026-11-27",
+  "name": "deafsafars",
+  "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
