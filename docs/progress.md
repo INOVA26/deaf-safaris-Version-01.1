@@ -1,5 +1,15 @@
 # Project progress
 
+## 28 November 2026 — Analytics, Floating WhatsApp button, and Booking Request form
+
+- Added async Google Analytics 4 (`G-XXXXXXX`) and Microsoft Clarity (`XXXXXXX`) scripts to `index.html`, plus `src/utils/analytics.js` to fire `whatsapp_click` on WhatsApp link clicks and `booking_submit` on valid booking form submissions.
+
+- Added `src/components/FloatingWhatsApp.js` with a fixed bottom-right green WhatsApp button (`https://wa.me/255782828036` with pre-filled message, `data-track="whatsapp_click"`), icon-only on mobile and "Chat with us" label on desktop, with mobile footer clearance and desktop chat-widget offset.
+- Added `src/components/BookingRequest.js` (`#booking-request`) with Full name, Country, Email, Which safari (`destinations` + "Not sure yet / custom trip"), Travel date, Adults & Children, Deaf/hard of hearing (Yes/No), Preferred sign language, and optional Message. Validates required fields with visible text errors (no sound-only alerts), formats a line-by-line WhatsApp message, opens `https://wa.me/255782828036?text=...` via `encodeURIComponent`, displays on-page confirmation, and never stores or sends data to a server (`data-track="booking_submit"`).
+- Added "Book Now" buttons in `src/components/Header.js` (desktop + mobile menu) and `src/components/Hero.js` scrolling to `#booking-request`.
+- Added scoped tokens in `src/styles/tokens.css` and mobile-first responsive styles in `src/styles/components.css`.
+- Validation: `npm run check`, `npm test` (45/45), and `npm run build` pass. Verified Floating WhatsApp handoff live on connected Android device via `adb reverse`.
+
 ## 7 October 2026 — Research-led destination detail refresh
 
 - Expanded each of 11 detail pages with four responsive sections: route/access plan, vehicle/transfer details, realistic activity expectations, and general health/safety preparation. Added official authority/CDC links, explicit medical disclaimer, booking-specific caveats and a more descriptive planning sidebar.

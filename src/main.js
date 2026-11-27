@@ -21,6 +21,9 @@ import { initPlannerDropdowns } from './utils/plannerDropdowns.js';
 import { About } from './components/About.js';
 import { TravelFeatures } from './components/TravelFeatures.js';
 import { TravelInsights, initTravelInsights } from './components/TravelInsights.js';
+import { BookingRequest, initBookingRequest } from './components/BookingRequest.js';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp.js';
+import { initAnalytics } from './utils/analytics.js';
 import { Guides } from './components/Guides.js';
 import { PhotoGallery, initPhotoGallery } from './components/PhotoGallery.js';
 import { AboutPage, initAboutPage } from './components/AboutPage.js';
@@ -60,6 +63,7 @@ app.innerHTML = `
       ${Guides()}
       ${FeaturedTrips()}
       ${TravelInsights()}
+      ${BookingRequest()}
       ${SafariResults()}
       ${AboutPage()}
       ${MissionVisionPage()}
@@ -74,6 +78,7 @@ app.innerHTML = `
   </div>
   ${Footer()}
   ${Chat()}
+  ${FloatingWhatsApp()}
 `;
 
 const disposeResponsiveRows = initResponsiveRows();
@@ -91,6 +96,8 @@ const disposeReviewPreview = initReviewPreview();
 const disposePromiseBanner = initPromiseBanner();
 const disposeGalleryCarousel = initGalleryCarousel();
 const disposeTravelInsights = initTravelInsights();
+const disposeBookingRequest = initBookingRequest();
+const disposeAnalytics = initAnalytics();
 initEnquiry();
 const disposeHeroPlanner = initHeroPlanner((answers) => {
   window.location.hash = safariSearchHash(answers);
@@ -158,6 +165,8 @@ if (import.meta.hot) {
     disposePromiseBanner();
     disposeGalleryCarousel();
     disposeTravelInsights();
+    disposeBookingRequest();
+    disposeAnalytics();
     disposeHeroPlanner();
     disposePlannerDropdowns();
     disposeTripCards();

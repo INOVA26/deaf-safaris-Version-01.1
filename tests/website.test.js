@@ -1174,6 +1174,8 @@ test('rendered sections have unique IDs, working internal links, and labelled in
       'GalleryResources',
       'FeaturedTrips',
       'TravelInsights',
+      'BookingRequest',
+      'FloatingWhatsApp',
       'ContactPrompt',
       'SafariResults',
       'About',
@@ -1367,6 +1369,45 @@ test('destination pages retain card identities and prices, and banners escape pa
     assert.ok(banner.indexOf('<img') < banner.indexOf('<h1'));
     assert.ok(banner.includes('tabindex="-1"'));
     assert.ok(!banner.includes('<script>'));
+  } finally {
+    await server.close();
+  }
+});
+
+test('floating WhatsApp and booking request validate visibly and open WhatsApp', async () => {
+  const server = await createServer({
+    configLoader: 'native',
+    resolve: { preserveSymlinks: true },
+    optimizeDeps: { noDiscovery: true },
+    server: { middlewareMode: true, ws: false },
+    appType: 'custom',
+  });
+  try {
+    const { FloatingWhatsApp } = await server.ssrLoadModule(
+      '/src/components/FloatingWhatsApp.js',
+    );
+    const { BookingRequest } = await server.ssrLoadModule(
+      '/src/components/BookingRequest.js',
+    );
+    const waHtml = FloatingWhatsApp();
+    assert.ok(
+      waHtml.includes(
+        "https://wa.me/255782828036?text=Hello%20Deaf%20Safaris!%20I%20visited%20your%20website%20and%20I'm%20interested%20in%20a%20safari.",
+      ) ||
+        waHtml.includes(
+          encodeURIComponent(
+            "Hello Deaf Safaris! I visited your website and I'm interested in a safari.",
+          ),
+        ),
+    );
+    assert.ok(waHtml.includes('data-track="whatsapp_click"'));
+    assert.ok(waHtml.includes('Chat with us'));
+
+    const bookingHtml = BookingRequest();
+    assert.ok(bookingHtml.includes('data-track="booking_submit"'));
+    assert.ok(bookingHtml.includes('Not sure yet / custom trip'));
+    assert.ok(bookingHtml.includes('Serengeti'));
+    assert.ok(bookingHtml.includes('Kilimanjaro'));
   } finally {
     await server.close();
   }

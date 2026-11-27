@@ -1,6 +1,20 @@
 # Current project handoff
 
-Last updated: 11 October 2026 (Africa/Dar_es_Salaam).
+Last updated: 28 November 2026 (Africa/Dar_es_Salaam).
+
+## Latest addition — Analytics, Floating WhatsApp button and Booking Request form (28 November 2026)
+
+- Objective: add GA4 (`G-XXXXXXX`) and Microsoft Clarity (`XXXXXXX`) async scripts, event tracking (`whatsapp_click`, `booking_submit`), a site-wide floating WhatsApp button, and a WhatsApp-based Booking Request form section with "Book Now" buttons in the Header and Hero.
+- Completed locally:
+  - `index.html`: added async Google Analytics 4 (`G-XXXXXXX`) and Microsoft Clarity (`XXXXXXX`) scripts to `<head>`.
+  - `src/utils/analytics.js`: added `trackEvent` and `initAnalytics` to send `whatsapp_click` on any WhatsApp link click and `booking_submit` on valid booking form submission.
+  - `src/components/FloatingWhatsApp.js`: fixed green WhatsApp button at bottom-right (`https://wa.me/255782828036` with pre-filled message), icon-only on mobile and "Chat with us" label on desktop, `data-track="whatsapp_click"`, mobile footer bottom padding and desktop `.chat-widget` offset so nothing overlaps.
+  - `src/components/BookingRequest.js`: `#booking-request` section with Full name, Country, Email, Which safari (populated from `src/data/destinations.js` plus "Not sure yet / custom trip"), Travel date, Adults & Children, Deaf/hard of hearing (Yes/No), Preferred sign language, and optional Message. Validates required fields with visible inline text errors and `role="alert"` summary, formats a multi-line WhatsApp message, opens `https://wa.me/255782828036?text=...` via `encodeURIComponent`, shows confirmation message, and never stores or transmits data to a server. Includes `data-track="booking_submit"`.
+  - `src/components/Header.js` & `src/components/Hero.js`: added "Book Now" buttons (`href="#booking-request"`, `data-track="book_now_click"`).
+  - `src/styles/tokens.css` & `src/styles/components.css`: added scoped `--whatsapp-*` and `--booking-*` tokens and responsive mobile-first styles.
+  - `tests/website.test.js`: added `BookingRequest` and `FloatingWhatsApp` to structural ID/link/label checks plus dedicated unit test.
+- Checks: `npm run format`, `npm run check` (ESLint + Prettier), `npm test` (45/45 passing), and `npm run build` (built in 948ms) all pass. Live Android USB (`adb reverse`) verification confirmed Floating WhatsApp button opens `api.whatsapp.com/send/?phone=255782828036` with the pre-filled message.
+- Exact stopping point: implementation, tests, and build complete. Existing staged/unstaged/untracked work preserved; no commit, push, or deployment.
 
 ## Latest refinement — consistent Travel Insights heading (11 October 2026)
 

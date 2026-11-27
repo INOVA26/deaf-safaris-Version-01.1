@@ -520,6 +520,24 @@
   --photo-gallery-caption-shade: linear-gradient(transparent, rgb(0 0 0 / 82%));
   --photo-viewer-line: rgb(255 255 255 / 25%);
   --photo-viewer-backdrop: rgb(0 0 0 / 88%);
+  --whatsapp-bg: #147d3f;
+  --whatsapp-bg-hover: #0f6432;
+  --whatsapp-ink: #ffffff;
+  --whatsapp-shadow: 0 8px 24px rgb(15 100 50 / 28%);
+  --booking-surface: #ffffff;
+  --booking-section-bg: var(--reference-paper);
+  --booking-border: #d8dee4;
+  --booking-ink: var(--reference-ink);
+  --booking-muted: var(--reference-muted);
+  --booking-accent: #147d3f;
+  --booking-accent-hover: #0f6432;
+  --booking-error: #b42318;
+  --booking-error-bg: #fef3f2;
+  --booking-error-border: #fecdca;
+  --booking-success: #0f6432;
+  --booking-success-bg: #ecfdf3;
+  --booking-success-border: #abefc6;
+  --booking-radius: 1.25rem;
 }
 
 @media (min-width: 64rem) {
