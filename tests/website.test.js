@@ -602,6 +602,7 @@ test('review submission updates recent stories, filters places, escapes content 
         '#review-message',
         '#review-rating',
         '#review-rating-value',
+        '#review-character-count',
         '#review-status',
         '#reviews-list',
         '#reviews-place-filter',
@@ -691,6 +692,16 @@ test('review submission updates recent stories, filters places, escapes content 
       );
       assert.equal(fields['#review-rating-value'].textContent, `${value} / 5`);
     }
+    fields['#review-message'].value = 'A memorable journey through Tanzania.';
+    fields['#review-message'].dispatchEvent(new Event('input'));
+    assert.equal(fields['#review-character-count'].textContent, '37 / 2,000');
+    fields['#review-rating'].value = '5';
+    fields['#review-message'].value = '';
+    fields['#review-form'].dispatchEvent(new Event('reset'));
+    await Promise.resolve();
+    assert.equal(fields['#review-rating'].value, '3');
+    assert.equal(fields['#review-rating-value'].textContent, '3 / 5');
+    assert.equal(fields['#review-character-count'].textContent, '0 / 2,000');
     disposePreview = initReviewPreview({
       querySelector: (selector) => previewFields[selector],
     });
@@ -1162,6 +1173,7 @@ test('rendered sections have unique IDs, working internal links, and labelled in
       'PromiseBanner',
       'GalleryResources',
       'FeaturedTrips',
+      'TravelInsights',
       'ContactPrompt',
       'SafariResults',
       'About',
@@ -1202,7 +1214,12 @@ test('rendered sections have unique IDs, working internal links, and labelled in
     )) {
       assert.ok(html.includes(`for="${control}"`), `Missing label for ${control}`);
     }
-    assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
+    // Homepage and reviews each own a heading; the router hides the inactive page.
+    for (const page of ['Hero', 'Reviews']) {
+      const pageHtml = rendered[names.indexOf(page)];
+      assert.equal([...pageHtml.matchAll(/<h1\b/g)].length, 1);
+    }
+    assert.equal([...html.matchAll(/<h1\b/g)].length, 2);
     assert.ok(html.includes('aria-controls="primary-navigation"'));
     assert.ok(html.includes('role="status"'));
   } finally {
@@ -1313,6 +1330,18 @@ test('destination pages retain card identities and prices, and banners escape pa
     assert.equal(detailPlaces.length, 11);
     for (const place of detailPlaces) {
       assert.ok(html.includes(`id="place-${place.id}"`));
+      for (const chapter of [
+        'overview',
+        'itinerary',
+        'inclusions',
+        'stay',
+        'planning',
+      ]) {
+        const target = `place-${place.id}-${chapter}`;
+        assert.ok(html.includes(`id="${target}"`));
+        assert.ok(html.includes(`data-destination-jump="${target}"`));
+        assert.ok(html.includes(`aria-controls="${target}"`));
+      }
       assert.ok(
         html.includes(`data-place-brief="${place.name.replaceAll('&', '&amp;')}"`),
       );
@@ -1320,40 +1349,17 @@ test('destination pages retain card identities and prices, and banners escape pa
     assert.ok(html.includes('$1,850 / per person'));
     assert.ok(html.includes('150K / per person'));
     assert.ok(html.includes('No visit fee'));
+    assert.equal([...html.matchAll(/class="destination-tour__stage"/g)].length, 33);
     assert.equal(
-      [...html.matchAll(/class="destination-page__photo/g)].length,
-      detailPlaces.reduce(
-        (count, place) => count + Math.min(place.photos?.length || 0, 3),
-        0,
-      ),
+      [...html.matchAll(/not a confirmed day-by-day itinerary/g)].length,
+      11,
     );
     assert.equal(
-      [
-        ...html.matchAll(
-          /<h3 id="place-[^"]+-route-heading">Route &amp; distance<\/h3>/g,
-        ),
-      ].length,
-      detailPlaces.length,
+      [...html.matchAll(/Accommodation details to be confirmed/g)].length,
+      11,
     );
     assert.equal(
-      [...html.matchAll(/<dd>To be confirmed<\/dd>/g)].length,
-      detailPlaces.length,
-    );
-    assert.ok(html.includes('<dd>Marangu route</dd>'));
-    assert.ok(html.includes('<dd>5–6 days</dd>'));
-    assert.ok(html.includes('role="group" aria-label="Photographs of Serengeti"'));
-    assert.ok(html.includes('Serengeti <span>· Landscape view</span>'));
-    assert.doesNotMatch(html, /Scene 2|Scene 3/);
-    assert.ok(html.includes('No unverified kilometre estimate is shown.'));
-    const kilimanjaro = detailPlaces.find((place) => place.id === 'kilimanjaro');
-    kilimanjaro.route.distanceKm = 42;
-    try {
-      assert.ok(DestinationPages().includes('<dd>42 km</dd>'));
-    } finally {
-      kilimanjaro.route.distanceKm = null;
-    }
-    assert.equal(
-      html.split('The banner image is illustrative of Tanzania.').length - 1,
+      html.split('The page banner is illustrative of Tanzania.').length - 1,
       2,
     );
     const banner = PageBanner({ title: '<script>Example</script>' });

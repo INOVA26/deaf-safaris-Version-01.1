@@ -1,6 +1,93 @@
 # Current project handoff
 
-Last updated: 6 October 2026 (Africa/Dar_es_Salaam).
+Last updated: 11 October 2026 (Africa/Dar_es_Salaam).
+
+## Latest refinement — consistent Travel Insights heading (11 October 2026)
+
+- Objective: match the new Travel Insights heading area to the other landing-page section titles.
+- Completed locally: reuse reference-heading/reference-eyebrow/shared content container and primary button. Heading uses the existing serif size and ink color; subtitle inherits shared muted text. Removed custom orange title span/underline and bespoke heading/button styles. Desktop aligns left with a trailing button; phone heading/button center consistently with other sections.
+- Files: src/components/TravelInsights.js, src/styles/components.css and continuity docs. Shared tokens/styles unchanged; article card and reading-dialog behavior retained.
+- Checks: npm run check, production build and git diff --check pass. Chrome verified 320/390/768/1024/1440px: no page/dialog overflow, images loaded, keyboard story opening, Escape/focus return, library/selection, destination-route cleanup and expanded photo credits. Phone/desktop screenshots visually reviewed in ignored release-artifacts/travel-insights with Google Fonts blocked and existing serif fallback/local Inter used. No new unit tests needed for this small visual refinement; prior 44-test result belongs to the preceding milestone.
+- Exact stopping point: implementation and browser review complete. Existing staged/unstaged/untracked work preserved; no commit, push or deployment. Next: user review at http://127.0.0.1:4175/#travel-insights or http://127.0.0.1:5173/#travel-insights.
+
+## Active task — homepage Travel Insights (10 October 2026)
+
+- Objective: add the supplied blog-section design to the landing page: navy/orange heading with underline, teal eyebrow, large photographic featured story and three compact image/article cards with category and reading metadata.
+- Implemented locally: separate TravelInsights.js after FeaturedTrips in main.js, four Tanzania editorial drafts in travelArticles.js, native article-reading/library dialog with keyboard/Escape/focus restoration and route cleanup. Mobile stacks; desktop splits featured/card columns. Existing photography and descriptive alt text reused; source/author/license links under Photo credits. No invented publication dates, authors, readership or confirmed arrangements.
+- Files: new src/components/TravelInsights.js, new src/data/travelArticles.js, main.js, tokens.css, components.css, global.css, tests/website.test.js and continuity docs. Theme tokens/selectors scoped to travel-insights; global class only locks the article dialog's background scroll. Shared buttons reused; no dependencies/backend added.
+- Exact stopping point: implementation, source review and final browser verification complete. npm run check, production build, all 44 tests and git diff --check pass; new section included in structural link/ID/label checks. Final Chrome QA at 320/390/768/1024/1440px passes rendering, all four photographs, no document/dialog overflow, keyboard article opening, Escape/focus restoration, four-guide library, article selection, destination-route cleanup and expanded photo-credit links without overflow. Phone/tablet/desktop screenshots reviewed in ignored release-artifacts/travel-insights. Temporary QA browser profile; Google Fonts blocked, local Inter/fallback cursive reviewed.
+- Next: user visual review at http://127.0.0.1:4175/#travel-insights (built preview) or http://127.0.0.1:5173/#travel-insights (development). Article copy explicitly remains editorial draft until approved. Existing staged/unstaged/untracked work preserved; no commit, push or deployment.
+
+## Active task — code organization and responsive audit (10 October 2026)
+
+- Objective: keep recent code clear and organized, verify responsive layouts and fix confirmed overlap/misalignment.
+- Completed: reviewed current tree and preservation requirements; baseline lint/format/build and all 44 tests pass. Audited 21 routes at 320/390/768/1024/1440px: no document overflow or runtime exceptions. Native safari-results swipe rows explain offscreen cards on phones, not page overflow.
+- Fixes locally implemented: review library now stacks full-width readable cards rather than inheriting shared phone swipe/tablet two-column layouts; library navigation scrolls the entire section so its top label remains clear of the floating header; homepage facts and traveller-review controls use separate tablet rows, with the decorative scroll indicator hidden to prevent overlap.
+- Organization: separate ReviewGuidance.js and ReviewLibrary.js from Reviews.js; ReviewForm.js remains independent. Review HTML templates now have consistent multiline indentation; responsiveRows skips the stacked review library. New styles scoped to review-studio or the tablet hero indicator.
+- Exact stopping point: organization, fixes and final verification complete. npm run check, production build, all 44 tests and git diff --check pass. Chrome verified 21 routes at 320/390/768/1024/1440px with no document overflow or runtime exceptions. Review keyboard rating, required validation, media preview/rejection, local save/download, filters/sort, reset and compose/library focus/route pass at all five widths. Library header clearance and tablet hero separation verified. Screenshots reviewed in ignored release-artifacts/layout-audit and review-saas; QA used temporary profiles and local Inter with Google Fonts blocked. Files: Reviews.js, ReviewForm.js, new ReviewGuidance.js/ReviewLibrary.js, components.css, responsiveRows.js and continuity docs. Existing staged/unstaged/untracked work preserved. No commit, push or deployment.
+- Next: user review at http://127.0.0.1:4175/#reviews or http://127.0.0.1:5173/#reviews. All verified changes are local.
+
+## Active task — SaaS-style Write Review redesign (10 October 2026)
+
+- Objective: replace the rejected editorial review layout with a compact, modern SaaS-style feedback workspace.
+- Implemented locally: sans-serif heading, neutral canvas, teal accents, compose/library navigation, crisp form card, compact numbered steps, smaller star controls, contextual guidance card without a photograph, device-local status and clearer field labels. Existing rating, media, validation, save/download and filter behavior retained.
+- Files: src/components/Reviews.js, src/components/ReviewForm.js, src/styles/components.css, src/styles/tokens.css and continuity docs. Review tokens/styles scoped to review-studio; shared site styles unchanged. Existing working tree preserved.
+- Checks: final all 44 tests, npm run check and production build pass. Browser checks at 390/768/1440px pass: no overflow, labelled controls, keyboard rating, validation, media preview/rejection, local save, focused preview, download, filters/sort and reset. Compose/library navigation preserves #reviews and moves keyboard focus correctly. Phone/tablet/desktop screenshots reviewed in ignored release-artifacts/review-saas, with Google Fonts blocked and local Inter used.
+- Exact stopping point: redesign and verification complete. Mobile header clearance refined; compact library navigation verified against the hash router. No backend or dependency added. No commit, push or deployment. Next: user visual review at http://127.0.0.1:4175/#reviews (built preview) or http://127.0.0.1:5173/#reviews (development).
+
+## Latest refinement — destination title only (10 October 2026)
+
+- Simplified destination photo banners to the large centered place title only; removed breadcrumb and Deaf Safaris/Tanzania subtitle for destination variant. Removed programmatic heading focus frame while retaining route focus and interactive focus styles. Other page banners retain existing content.
+- Files: src/components/PageBanner.js, src/styles/components.css and continuity docs. No shared tokens changed.
+- npm run check and npm run build pass. Chrome verified Serengeti at 390/1440px: title only, no focus frame or horizontal overflow; desktop screenshot visually reviewed in ignored release-artifacts/destination-title. No new tests needed for this small visual refinement.
+- Completed locally; no commit, push or deployment. Existing working tree preserved. Next: user review at http://127.0.0.1:5173/#place-serengeti.
+
+## Active task — reference-inspired destination trip pages
+
+- Objective: redesign interiors opened from place/tour cards to match supplied trip-page screenshots: centered photo hero, overlapping sticky trip summary/navigation, split overview/gallery, expandable itinerary, inclusion grid, teal accommodation band and planning/reviews.
+- Implemented locally across all 11 routes: rewritten DestinationPages.js, new DestinationTripSections.js (itinerary/inclusions/stay), scoped destination-tour CSS and tokens. Existing destination descriptions, photos/captions/source links, card identities/prices, related links and enquiry handoff retained. Homepage feature strip retained.
+- Factual limits: suggested itinerary stages explicitly draft (not days); inclusions are questions to confirm; specific hotels/properties are not invented. Kilimanjaro keeps existing mountain-hut fact. Waterfall/Napur remain unconfirmed with illustrative-banner notice.
+- Exact stopping point: implementation, source review and browser review complete. npm run check, npm run build, all 44 tests and git diff --check pass. Existing destination regression now checks all five chapter targets across 11 routes, 33 draft stages and accommodation disclosures.
+- Affected files: src/components/DestinationPages.js, new src/components/DestinationTripSections.js, src/styles/components.css, src/styles/tokens.css, tests/website.test.js and continuity docs. New tokens scoped to destination-tour; destination banner styles affect destination routes only.
+- Browser: all 11 routes at 320/390/768/1440px render without horizontal overflow. Kilimanjaro chapter jumps preserve route/focus, active tab follows navigation, sticky bar leaves target visible, Enter toggles native itinerary disclosures, reduced-motion jumps and prefilled enquiries pass at all widths. Phone/tablet/desktop screenshots reviewed in ignored release-artifacts/destination-trip-pages. Google Fonts blocked in QA; local Inter and serif fallback reviewed.
+- Review fixes: compact mobile sticky bar to navigation while reading, measure summary height for section offsets, retain summary while its CTA has keyboard focus, use shared secondary button for accommodation CTA. Final phone browser rerun passes.
+- Next: user visual review at http://127.0.0.1:5173/#place-kilimanjaro. Existing staged/unstaged/untracked work preserved. No commit, push or deployment.
+
+## Active task — homepage travel features
+
+- Objective: add a polished, scannable icon feature strip above homepage About using the supplied four-column reference, including Good health.
+- Implemented locally: separate TravelFeatures.js module assembled between Hero and About in main.js; four outline-icon features (Good health, Clear communication, Your own pace, Travel with care), short planning-oriented copy, pale-green rounded panel, dividers, two-column phone/four-column desktop layout. No invented medical guarantees or statistics.
+- Affected files: src/components/TravelFeatures.js, src/main.js, src/styles/components.css, src/styles/tokens.css and continuity docs. All new tokens/selectors scoped to travel-features; shared tokens/buttons unchanged.
+- Exact stopping point: implementation and browser review complete. npm run check, production build, all 44 tests and git diff --check pass. Existing staged/unstaged/untracked work preserved. No commit, push or deployment.
+- Browser evidence: 320/390/768/1440px layouts have four features with no overflow; two columns below 896px, four on desktop. Section immediately precedes About, hides on the About route and returns on homepage navigation. Reduced motion disables entrance animation; normal motion has the existing entrance reveal. No runtime exceptions. Phone/desktop screenshots visually reviewed in ignored release-artifacts/travel-features. Google Fonts blocked for QA; existing About heading uses serif fallback, feature strip uses local Inter.
+- Next concrete step: user can review http://127.0.0.1:5173/#travel-features.
+
+## Active task — destination visual refinement (8 October 2026)
+
+- Objective: further polish the destination interiors opened from tour cards; improve visual hierarchy while retaining the detailed descriptions and approved content.
+- Implemented: full-width photo collage above the main reading layout, editorial intro with a compact enquiry invitation, forest-green experience panel and numbered readable cards, enhanced preparation/FAQ treatments, three-column desktop visit timeline and refined related cards. Source/alt captions, native FAQs, chapter navigation and enquiry context remain.
+- Affected files this pass: src/components/DestinationPages.js, src/styles/components.css, src/styles/tokens.css and continuity docs. New colors, spacing and photo-shade tokens are scoped to destination-detail; no shared button/token behavior changed for other sections.
+- Exact stopping point: visual implementation, source review and validation complete. npm run check, all 44 tests, npm run build and diff whitespace check pass. All 11 routes checked at 320/390/768/1440px without overflow; chapter route/focus, FAQs and prefilled enquiries pass at all widths. Screenshots reviewed, photo-number wrapping corrected and rechecked at 768px. Existing staged/unstaged/deleted work preserved. No commit, push or deployment.
+- Next: user visual review; local preview remains http://127.0.0.1:5173/#place-kilimanjaro. Screenshots: ignored release-artifacts/destination-interiors; Google Fonts blocked in review browser, as previously noted.
+
+## Previous task — redesign destination interiors (8 October 2026)
+
+- Corrected scope: user wants richer visual design and details INSIDE the destination page opened by clicking a tour. Removed the mistakenly added homepage card descriptions/detail rows and Make it personal note; also removed the added listing overview/CTA. Six welcome reasons, promise dots and gallery improvements remain.
+- Implemented locally: all 11 existing destination routes now have destination-specific editorial guides, three detailed experience features, visit-flow ideas, practical preparation, communication notes, native FAQ disclosures, related destination cards, up to three existing photos/captions, chapter navigation and a desktop sticky planning/facts panel. Destination banners get a scoped larger variant.
+- New content lives in src/data/destinationExperiences.js; the pre-existing staged/deleted destinationDetailContent.js is untouched. Park descriptions use official TANAPA/NCAA references checked today; source links are on the relevant pages. Waterfall/Napur remain drafts without invented venue identities, activities or photography. Existing prices/routes are retained, not newly verified quotes.
+- Affected files this correction: DestinationPages.js, destinationExperiences.js, PageBanner.js, main.js, TripCards.js, TourCard.js, DestinationListings.js, components.css, tokens.css and continuity docs. New destination tokens are scoped to detail pages; other banner callers retain their prior design.
+- Exact stopping point: implementation, source review and browser review complete. All 44 tests pass. Final npm run check and npm run build pass; diff whitespace check passes. No commit, push or deployment requested/performed; all other working-tree/staged changes preserved.
+- Browser evidence: all 11 routes render at 390px and 1440px with no horizontal overflow; Kilimanjaro chapter navigation retains route/focus, FAQ expansion and destination-prefilled enquiry handoff pass on both widths. Kilimanjaro screenshots reviewed and saved in ignored release-artifacts/destination-interiors. Google Fonts were blocked for this browser review after a network stall, so screenshots use serif fallback. A temporary review profile initially caused Vite EBUSY; subsequent profiles were moved to system temporary storage and preview restarted successfully. Next: user can review http://127.0.0.1:5173/#place-kilimanjaro.
+
+## Previous task — researched destination detail refresh (7 October 2026)
+
+- Expanded all 11 destination details into fuller travel-planning guides: routes and gate options, transfer/vehicle questions, activity expectations, health preparation, booking-specific caveats, accessible source links, and a stronger visit summary. Kilimanjaro notes TANAPA-listed gates, marked-route/guide rules, acclimatisation and altitude illness; health guidance links to CDC. Medical copy explicitly is not advice or an assessment.
+- Research: TANAPA Kilimanjaro visitor guide, CDC Tanzania and high-altitude guidance, NCAA, TANAPA park pages and Tanzania Tourism springs entry were consulted. Vehicle safety, availability, seat belts, rescue provision, gate timing, costs and drive details are framed as questions to confirm for each booking, not claims about company operations.
+- Photography: the eight image previews shared in chat are not all available as actual image files in the workspace. Root `file.png` and the expedition notice's embedded media resolve to Deaf Safaris logo variants; `file.jpe` resolves to a giraffe stock image and is not treated as an owner trip photo. No student/school photo is present locally. Existing local destination photographs remain in detail galleries; copy the eight real photos into the workspace before replacing the matched destination assets. Do not represent licensed/Wikimedia or stock images as supplied trip photos.
+- Distances, most itinerary times, prices and offers remain unconfirmed; Kilimanjaro retains the existing Marangu / 5–6 days listing. Waterfall/Napur are still unconfirmed identities. No medical or route distance was invented.
+- Validation: `npm run check`, all 44 tests, and production build pass. Local browser reviewed Kilimanjaro detail at desktop and 390px; no horizontal overflow. The workspace diagnostics continue to flag legacy shared CSS compatibility warnings unrelated to these new detail selectors.
+- Files changed: `src/components/DestinationPages.js`, new `src/data/destinationDetailContent.js`, `src/styles/components.css`, `tests/website.test.js`, `.prettierrc.json`, and destination/progress handoff docs.
+- No commit or deploy yet. Next: obtain the eight image files in workspace, review their actual subjects/permissions, replace matching gallery images and captions, then deploy and verify all direct destination hashes.
 
 ## Active task — richer destination detail pages (6 October 2026)
 

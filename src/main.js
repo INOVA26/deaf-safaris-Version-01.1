@@ -1,5 +1,9 @@
 import { PageBanner } from './components/PageBanner.js';
-import { DestinationPages, detailPlaces } from './components/DestinationPages.js';
+import {
+  DestinationPages,
+  detailPlaces,
+  initDestinationPages,
+} from './components/DestinationPages.js';
 import { galleryPhotos } from './data/galleryPhotos.js';
 import { initResponsiveRows } from './utils/responsiveRows.js';
 import { Footer, initFooter } from './components/Footer.js';
@@ -15,6 +19,8 @@ import { initGalleryCarousel } from './utils/galleryCarousel.js';
 import { FeaturedTrips } from './components/FeaturedTrips.js';
 import { initPlannerDropdowns } from './utils/plannerDropdowns.js';
 import { About } from './components/About.js';
+import { TravelFeatures } from './components/TravelFeatures.js';
+import { TravelInsights, initTravelInsights } from './components/TravelInsights.js';
 import { Guides } from './components/Guides.js';
 import { PhotoGallery, initPhotoGallery } from './components/PhotoGallery.js';
 import { AboutPage, initAboutPage } from './components/AboutPage.js';
@@ -44,6 +50,7 @@ app.innerHTML = `
     <main id="main-content" tabindex="-1">
       <div id="page-banner" hidden></div>
       ${Hero()}
+      ${TravelFeatures()}
       ${About()}
       ${TripCards()}
       ${PromiseBanner()}
@@ -52,6 +59,7 @@ app.innerHTML = `
       ${GalleryResources()}
       ${Guides()}
       ${FeaturedTrips()}
+      ${TravelInsights()}
       ${SafariResults()}
       ${AboutPage()}
       ${MissionVisionPage()}
@@ -76,11 +84,13 @@ const disposeFooter = initFooter();
 const disposeChat = initChat();
 const disposeHeroBackdrop = initHeroBackdrop(document.querySelector('.hero'));
 const disposeAboutPage = initAboutPage();
+const disposeDestinationPages = initDestinationPages();
 const disposePhotoGallery = initPhotoGallery();
 const disposeReviews = initReviews();
 const disposeReviewPreview = initReviewPreview();
 const disposePromiseBanner = initPromiseBanner();
 const disposeGalleryCarousel = initGalleryCarousel();
+const disposeTravelInsights = initTravelInsights();
 initEnquiry();
 const disposeHeroPlanner = initHeroPlanner((answers) => {
   window.location.hash = safariSearchHash(answers);
@@ -141,11 +151,13 @@ if (import.meta.hot) {
     disposeChat();
     disposeHeroBackdrop();
     disposeAboutPage();
+    disposeDestinationPages();
     disposePhotoGallery();
     disposeReviews();
     disposeReviewPreview();
     disposePromiseBanner();
     disposeGalleryCarousel();
+    disposeTravelInsights();
     disposeHeroPlanner();
     disposePlannerDropdowns();
     disposeTripCards();
@@ -205,7 +217,7 @@ function syncPageView() {
     certificates: 'Certificates',
   };
   const banner = document.querySelector('#page-banner');
-  const showBanner = Boolean(activePage && !safariPage);
+  const showBanner = Boolean(activePage && !safariPage && !reviewsPage);
   banner.hidden = !showBanner;
   document.body.classList.toggle('page-with-banner', showBanner);
   if (showBanner && pageChanged) {
@@ -213,6 +225,7 @@ function syncPageView() {
     banner.innerHTML = PageBanner({
       title: detailTitles[activePage],
       photo: place?.photos?.[0] || (aboutPage ? galleryPhotos[0] : undefined),
+      variant: place ? 'destination' : undefined,
     });
   }
   document.title = extraPage

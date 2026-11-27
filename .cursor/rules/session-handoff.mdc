@@ -1,0 +1,12 @@
+---
+description: Keep a durable project handoff for every build and design session
+alwaysApply: true
+---
+
+# Session handoff
+
+Read `AGENTS.md` and `docs/handoff.md` before working; use `docs/progress.md` for history.
+Follow the session-continuity instructions in `AGENTS.md`.
+Update `docs/handoff.md` after meaningful milestones and before stopping, including unfinished work, affected files, checks, blockers, and the next step.
+For example: "Stopped after Hero styling; mobile browser review remains pending. Next: review at 390 px."
+Verify notes against the working tree and preserve existing changes.

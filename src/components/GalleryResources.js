@@ -78,22 +78,23 @@ const photo = (item) =>
 export function GalleryResources() {
   return `<section class="tour-gallery" id="gallery" aria-labelledby="gallery-heading" aria-roledescription="carousel">
     <div class="reference-container">
-      <header class="tour-gallery__heading"><h2 id="gallery-heading">Gallery From Our Tours</h2><p>Discover Tanzania through our photographs.<br />Find inspiration for a journey shaped around you.</p></header>
-      <p class="tour-gallery__label">Resources For Planning Your Safari</p>
+      <header class="tour-gallery__heading"><div><p class="reference-eyebrow">A closer look at Tanzania</p><h2 id="gallery-heading">Gallery From Our Tours</h2><p>Wildlife encounters, mountain views and moments together. Explore the photographs, then turn your inspiration into a personal travel brief.</p></div><a class="button button--outline" href="#photo-gallery">View all photographs <span aria-hidden="true">→</span></a></header>
       <div class="tour-gallery__viewport" data-gallery-viewport>
         <div class="tour-gallery__track" data-gallery-track>${slides
           .map(
             (slide, index) => `
           <div class="tour-gallery__slide" id="gallery-slide-${index + 1}" data-gallery-slide role="group" aria-roledescription="slide" aria-label="${index + 1} of ${slides.length}: ${escapeHtml(slide.name)}" ${index ? 'inert aria-hidden="true"' : 'aria-hidden="false"'}>
-            <article class="tour-gallery__feature">${photo(slide.feature)}<div><h3>${escapeHtml(slide.title)}</h3><h4>${escapeHtml(slide.subtitle)}</h4><p>${escapeHtml(slide.copy)}</p><a class="button tour-gallery__link" href="#photo-gallery">Explore the gallery</a></div></article>
-            <article class="tour-gallery__resource"><div><h3>${escapeHtml(slide.middleTitle)}</h3><h4>${escapeHtml(slide.middleSubtitle)}</h4><p>${escapeHtml(slide.middleCopy)}</p><a class="button tour-gallery__link" href="#planning">See our guide</a></div>${photo(slide.middle)}</article>
-            <article class="tour-gallery__resource tour-gallery__resource--reverse">${photo(slide.last)}<div><h3>${escapeHtml(slide.lastTitle)}</h3><h4>${escapeHtml(slide.lastSubtitle)}</h4><p>${escapeHtml(slide.lastCopy)}</p><a class="button tour-gallery__link" href="#traveller-destinations">View our list</a></div></article>
+            <article class="tour-gallery__feature">${photo(slide.feature)}<div><span class="tour-gallery__kicker">${escapeHtml(slide.name)}</span><h3>${escapeHtml(slide.title)}</h3><p>${escapeHtml(slide.copy)}</p><a class="button tour-gallery__link" href="#photo-gallery">Explore the gallery <span aria-hidden="true">→</span></a></div></article>
+            <article class="tour-gallery__resource">${photo(slide.middle)}<div><span class="tour-gallery__kicker">Planning notes</span><h3>${escapeHtml(slide.middleTitle)}</h3><p>${escapeHtml(slide.middleCopy)}</p><a class="button tour-gallery__link" href="#planning">Read the planning guide <span aria-hidden="true">→</span></a></div></article>
+            <article class="tour-gallery__resource tour-gallery__resource--reverse">${photo(slide.last)}<div><span class="tour-gallery__kicker">Destination ideas</span><h3>${escapeHtml(slide.lastTitle)}</h3><p>${escapeHtml(slide.lastCopy)}</p><a class="button tour-gallery__link" href="#traveller-destinations">Find your destination <span aria-hidden="true">→</span></a></div></article>
           </div>`,
           )
           .join('')}</div>
       </div>
       <div class="tour-gallery__controls" role="group" aria-label="Gallery slideshow controls">
+        <button class="button tour-gallery__control" type="button" data-gallery-direction="-1" aria-label="Previous gallery slide"><span aria-hidden="true">←</span></button>
         <div class="tour-gallery__dots" role="group" aria-label="Choose a gallery slide">${slides.map((slide, index) => `<button type="button" data-gallery-dot="${index}" aria-label="Show ${escapeHtml(slide.name)}" aria-controls="gallery-slide-${index + 1}" aria-pressed="${index === 0}"><span aria-hidden="true"></span></button>`).join('')}</div>
+        <button class="button tour-gallery__control" type="button" data-gallery-direction="1" aria-label="Next gallery slide"><span aria-hidden="true">→</span></button>
       </div>
       <p class="sr-only" data-gallery-announcement role="status" aria-live="polite"></p>
     </div>

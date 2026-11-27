@@ -1,5 +1,14 @@
 # Deaf Safaris coding guide
 
+## Session continuity (every build or design task)
+
+- Before working, read `docs/handoff.md` for the current stopping point and `docs/progress.md` for history. Verify both against the working tree; older notes may be stale.
+- Update `docs/handoff.md` after each meaningful section or milestone, before switching tasks, and before ending a session. Save checkpoints during long tasks so a context limit or interruption does not lose the work state.
+- Record the current objective, completed work, work in progress, exact stopping point, affected files, checks and their results, blockers or pending decisions, and the next concrete step. Distinguish verified facts from historical reports and untested work.
+- Add a dated entry to `docs/progress.md` when a milestone is completed. Keep the handoff concise and current; preserve history in the progress log.
+- Preserve existing staged, unstaged, and untracked work. Record commit/deployment status accurately; never imply local changes are published.
+- These files are the shared handoff for Codex, Cursor, Antigravity, and other assistants. Do not rely on chat history alone or store secrets in the notes.
+
 ## Project approach
 
 - Build and review one page section at a time.

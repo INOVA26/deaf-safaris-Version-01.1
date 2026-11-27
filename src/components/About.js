@@ -21,6 +21,14 @@ const highlights = [
     'Thoughtful planning',
     'Keep your dates, route ideas and questions together in a personal safari brief.',
   ],
+  [
+    'Room for everyone',
+    'Plan with Deaf and hard-of-hearing travellers, signing families and friends in mind. Discuss what each person needs to feel included.',
+  ],
+  [
+    'Travel with care',
+    'Make respect for wildlife, local customs and the places you visit part of your journey. Leave room to observe, learn and connect.',
+  ],
 ];
 
 export function About() {

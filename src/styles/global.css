@@ -178,6 +178,10 @@ section[id] {
   transform: translateY(0);
 }
 
+.travel-article-open {
+  overflow: hidden;
+}
+
 .button {
   display: inline-flex;
   align-items: center;

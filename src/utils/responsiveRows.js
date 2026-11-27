@@ -6,9 +6,8 @@ const selectors = [
   '.about-page__pillars',
   '.about-page__gallery-grid',
   '.planning__destinations',
-  '.reviews__list',
+  '.reviews__list:not([data-review-stack])',
   '.local-experiences__grid',
-  '.tour-gallery__slide',
 ];
 
 export function scrollResponsiveRow(event, row, reducedMotion = false) {

@@ -15,13 +15,16 @@ const filters = ['All places', ...new Set(Object.values(categories))];
 export function DestinationListings() {
   return `<section class="explore-places section-space" id="traveller-destinations" aria-labelledby="destination-listings-heading">
     <div class="container">
-      <header class="explore-places__heading"><div><h2 id="destination-listings-heading">All Tours &amp; Destinations</h2><p>Discover Tanzania's landscapes, cultures and unforgettable adventures.</p></div><a class="button button--outline" href="#destinations">Back to tours <span class="material-symbols-rounded" aria-hidden="true">arrow_back</span></a></header>
+      <header class="explore-places__heading"><div><p class="reference-eyebrow">Explore your possibilities</p><h2 id="destination-listings-heading">All Tours &amp; Destinations</h2><p>Compare mountain journeys, wildlife destinations, natural springs and arts experiences. Open a destination to explore its photographs, highlights and practical planning notes, then collect the ideas that suit your group.</p></div><a class="button button--outline" href="#destinations">Back to tours <span class="material-symbols-rounded" aria-hidden="true">arrow_back</span></a></header>
       <div class="explore-places__filters" role="group" aria-label="Filter destinations">${filters.map((filter, i) => `<button type="button" data-place-filter="${filter}" aria-pressed="${i === 0}" aria-controls="destination-listings-track">${filter}</button>`).join('')}</div>
-      <p class="sr-only" data-place-count role="status"></p>
+      <p class="explore-places__count" data-place-count role="status"></p>
       <div class="reference-trip-grid reference-trip-grid--listing" id="destination-listings-track">
         ${destinations
           .map((place, i) =>
-            TourCard(place, { category: categories[place.id], hidden: i > 5 }),
+            TourCard(place, {
+              category: categories[place.id],
+              hidden: i > 5,
+            }),
           )
           .join('')}
       </div>

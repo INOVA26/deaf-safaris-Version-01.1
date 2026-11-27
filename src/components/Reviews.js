@@ -1,6 +1,8 @@
+import { ReviewGuidance } from './ReviewGuidance.js';
+import { ReviewLibrary } from './ReviewLibrary.js';
+import { ReviewForm, ReviewDraftPreview } from './ReviewForm.js';
 import { initReviewComposer, reviewSummary } from '../utils/reviewComposer.js';
 import { createReviewDraft, reviewAsText } from '../utils/reviewDraft.js';
-import { destinations } from '../data/destinations.js';
 import { featuredReviews } from '../data/reviews.js';
 import {
   getStoredReviews,
@@ -8,87 +10,70 @@ import {
   newestReviews,
 } from '../utils/reviewStore.js';
 import { ReviewCards } from './ReviewCards.js';
-import { escapeHtml } from '../utils/escapeHtml.js';
 
 export function Reviews() {
   return `
-    <section class="reviews section-space" id="reviews" aria-labelledby="reviews-heading" hidden>
+    <section class="reviews review-studio" id="reviews" aria-labelledby="reviews-heading" hidden>
       <div class="container">
-        <a class="reviews__back text-link" href="#latest-reviews"><span aria-hidden="true">&larr;</span> Back to stories</a>
-        <div class="reviews__heading">
-          <div><p class="eyebrow">Your Tanzania stories</p><h2 id="reviews-heading" tabindex="-1">What visitors say</h2><p class="section-intro">The places you explored. The moments you remember.</p></div>
-          <button class="button button--primary" type="button" data-write-review>Write a review <span aria-hidden="true">&rarr;</span></button>
-        </div>
-        <div class="reviews__grid">
-        <div class="reviews__intro">
-          <div class="reviews__summary" id="reviews-summary"></div>
-          <div class="reviews__toolbar">
-            <p id="reviews-count" role="status"></p>
-            <div><label for="reviews-place-filter">Place visited</label><select id="reviews-place-filter"><option value="">All places</option>${destinations.map((place) => `<option>${escapeHtml(place.name)}</option>`).join('')}<option value="Tanzania">Other places in Tanzania</option></select></div>
+        <a class="reviews__back text-link" href="#latest-reviews">
+          <span aria-hidden="true">←</span>
+          Back to traveller stories
+        </a>
+        <header class="review-studio__heading">
+          <div>
+            <p class="eyebrow">Feedback workspace</p>
+            <h1 id="reviews-heading" tabindex="-1">Write a review</h1>
+            <p>Share your experience. Keep a personal copy of your feedback.</p>
           </div>
-          <label class="reviews__order" for="reviews-sort">Sort reviews <select id="reviews-sort"><option value="newest">Newest</option><option value="highest">Highest rating</option><option value="lowest">Lowest rating</option></select></label>
-          <div class="reviews__list" id="reviews-list"></div>
-          <article class="review-preview" id="review-preview" aria-labelledby="review-preview-heading" hidden>
-            <p class="eyebrow">Your private preview · Not published</p>
-            <h3 id="review-preview-heading" tabindex="-1">Your review preview</h3>
-            <p class="review-preview__rating" id="review-preview-rating"></p>
-            <h4 id="review-preview-title"></h4>
-            <p class="review-preview__body" id="review-preview-body"></p>
-            <p class="review-preview__byline"><strong id="review-preview-name"></strong> · <span id="review-preview-destination"></span> · <span id="review-preview-experience"></span></p>
-            <button class="button button--quiet" id="download-review" type="button">Download review (.txt)</button>
-          </article>
+          <span class="review-studio__device-badge">
+            <span aria-hidden="true"></span>
+            Private to this device
+          </span>
+        </header>
+        <nav class="review-studio__navigation" aria-label="Review workspace">
+          <a href="#review-form" aria-current="location">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              aria-hidden="true"
+            >
+              <path d="m16 3 5 5-12 12-6 1 1-6L16 3ZM13 6l5 5" />
+            </svg>
+            Compose review
+          </a>
+          <a href="#review-stories-heading">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              aria-hidden="true"
+            >
+              <path d="M7 3h14v16H7zM3 7v14h14M11 8h6M11 12h6" />
+            </svg>
+            Review library
+          </a>
+        </nav>
+        <div class="review-studio__workspace">
+          <div>${ReviewForm()}${ReviewDraftPreview()}</div>
+          ${ReviewGuidance()}
         </div>
-        <form class="review-form" id="review-form" aria-describedby="review-privacy">
-          <div class="form-heading"><p class="eyebrow">Deaf Safaris Tanzania</p><h3>How was your experience?</h3><span>Your memories can help shape the next journey.</span></div>
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="review-name">Display name <span>(optional)</span></label>
-              <input id="review-name" name="name" type="text" maxlength="80" autocomplete="nickname" placeholder="Your name or nickname" />
-            </div>
-            <div class="form-field">
-              <label for="review-experience">What are you reviewing?</label>
-              <select id="review-experience" name="experience"><option>Safari experience</option><option>Website experience</option></select>
-            </div>
-            <div class="form-field form-field--wide">
-              <label for="review-destination">Where did you visit?</label>
-              <select id="review-destination" name="destination" required><option value="">Choose a place</option>${destinations.map((place) => `<option>${escapeHtml(place.name)}</option>`).join('')}<option value="Tanzania">Other places in Tanzania</option></select>
-            </div>
-            <div class="review-rating form-field--wide">
-              <div class="review-rating__heading">
-                <span id="review-stars-label">Your rating</span>
-                <output id="review-rating-value" for="review-rating" aria-live="off">3 / 5</output>
-              </div>
-              <input id="review-rating" name="rating" type="hidden" value="3" />
-              <div class="review-stars" role="group" aria-labelledby="review-stars-label">${[1, 2, 3, 4, 5].map((value) => `<button type="button" data-review-star="${value}" aria-label="Rate ${value} out of 5 stars" aria-pressed="${value === 3}"><span aria-hidden="true">★</span></button>`).join('')}</div>
-            </div>
-            <div class="form-field form-field--wide">
-              <label for="review-title">Review title <span>(optional)</span></label>
-              <input id="review-title" name="title" type="text" maxlength="120" placeholder="Give your story a title" />
-            </div>
-            <div class="form-field form-field--wide">
-              <label for="review-message">Your review <span>(required)</span></label>
-              <textarea id="review-message" name="review" rows="5" minlength="20" maxlength="2000" required aria-describedby="review-length" placeholder="Share your experience. Please avoid personal contact details."></textarea>
-              <p class="form-hint" id="review-length">20–2,000 characters. Review only your own experience.</p>
-            </div>
-          </div>
-          <div class="review-media">
-            <label class="review-media__picker" for="review-media">＋ Add photos or videos<input id="review-media" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" multiple aria-describedby="review-media-hint" /></label>
-            <p class="form-hint" id="review-media-hint">Up to 4 files, 10 MB each. Private previews for this visit only; media is not uploaded or saved.</p>
-            <p id="review-media-status" role="status"></p><div class="review-media__previews" id="review-media-previews"></div>
-          </div>
-          <p class="form-hint" id="review-privacy">Your review is saved on this device only. It is not submitted or published online.</p>
-          <div class="review-form__actions"><button class="button button--quiet" type="reset">Clear draft</button><button class="button button--accent" type="submit">Save my review <span aria-hidden="true">&rarr;</span></button></div>
-          <p class="form-hint" id="review-status" role="status"></p>
-        </form>
-        </div>
+        ${ReviewLibrary()}
       </div>
     </section>
   `;
 }
-
 export function initReviews() {
   const form = document.querySelector('#review-form');
   const body = document.querySelector('#review-message');
+  const characterCount = document.querySelector('#review-character-count');
+  const syncCharacterCount = () => {
+    if (characterCount)
+      characterCount.textContent = `${body.value.length.toLocaleString('en')} / 2,000`;
+  };
+  syncCharacterCount();
   const status = document.querySelector('#review-status');
   const reviewList = document.querySelector('#reviews-list');
   const filter = document.querySelector('#reviews-place-filter');
@@ -100,6 +85,24 @@ export function initReviews() {
     target.addEventListener(type, handler);
     disposers.push(() => target.removeEventListener(type, handler));
   };
+  const workspaceLinks = [
+    ...(document.querySelectorAll?.('.review-studio__navigation a') || []),
+  ];
+  for (const link of workspaceLinks) {
+    listen(link, 'click', (event) => {
+      event.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (!target) return;
+      const focusTarget =
+        target === form ? document.querySelector('#review-destination') : target;
+      if (focusTarget === target) target.setAttribute('tabindex', '-1');
+      focusTarget.focus({ preventScroll: true });
+      const scrollTarget = target.closest('.review-studio__stories') || target;
+      scrollTarget.scrollIntoView({ block: 'start' });
+      for (const item of workspaceLinks) item.removeAttribute('aria-current');
+      link.setAttribute('aria-current', 'location');
+    });
+  }
   const syncRating = () => {
     const value = Number(rating.value);
     rating.style.setProperty('--rating-progress', `${((value - 1) / 4) * 100}%`);
@@ -131,7 +134,10 @@ export function initReviews() {
   if (sort) listen(sort, 'change', renderReviews);
   listen(form, 'reset', () =>
     queueMicrotask(() => {
+      rating.value = '3';
+      rating.dispatchEvent(new Event('change', { bubbles: true }));
       syncRating();
+      syncCharacterCount();
       body.setCustomValidity('');
       status.textContent = '';
     }),
@@ -143,7 +149,10 @@ export function initReviews() {
     document.querySelector('#review-destination').focus({ preventScroll: true });
     form.scrollIntoView({ block: 'start' });
   });
-  listen(body, 'input', () => body.setCustomValidity(''));
+  listen(body, 'input', () => {
+    body.setCustomValidity('');
+    syncCharacterCount();
+  });
   listen(form, 'submit', (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
