@@ -12956,17 +12956,44 @@ body.photo-viewer-open {
   }
 }
 
-/* Modern Top Navbar & Utility Bar redesign (applies across all pages) */
+/* Modern Top Navbar & Utility Bar redesign (full-width at top, floating white pill when scrolled) */
 .site-header,
-.site-header.is-scrolled,
-.home-page .site-header,
-.home-page .site-header.is-scrolled {
-  background: rgb(255 255 255 / 95%);
+.home-page .site-header {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: none;
+  border-radius: 0;
+  background: rgb(255 255 255 / 96%);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   border-bottom: 1px solid rgb(17 24 28 / 8%);
-  box-shadow: 0 6px 24px rgb(17 24 28 / 6%);
+  box-shadow: 0 2px 12px rgb(17 24 28 / 4%);
   padding: 0;
+  transition:
+    top 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease;
+}
+
+.site-header.is-scrolled,
+.home-page .site-header.is-scrolled {
+  top: 0.75rem;
+  width: min(calc(100% - 1.5rem), 74rem);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 97%);
+  border: 1px solid rgb(17 24 28 / 9%);
+  box-shadow: 0 14px 38px rgb(17 24 28 / 12%);
+  padding: 0;
+}
+
+.site-header.is-scrolled .utility-bar,
+.home-page .site-header.is-scrolled .utility-bar {
+  display: none;
 }
 
 .site-header .utility-bar,
@@ -13062,6 +13089,12 @@ body.photo-viewer-open {
   gap: 1rem;
 }
 
+.site-header.is-scrolled .site-header__inner,
+.home-page .site-header.is-scrolled .site-header__inner {
+  width: 100%;
+  padding: 0.45rem 1.25rem;
+}
+
 .site-nav a:not(.button),
 .home-page .site-nav a:not(.button) {
   color: #1e2930;
@@ -13076,7 +13109,20 @@ body.photo-viewer-open {
   color: #147d3f;
 }
 
-/* Icon-only mobile menu button (no background box, no visible text) */
+/* Hide desktop Book Now button on mobile so only logo + clean menu icon show */
+.site-header__actions {
+  display: none;
+}
+
+@media (min-width: 68rem) {
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+}
+
+/* Icon-only mobile menu button (clean 2-line icon, no box, no visible text) */
 .site-header .menu-toggle,
 .home-page .site-header .menu-toggle {
   background: transparent;
@@ -13099,12 +13145,27 @@ body.photo-viewer-open {
 }
 
 .site-header .menu-toggle__icon,
+.home-page .menu-toggle__icon {
+  background: transparent;
+}
+
 .site-header .menu-toggle__icon::before,
 .site-header .menu-toggle__icon::after,
-.home-page .menu-toggle__icon,
 .home-page .menu-toggle__icon::before,
 .home-page .menu-toggle__icon::after {
   background: #141c21;
+}
+
+/* Keep hero text cleanly below the fixed header */
+.home-page .page-intro > main > .hero {
+  padding-top: calc(6.25rem + env(safe-area-inset-top));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .home-page .site-header {
+    transition: none;
+  }
 }
 
 /* Compact homepage Booking CTA banner linking to dedicated #booking-request page */
