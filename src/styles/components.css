@@ -13009,6 +13009,7 @@ body.photo-viewer-open {
 .home-page .utility-bar__preferences,
 .home-page .utility-bar__contacts {
   display: flex;
+  flex-direction: row;
   flex-wrap: nowrap;
   align-items: center;
   gap: clamp(0.45rem, 2vw, 1.25rem);
