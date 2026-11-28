@@ -12891,12 +12891,26 @@ body.photo-viewer-open {
 .home-page #guides {
   padding-block: clamp(3rem, 6vw, 4.75rem);
   background: #f8f9f7;
+  color: #141c21;
+}
+
+.home-page #guides h2 {
+  color: #141c21;
+  font-family: var(--reference-serif);
+  font-size: clamp(1.75rem, 3.8vw, 2.5rem);
+}
+
+.home-page #guides .about-page__guides-intro {
+  color: #545f66;
+  font-family: var(--editorial-sans-font);
+  font-size: 0.96rem;
 }
 
 .home-page #guides .about-page__guides-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(1rem, 2.5vw, 1.5rem);
+  gap: clamp(1.15rem, 2.5vw, 1.5rem);
+  margin-top: clamp(2rem, 4vw, 2.75rem);
 }
 
 @media (min-width: 44rem) {
@@ -12906,9 +12920,67 @@ body.photo-viewer-open {
 }
 
 .home-page #guides .about-page__guide-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
   border-radius: 1.25rem;
+  border: 1px solid #e4e8e6;
+  background: #ffffff;
+  color: #141c21;
+  text-align: left;
   overflow: hidden;
   box-shadow: 0 12px 30px rgb(17 24 28 / 7%);
+}
+
+.home-page #guides .about-page__guide-photo {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.home-page #guides .about-page__guide-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.home-page #guides .about-page__guide-info {
+  padding: 1.25rem 1.35rem 1.5rem;
+}
+
+.home-page #guides .about-page__guide-info h3 {
+  margin: 0 0 0.25rem;
+  color: #141c21;
+  font-family: var(--reference-serif);
+  font-size: 1.2rem;
+}
+
+.home-page #guides .about-page__guide-role {
+  color: #147d3f;
+  font-family: var(--editorial-sans-font);
+  font-weight: 600;
+}
+
+.home-page #guides .guides__detail {
+  color: #4f575d;
+  font-family: var(--editorial-sans-font);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.home-page #guides .guides__action {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(2rem, 4vw, 2.75rem);
 }
 
 .home-page #guides .guides__action .button {
@@ -13013,12 +13085,12 @@ body.photo-viewer-open {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  justify-content: center;
-  gap: clamp(0.45rem, 2vw, 1.5rem);
+  justify-content: space-between;
+  gap: clamp(0.4rem, 2vw, 1.5rem);
   width: min(100%, 82rem);
   min-height: 2.25rem;
   margin-inline: auto;
-  padding: 0.2rem 0;
+  padding: 0.2rem 0.5rem;
   white-space: nowrap;
 }
 
@@ -13083,9 +13155,13 @@ body.photo-viewer-open {
 
 .site-header__inner,
 .home-page .site-header__inner {
-  width: min(calc(100% - 2rem), 82rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 82rem;
   margin-inline: auto;
-  padding: 0.55rem 0;
+  padding: 0.45rem 1rem;
   gap: 1rem;
 }
 
