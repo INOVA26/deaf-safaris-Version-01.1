@@ -41,7 +41,7 @@ export function initScrollReveal(root = document, clock = window) {
     '#main-content > section:not(.hero), .site-footer',
   )) {
     const parts = section.querySelectorAll?.(
-      '.reference-trips__heading, .reference-trip, .reference-welcome__photos, .reference-welcome__features > article',
+      '.reference-trips__heading, .reference-trip, .reference-welcome .reference-heading, .about-pillars__item, .partner-network__item, .hero-planner-section .hero__planner',
     );
     if (parts?.length) {
       [...parts].forEach((part, index) => {

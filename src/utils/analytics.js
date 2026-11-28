@@ -8,23 +8,40 @@ export function trackEvent(eventName, params = {}, win = window) {
 }
 
 /**
- * Listens for clicks on any WhatsApp link and sends a GA4 "whatsapp_click" event.
+ * Registers delegated listeners on document for WhatsApp, email, phone, and
+ * booking form tracking across all current and future elements.
  */
 export function initAnalytics(doc = document, win = window) {
   const onClick = (event) => {
-    const link = event.target.closest(
-      'a[href*="wa.me/"], a[href*="whatsapp.com"], [data-track="whatsapp_click"]',
-    );
+    const link = event.target.closest('a[href]');
     if (!link) return;
-    trackEvent(
-      'whatsapp_click',
-      {
-        link_url: link.href || '',
-        source: link.dataset.track || 'whatsapp_link',
-      },
-      win,
-    );
+    const href = link.getAttribute('href') || '';
+
+    if (href.includes('wa.me') || href.includes('api.whatsapp.com')) {
+      trackEvent('whatsapp_click', { link_url: link.href }, win);
+    } else if (href.startsWith('mailto:')) {
+      trackEvent('email_click', { link_url: href }, win);
+    } else if (href.startsWith('tel:')) {
+      trackEvent('phone_click', { link_url: href }, win);
+    }
   };
+
+  const onSubmit = (event) => {
+    const form = event.target;
+    if (
+      !form ||
+      !form.matches('#booking-form, #enquiry-form') ||
+      form.querySelector('[aria-invalid="true"]')
+    ) {
+      return;
+    }
+    trackEvent('booking_submit', { form_id: form.id }, win);
+  };
+
   doc.addEventListener('click', onClick);
-  return () => doc.removeEventListener('click', onClick);
+  doc.addEventListener('submit', onSubmit);
+  return () => {
+    doc.removeEventListener('click', onClick);
+    doc.removeEventListener('submit', onSubmit);
+  };
 }

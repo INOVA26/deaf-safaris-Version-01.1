@@ -2,12 +2,24 @@
 
 Last updated: 28 November 2026 (Africa/Dar_es_Salaam).
 
+## Latest addition — Hero editorial redesign, About organic shapes, ShowcaseBanner, PartnerEcosystem & glassmorphism SafariPlanner (28 November 2026)
+
+- Objective: refine Hero with `Brittany Signature Script` + `Cormorant Garamond` + `Quicksand` on compact mobile height; replace `#our-story` below Hero with pure `#ffffff` background, low-opacity `paw-watermark.png`, 3-tier editorial heading, concise Deaf-led copy, and 4 background-removed uploaded shapes with white sign-language symbols + scroll-reveal; add full-width split `ShowcaseBanner` with pill CTA and 4 script-labelled thumbnails; polish `TripCards`; add `PartnerEcosystem`; and rebuild `#safari-planner` as a responsive animated frosted-glassmorphism section.
+- Files: `index.html`, `src/styles/global.css`, `src/styles/tokens.css`, `src/styles/components.css`, `src/assets/fonts/BrittanySignatureScript.ttf`, `src/assets/images/hero-tanzania-safari.jpg`, `src/assets/images/paw-watermark.png`, `src/assets/images/shape-{1..4}.png`, `src/assets/images/sign-{hands,ily}-white.png`, `src/components/Hero.js`, `src/components/About.js`, `src/components/ShowcaseBanner.js`, `src/components/TripCards.js`, `src/components/PartnerEcosystem.js`, `src/main.js`, `src/utils/scrollReveal.js`, `tests/heroMotion.test.js`, `tests/website.test.js`, and continuity docs.
+- Checks: `npx prettier --write`, `npm run lint`, `npm test` (45/45 passing), and `npm run build` (built in 813ms) all pass.
+- Exact stopping point: implementation, tests, build, and continuity docs updated; committing and pushing to `origin/main`.
+
+## Latest addition — Hero typography, Tanzania wildlife/Kilimanjaro visual, and glassmorphism planner section (28 November 2026)
+
+- Objective: remove the white button background from the mobile menu icon, update Hero typography to editorial serif (`Cormorant Garamond`) + script (`Great Vibes`), add animated Tanzania wildlife & Kilimanjaro backdrop (`src/assets/images/hero-tanzania-safari.jpg` with Ken Burns motion), and separate the glassmorphism `#hero-planner` into its own `#safari-planner` section below the Hero.
+- Files: `index.html`, `src/components/Hero.js`, `src/assets/images/hero-tanzania-safari.jpg`, `src/styles/tokens.css`, `src/styles/components.css`, `tests/heroMotion.test.js`, and continuity docs.
+
 ## Latest addition — Analytics, Floating WhatsApp button and Booking Request form (28 November 2026)
 
-- Objective: add GA4 (`G-XXXXXXX`) and Microsoft Clarity (`XXXXXXX`) async scripts, event tracking (`whatsapp_click`, `booking_submit`), a site-wide floating WhatsApp button, and a WhatsApp-based Booking Request form section with "Book Now" buttons in the Header and Hero.
+- Objective: add GA4 (`G-5QQNYRFY71`) and Microsoft Clarity (`XXXXXXX`) async scripts, delegated event tracking (`whatsapp_click`, `email_click`, `phone_click`, `booking_submit`), a site-wide floating WhatsApp button, and a WhatsApp-based Booking Request form section with "Book Now" buttons in the Header and Hero.
 - Completed locally:
-  - `index.html`: added async Google Analytics 4 (`G-XXXXXXX`) and Microsoft Clarity (`XXXXXXX`) scripts to `<head>`.
-  - `src/utils/analytics.js`: added `trackEvent` and `initAnalytics` to send `whatsapp_click` on any WhatsApp link click and `booking_submit` on valid booking form submission.
+  - `index.html`: added async Google Analytics 4 (`G-5QQNYRFY71`) and Microsoft Clarity (`XXXXXXX`) scripts to `<head>`.
+  - `src/utils/analytics.js`: added `trackEvent` and `initAnalytics` using delegated `document` listeners for `whatsapp_click` (`wa.me` / `api.whatsapp.com`), `email_click` (`mailto:`), `phone_click` (`tel:`), and `booking_submit` (`#booking-form`, `#enquiry-form`).
   - `src/components/FloatingWhatsApp.js`: fixed green WhatsApp button at bottom-right (`https://wa.me/255782828036` with pre-filled message), icon-only on mobile and "Chat with us" label on desktop, `data-track="whatsapp_click"`, mobile footer bottom padding and desktop `.chat-widget` offset so nothing overlaps.
   - `src/components/BookingRequest.js`: `#booking-request` section with Full name, Country, Email, Which safari (populated from `src/data/destinations.js` plus "Not sure yet / custom trip"), Travel date, Adults & Children, Deaf/hard of hearing (Yes/No), Preferred sign language, and optional Message. Validates required fields with visible inline text errors and `role="alert"` summary, formats a multi-line WhatsApp message, opens `https://wa.me/255782828036?text=...` via `encodeURIComponent`, shows confirmation message, and never stores or transmits data to a server. Includes `data-track="booking_submit"`.
   - `src/components/Header.js` & `src/components/Hero.js`: added "Book Now" buttons (`href="#booking-request"`, `data-track="book_now_click"`).

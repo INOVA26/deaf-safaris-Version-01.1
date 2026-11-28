@@ -1,49 +1,77 @@
-import portrait from '../assets/images/about-mountain-portrait.jpg';
-import group from '../assets/images/team-group.jpeg';
-import safari from '../assets/images/destinations/ngorongoro-1.jpg';
-import giraffes from '../assets/images/deaf-safaris/arusha-giraffe.png';
-import { PawTrail } from './PawTrail.js';
+import pawWatermark from '../assets/images/paw-watermark.png';
+import shapeOne from '../assets/images/shape-1.png';
+import shapeTwo from '../assets/images/shape-2.png';
+import shapeThree from '../assets/images/shape-3.png';
+import shapeFour from '../assets/images/shape-4.png';
+import signHandsWhite from '../assets/images/sign-hands-white.png';
+import signIlyWhite from '../assets/images/sign-ily-white.png';
 
-const highlights = [
-  [
-    'Personal journeys',
-    'Start with what inspires you. Shape your ideas around your interests, your people and your pace.',
-  ],
-  [
-    'Shared understanding',
-    'Tell us how you like to communicate. Include signing and written preferences in your plans.',
-  ],
-  [
-    'Extraordinary places',
-    'Explore mountain landscapes, open grasslands and Tanzania’s remarkable wildlife.',
-  ],
-  [
-    'Thoughtful planning',
-    'Keep your dates, route ideas and questions together in a personal safari brief.',
-  ],
-  [
-    'Room for everyone',
-    'Plan with Deaf and hard-of-hearing travellers, signing families and friends in mind. Discuss what each person needs to feel included.',
-  ],
-  [
-    'Travel with care',
-    'Make respect for wildlife, local customs and the places you visit part of your journey. Leave room to observe, learn and connect.',
-  ],
+const pillars = [
+  {
+    title: 'Sign Language',
+    copy: 'Deaf and signing guides fluent in ASL, BSL, TSL, and International Sign.',
+    cta: 'Meet Our Team',
+    href: '#guides',
+    featured: false,
+    img: signHandsWhite,
+    shape: shapeOne,
+  },
+  {
+    title: 'Visual Communication',
+    copy: 'Written briefings, visual alerts, and direct communication at every step.',
+    cta: 'Our Approach',
+    href: '#mission-vision',
+    featured: true,
+    icon: `<path d="M13 21c0-4.4 4.5-8 10-8s10 3.6 10 8-4.5 8-10 8c-1.5 0-3-.3-4.3-.8L13 31l1.5-4.2C13.5 25.2 13 23.2 13 21Z"/><path d="M27 33.5c1.3.4 2.7.5 4 .5 1.4 0 2.7-.2 3.9-.7L40 36l-1.3-3.7c1-1.3 1.6-2.8 1.6-4.5 0-3.2-2.4-5.9-5.8-6.8"/>`,
+    shape: shapeTwo,
+  },
+  {
+    title: 'Deaf-Friendly Care',
+    copy: 'Warm, inclusive hospitality tailored for Deaf travellers, families, and friends.',
+    cta: 'Explore Parks',
+    href: '#traveller-destinations',
+    featured: false,
+    img: signIlyWhite,
+    shape: shapeThree,
+  },
+  {
+    title: 'Personal Support',
+    copy: 'Message us on WhatsApp to plan dates, group size, and sign preferences.',
+    cta: 'Book Now',
+    href: '#booking-request',
+    featured: false,
+    icon: `<rect x="13" y="16" width="22" height="20" rx="2.5"/><path d="M19 13v5M29 13v5M13 22h22"/><circle cx="33" cy="34" r="6" fill="none"/><path d="M33 31v3l2 1.5"/>`,
+    shape: shapeFour,
+  },
 ];
 
 export function About() {
   return `<section class="reference-welcome" id="our-story" aria-labelledby="about-heading">
-    <div class="reference-container">
-      <header class="reference-heading"><p class="reference-eyebrow">Why Choose Us</p><h2 id="about-heading">Welcome to Deaf Safaris</h2><p>At Deaf Safaris, we believe that everyone deserves to experience the magic of the wild.<br />Discover Tanzania with your interests, pace and communication preferences in mind.</p></header>
-      <div class="reference-welcome__grid">
-        <div class="reference-welcome__photos">
-          <img src="${group}" alt="The Deaf Safaris team at Kilimanjaro’s summit." loading="lazy" width="975" height="1280" />
-          <img src="${safari}" alt="An elephant beside safari vehicles in Ngorongoro Crater." loading="lazy" width="640" height="420" />
-          <img src="${giraffes}" alt="Giraffes together in Arusha National Park." loading="lazy" width="640" height="420" />
-          <img src="${portrait}" alt="Ertines beside the Kilimanjaro glaciers." loading="lazy" width="581" height="839" />
-        </div>
-        <div class="reference-welcome__features">${PawTrail()}${highlights.map(([title, copy], index) => `<article><span class="reference-welcome__number">0${index + 1}</span><h3>${title}</h3><p>${copy}</p></article>`).join('')}</div>
-      </div>
+    <div class="reference-welcome__paw-bg" aria-hidden="true">
+      <img src="${pawWatermark}" alt="" loading="lazy" />
+    </div>
+    <div class="reference-container reference-welcome__content">
+      <header class="reference-heading"><p class="reference-eyebrow">Bespoke Trip Planner</p><p class="reference-subhead">Well-Connected Travel Organizer</p><h2 id="about-heading">Trusted Local Tour Operator</h2><p>As a Deaf-led team in Tanzania, we craft inclusive safaris and Kilimanjaro climbs guided in your preferred sign language — personal, visual, and barrier-free.</p></header>
+      <ul class="about-pillars" role="list">
+        ${pillars
+          .map(
+            ({ title, copy, cta, href, featured, img, icon, shape }) => `
+          <li class="about-pillars__item${featured ? ' is-featured' : ''}">
+            <div class="about-pillars__badge" aria-hidden="true">
+              <img class="about-pillars__blob" src="${shape}" alt="" loading="lazy" />
+              ${
+                img
+                  ? `<img class="about-pillars__symbol" src="${img}" alt="" loading="lazy" />`
+                  : `<svg class="about-pillars__icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">${icon}</svg>`
+              }
+            </div>
+            <h3>${title}</h3>
+            <p>${copy}</p>
+            <a class="about-pillars__link" href="${href}">${cta}</a>
+          </li>`,
+          )
+          .join('')}
+      </ul>
     </div>
   </section>`;
 }

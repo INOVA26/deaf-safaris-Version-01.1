@@ -1168,6 +1168,8 @@ test('rendered sections have unique IDs, working internal links, and labelled in
     const names = [
       'Header',
       'Hero',
+      'ShowcaseBanner',
+      'PartnerEcosystem',
       'TripCards',
       'Places',
       'PromiseBanner',
@@ -1196,7 +1198,9 @@ test('rendered sections have unique IDs, working internal links, and labelled in
     const rendered = await Promise.all(
       names.map(async (name) => {
         const module = await server.ssrLoadModule(`/src/components/${name}.js`);
-        return module[name]();
+        return name === 'Hero'
+          ? `${module.Hero()}${module.SafariPlanner()}`
+          : module[name]();
       }),
     );
     const html = `<main id="main-content">${rendered.join('')}</main>`;

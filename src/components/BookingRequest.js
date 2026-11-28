@@ -1,5 +1,4 @@
 import { destinations } from '../data/destinations.js';
-import { trackEvent } from '../utils/analytics.js';
 
 const WHATSAPP_NUMBER = '255782828036';
 
@@ -343,7 +342,6 @@ export function initBookingRequest(root = document, win = window) {
     confirmation.textContent =
       'Thank you! WhatsApp is opening. Please press Send in WhatsApp to complete your request.';
     confirmation.hidden = false;
-    trackEvent('booking_submit', { safari: values.safari }, win);
     win.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 

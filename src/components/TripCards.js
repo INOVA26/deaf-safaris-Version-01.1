@@ -3,7 +3,13 @@ import { TourCard } from './TourCard.js';
 
 export function TripCards() {
   return `<section class="reference-trips" id="destinations" aria-labelledby="tour-heading">
-    <header class="reference-trips__heading"><h2 id="tour-heading">All Tours &amp; Destinations</h2><a href="#traveller-destinations">See More Tours <span aria-hidden="true">→</span></a></header>
+    <header class="reference-trips__heading">
+      <div>
+        <p class="reference-trips__script">Handpicked Journeys</p>
+        <h2 id="tour-heading">All Tours &amp; Destinations</h2>
+      </div>
+      <a href="#traveller-destinations">See More Tours <span aria-hidden="true">→</span></a>
+    </header>
     <div class="reference-trip-grid">${['kilimanjaro', 'ngorongoro', 'serengeti']
       .map((id) => TourCard(destinations.find((place) => place.id === id)))
       .join('')}</div>

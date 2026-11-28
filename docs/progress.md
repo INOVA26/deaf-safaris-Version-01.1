@@ -1,8 +1,22 @@
 # Project progress
 
+## 28 November 2026 — Editorial Hero, About organic shapes, ShowcaseBanner, PartnerEcosystem & glassmorphism SafariPlanner
+
+- Bundled `Brittany Signature Script` (`src/assets/fonts/BrittanySignatureScript.ttf`) and added `Quicksand` + `Cormorant Garamond` for cohesive editorial typography across Hero and landing sections.
+- Redesigned `#home` Hero with crisp white script kicker, uppercase `Cormorant Garamond` display heading, compact mobile height, and removed clutter/CTAs into the navbar.
+- Redesigned `#our-story` (`About.js`) on `#ffffff` with `paw-watermark.png` background, 3-tier heading, concise Deaf-led copy, and 4 background-removed uploaded shapes (`shape-1..4.png`) containing white sign-language symbols (`sign-hands-white.png`, `sign-ily-white.png`) with staggered scroll-reveal (`scrollReveal.js`).
+- Added `ShowcaseBanner.js` (full-width split photo stage with pill CTA, script kicker, and 4 script-labelled clickable thumbnails), polished `TripCards.js`, added `PartnerEcosystem.js`, and rebuilt `SafariPlanner` (`Hero.js`) as a responsive animated frosted-glassmorphism section.
+- Validation: `npm run lint`, `npm test` (45/45), and `npm run build` pass.
+
+## 28 November 2026 — Hero redesign and separate glassmorphism planner
+
+- Removed the white pill background on `.home-page .site-header .menu-toggle` so only the menu icon renders on mobile.
+- Added `Cormorant Garamond` (editorial serif) and `Great Vibes` (script accent) fonts in `index.html`, updated `Hero.js` with `"Tanzania Beyond Words"` script kicker + `"Wander with Us, Plan Your Next Escape!"`, and generated `src/assets/images/hero-tanzania-safari.jpg` (elephants, giraffes, acacia savannah, and Kilimanjaro) with Ken Burns motion.
+- Separated `#hero-planner` into its own `#safari-planner` glassmorphism section directly below the Hero.
+
 ## 28 November 2026 — Analytics, Floating WhatsApp button, and Booking Request form
 
-- Added async Google Analytics 4 (`G-XXXXXXX`) and Microsoft Clarity (`XXXXXXX`) scripts to `index.html`, plus `src/utils/analytics.js` to fire `whatsapp_click` on WhatsApp link clicks and `booking_submit` on valid booking form submissions.
+- Added async Google Analytics 4 (`G-5QQNYRFY71`) and Microsoft Clarity (`XXXXXXX`) scripts to `index.html`, plus `src/utils/analytics.js` with delegated `document` listeners for `whatsapp_click`, `email_click`, `phone_click`, and `booking_submit`.
 
 - Added `src/components/FloatingWhatsApp.js` with a fixed bottom-right green WhatsApp button (`https://wa.me/255782828036` with pre-filled message, `data-track="whatsapp_click"`), icon-only on mobile and "Chat with us" label on desktop, with mobile footer clearance and desktop chat-widget offset.
 - Added `src/components/BookingRequest.js` (`#booking-request`) with Full name, Country, Email, Which safari (`destinations` + "Not sure yet / custom trip"), Travel date, Adults & Children, Deaf/hard of hearing (Yes/No), Preferred sign language, and optional Message. Validates required fields with visible text errors (no sound-only alerts), formats a line-by-line WhatsApp message, opens `https://wa.me/255782828036?text=...` via `encodeURIComponent`, displays on-page confirmation, and never stores or sends data to a server (`data-track="booking_submit"`).

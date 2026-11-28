@@ -9,7 +9,7 @@ import { initResponsiveRows } from './utils/responsiveRows.js';
 import { Footer, initFooter } from './components/Footer.js';
 import { Header, initHeader } from './components/Header.js';
 import { Chat, initChat } from './components/Chat.js';
-import { Hero, initHeroPlanner } from './components/Hero.js';
+import { Hero, SafariPlanner, initHeroPlanner } from './components/Hero.js';
 import { initHeroBackdrop } from './utils/heroBackdrop.js';
 import { TripCards, initTripCards } from './components/TripCards.js';
 import { Places } from './components/Places.js';
@@ -19,7 +19,8 @@ import { initGalleryCarousel } from './utils/galleryCarousel.js';
 import { FeaturedTrips } from './components/FeaturedTrips.js';
 import { initPlannerDropdowns } from './utils/plannerDropdowns.js';
 import { About } from './components/About.js';
-import { TravelFeatures } from './components/TravelFeatures.js';
+import { PartnerEcosystem } from './components/PartnerEcosystem.js';
+import { ShowcaseBanner, initShowcaseBanner } from './components/ShowcaseBanner.js';
 import { TravelInsights, initTravelInsights } from './components/TravelInsights.js';
 import { BookingRequest, initBookingRequest } from './components/BookingRequest.js';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp.js';
@@ -53,9 +54,11 @@ app.innerHTML = `
     <main id="main-content" tabindex="-1">
       <div id="page-banner" hidden></div>
       ${Hero()}
-      ${TravelFeatures()}
       ${About()}
+      ${ShowcaseBanner()}
       ${TripCards()}
+      ${PartnerEcosystem()}
+      ${SafariPlanner()}
       ${PromiseBanner()}
       ${Places()}
       ${ReviewPreview()}
@@ -94,6 +97,7 @@ const disposePhotoGallery = initPhotoGallery();
 const disposeReviews = initReviews();
 const disposeReviewPreview = initReviewPreview();
 const disposePromiseBanner = initPromiseBanner();
+const disposeShowcaseBanner = initShowcaseBanner();
 const disposeGalleryCarousel = initGalleryCarousel();
 const disposeTravelInsights = initTravelInsights();
 const disposeBookingRequest = initBookingRequest();
@@ -163,6 +167,7 @@ if (import.meta.hot) {
     disposeReviews();
     disposeReviewPreview();
     disposePromiseBanner();
+    disposeShowcaseBanner();
     disposeGalleryCarousel();
     disposeTravelInsights();
     disposeBookingRequest();

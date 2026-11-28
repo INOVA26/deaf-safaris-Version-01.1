@@ -538,6 +538,10 @@
   --booking-success-bg: #ecfdf3;
   --booking-success-border: #abefc6;
   --booking-radius: 1.25rem;
+  --hero-display-font: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --hero-script-font:
+    'Brittany Signature Script', 'Sacramento', 'Brush Script MT', cursive;
+  --editorial-sans-font: 'Quicksand', 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
 @media (min-width: 64rem) {

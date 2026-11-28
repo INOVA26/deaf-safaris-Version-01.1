@@ -337,19 +337,19 @@ test('reference hero retains labelled safari search fields without unverified cl
     appType: 'custom',
   });
   try {
-    const { Hero } = await server.ssrLoadModule('/src/components/Hero.js');
-    const markup = Hero();
+    const { Hero, SafariPlanner } = await server.ssrLoadModule(
+      '/src/components/Hero.js',
+    );
+    const markup = Hero() + SafariPlanner();
     assert.equal([...markup.matchAll(/class="hero__background is-active"/g)].length, 1);
-    assert.match(markup, /team-group\.jpeg/);
-    assert.match(markup, /Adventure for<br \/>Today &amp; Tomorrow/);
-    assert.match(markup, /hero__review-previews/);
+    assert.match(markup, /hero-tanzania-safari\.jpg/);
+    assert.match(markup, /DEAF SAFARIS<br \/>TANZANIA/);
+    assert.match(markup, /hero__script-kicker/);
+    assert.doesNotMatch(markup, /hero__cta-link/);
     assert.doesNotMatch(markup, /data-backdrop-toggle/);
-    assert.equal([...markup.matchAll(/data-hero-copy=/g)].length, 6);
+    assert.equal([...markup.matchAll(/data-hero-copy=/g)].length, 9);
     assert.match(markup, /class="hero__planner-row"/);
     assert.doesNotMatch(markup, /Furniture|420\+|100%|Nations welcomed|12\+ reviews/);
-    for (const id of ['destinations', 'guides', 'about', 'reviews']) {
-      assert.ok(markup.includes(`href="#${id}"`));
-    }
     for (const name of ['destination', 'season', 'sign-language', 'travellers']) {
       assert.ok(markup.includes(`id="hero-${name}"`));
       assert.ok(markup.includes(`for="hero-${name}"`));
