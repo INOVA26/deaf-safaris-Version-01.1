@@ -1,5 +1,12 @@
 # Project progress
 
+## 28 November 2026 — Know More CTA, AboutPage editorial overlapping blocks & earthy Reviews From Visitors band
+
+- Added a gold `Know More` pill button under the 4 organic-shape Deaf Safaris pillars in `About.js` linking to `#about`.
+- Enhanced `AboutPage.js` with a brush-edge banner divider and two alternating overlapping-photo story bands (`Private, Sign-Accessible Itineraries` and `Visual-First Guiding & Personal Care`) on white and warm-sand backgrounds.
+- Added `src/components/VisitorReviewsBand.js` (`#visitor-reviews`) with an earthy safari-brown textured band, 3 crisp white review cards (clearly labelled as sample stories until verified reviews arrive), prev/next arrows, and a gold `View All` pill linking to `#reviews`.
+- Validation: `npm run lint`, `npm test` (45/45), and `npm run build` pass.
+
 ## 28 November 2026 — Streamlined landing page, Booking UX, Compact Gallery, Single-Row Top Bar & Email Fix
 
 - Streamlined homepage in `src/main.js` from 14 sections down to 9 focused sections (`Hero`, `About`, `ShowcaseBanner`, `TripCards`, `PartnerEcosystem`, `SafariPlanner`, `GalleryResources`, `Guides`, `BookingRequest`) and routed `#travel-insights` as a dedicated opening page linked from `Footer.js`.

@@ -1182,6 +1182,7 @@ test('rendered sections have unique IDs, working internal links, and labelled in
       'SafariResults',
       'About',
       'Guides',
+      'VisitorReviewsBand',
       'PhotoGallery',
       'AboutPage',
       'MissionVisionPage',

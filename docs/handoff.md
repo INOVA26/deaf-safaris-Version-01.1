@@ -2,6 +2,13 @@
 
 Last updated: 28 November 2026 (Africa/Dar_es_Salaam).
 
+## Latest addition — Unique-Safaris-inspired Know More CTA, AboutPage overlapping story blocks & earthy Reviews From Visitors band (28 November 2026)
+
+- Objective: add a warm gold `Know More` pill button below the 4 Deaf Safaris pillars in `#our-story` linking to `#about`, enhance `#about` (`AboutPage.js`) with a brush-edge banner divider and alternating overlapping 2-photo editorial blocks (*Private, Sign-Accessible Itineraries* & *Visual-First Guiding & Personal Care*), and add an earthy textured `Reviews From Visitors` 3-card preview band (`VisitorReviewsBand.js`) with prev/next controls and `View All` → `#reviews` above `#booking-request`.
+- Files: `src/components/About.js`, `src/components/AboutPage.js`, `src/components/VisitorReviewsBand.js`, `src/main.js`, `src/styles/components.css`, `tests/website.test.js`, `docs/handoff.md`, `docs/progress.md`.
+- Checks: `npx prettier --write`, `npm run lint`, `npm test` (45/45 passing), and `npm run build` (built in 1.42s) all pass.
+- Exact stopping point: committed and pushed to `origin/main`.
+
 ## Latest addition — Streamlined landing page, Booking UX, Compact Gallery, Single-Row Top Bar & Email Fix (28 November 2026)
 
 - Objective: streamline the homepage from 14 sections to 9 high-converting sections (removing duplicate `PromiseBanner`, `Places`, `FeaturedTrips`, `ReviewPreview` from homepage scroll and routing `TravelInsights` as its own `#travel-insights` opening page), redesign `#booking-request` into a scannable 3-step form, remove duplicate CTAs in `SafariPlanner` and `Header`, replace the tall homepage gallery carousel with a compact 4-photo preview grid linking to `#photo-gallery`, update contact email to `info@deafsafaris.co.tz`, and redesign the top bar to show phone + email + text language dropdown in one row.

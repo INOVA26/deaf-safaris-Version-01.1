@@ -23,6 +23,10 @@ import { BookingRequest, initBookingRequest } from './components/BookingRequest.
 import { FloatingWhatsApp } from './components/FloatingWhatsApp.js';
 import { initAnalytics } from './utils/analytics.js';
 import { Guides } from './components/Guides.js';
+import {
+  VisitorReviewsBand,
+  initVisitorReviewsBand,
+} from './components/VisitorReviewsBand.js';
 import { PhotoGallery, initPhotoGallery } from './components/PhotoGallery.js';
 import { AboutPage, initAboutPage } from './components/AboutPage.js';
 import { MissionVisionPage } from './components/MissionVisionPage.js';
@@ -57,6 +61,7 @@ app.innerHTML = `
       ${SafariPlanner()}
       ${GalleryResources()}
       ${Guides()}
+      ${VisitorReviewsBand()}
       ${BookingRequest()}
       ${TravelInsights()}
       ${SafariResults()}
@@ -88,6 +93,7 @@ const disposeDestinationPages = initDestinationPages();
 const disposePhotoGallery = initPhotoGallery();
 const disposeReviews = initReviews();
 const disposeShowcaseBanner = initShowcaseBanner();
+const disposeVisitorReviewsBand = initVisitorReviewsBand();
 const disposeGalleryCarousel = initGalleryCarousel();
 const disposeTravelInsights = initTravelInsights();
 const disposeBookingRequest = initBookingRequest();
@@ -156,6 +162,7 @@ if (import.meta.hot) {
     disposePhotoGallery();
     disposeReviews();
     disposeShowcaseBanner();
+    disposeVisitorReviewsBand();
     disposeGalleryCarousel();
     disposeTravelInsights();
     disposeBookingRequest();

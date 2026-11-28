@@ -72,6 +72,9 @@ export function About() {
           )
           .join('')}
       </ul>
+      <div class="about-pillars__cta-row">
+        <a class="button about-pillars__more" href="#about">Know More</a>
+      </div>
     </div>
   </section>`;
 }

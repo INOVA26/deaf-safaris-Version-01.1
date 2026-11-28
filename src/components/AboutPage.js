@@ -129,6 +129,38 @@ export function AboutPage() {
     <div class="about-page__scroll-hint" aria-hidden="true">
       <span></span>
     </div>
+    <div class="about-page__brush-edge" aria-hidden="true"></div>
+  </div>
+
+  <div class="about-unique-band about-unique-band--white">
+    <div class="container about-unique-intro">
+      <h2>What Makes Deaf Safaris Unique in Tanzania</h2>
+      <p><strong>Deaf Safaris specializes exclusively in accessible Tanzania safaris and Kilimanjaro climbs.</strong></p>
+      <p>Guided by a Deaf-inclusive local team in Tanzania, we combine deep knowledge of the Serengeti, Ngorongoro, Tarangire, and Kilimanjaro with natural sign-language communication — so every wildlife sighting, briefing, and cultural moment is clear, visual, and shared.</p>
+    </div>
+    <div class="container about-unique-split">
+      <div class="about-unique-photos">
+        <img class="about-unique-photos__back" src="${gallery1}" alt="Elephants walking across Tanzania's savannah." width="640" height="420" loading="lazy" decoding="async" />
+        <img class="about-unique-photos__front" src="${gallery3}" alt="Wide Serengeti grasslands under open skies." width="640" height="420" loading="lazy" decoding="async" />
+      </div>
+      <div class="about-unique-copy">
+        <h3>Private, Sign-Accessible Itineraries</h3>
+        <p>Every journey is custom-designed around your pace, interests, and preferred sign language (ASL, BSL, Tanzanian Sign Language, or International Sign). Whether you travel solo, as a signing family, or with a group of friends, you choose how long to linger at each sighting and how each day unfolds.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-unique-band about-unique-band--sand">
+    <div class="container about-unique-split about-unique-split--reverse">
+      <div class="about-unique-copy">
+        <h3>Visual-First Guiding &amp; Personal Care</h3>
+        <p>Clear communication starts long before you land in Tanzania. From written pre-trip briefings and WhatsApp planning to attentive visual alerts on safari drives and mountain routes, our team stays with you from arrival to departure so nothing is ever lost in translation.</p>
+      </div>
+      <div class="about-unique-photos">
+        <img class="about-unique-photos__back" src="${teamPhoto}" alt="The Deaf Safaris team together at Kilimanjaro's summit." width="640" height="420" loading="lazy" decoding="async" />
+        <img class="about-unique-photos__front" src="${gallery2}" alt="Giraffes walking across the Tanzania savannah." width="640" height="420" loading="lazy" decoding="async" />
+      </div>
+    </div>
   </div>
 
   <nav class="container about-page__chapters" aria-label="About us sections">
