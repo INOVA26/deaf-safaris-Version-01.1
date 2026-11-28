@@ -62,6 +62,16 @@ app.innerHTML = `
       ${GalleryResources()}
       ${Guides()}
       ${VisitorReviewsBand()}
+      <section class="booking-cta-band" aria-labelledby="booking-cta-heading">
+        <div class="container">
+          <div class="booking-cta-band__card">
+            <p class="booking-cta-band__script">Ready to Explore?</p>
+            <h2 id="booking-cta-heading">Book Your Tanzania Safari</h2>
+            <p>Fill out our quick 3-step booking request and send your safari details directly to our Deaf-led team on WhatsApp — no payment required.</p>
+            <a class="booking-cta-band__btn" href="#booking-request" data-track="book_now_click">Open Booking Form →</a>
+          </div>
+        </div>
+      </section>
       ${BookingRequest()}
       ${TravelInsights()}
       ${SafariResults()}
@@ -190,6 +200,7 @@ function syncPageView() {
   document.body.classList.toggle('reviews-page', reviewsPage);
   const extraPages = [
     'enquiries',
+    'booking-request',
     'planning',
     'photo-gallery',
     'traveller-destinations',
@@ -220,6 +231,7 @@ function syncPageView() {
     about: 'About us',
     reviews: 'Traveller reviews',
     enquiries: 'Plan your safari',
+    'booking-request': 'Book your safari',
     planning: 'Planning your journey',
     'photo-gallery': 'Photo gallery',
     'traveller-destinations': 'Explore Tanzania',
