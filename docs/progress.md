@@ -1,5 +1,13 @@
 # Project progress
 
+## 28 November 2026 — Streamlined landing page, Booking UX, Compact Gallery, Single-Row Top Bar & Email Fix
+
+- Streamlined homepage in `src/main.js` from 14 sections down to 9 focused sections (`Hero`, `About`, `ShowcaseBanner`, `TripCards`, `PartnerEcosystem`, `SafariPlanner`, `GalleryResources`, `Guides`, `BookingRequest`) and routed `#travel-insights` as a dedicated opening page linked from `Footer.js`.
+- Redesigned `BookingRequest.js` into a scannable 3-step form (`01 Your Details`, `02 Trip & Group`, `03 Sign Language & Notes`) with aligned intro cards and removed duplicate buttons from `SafariPlanner` and `Header`.
+- Replaced the tall homepage `GalleryResources.js` carousel with a compact 4-photo preview grid linking directly to `#photo-gallery`, and polished responsive sizing for `Guides` and `Footer`.
+- Updated email to `info@deafsafaris.co.tz` (`UtilityBar.js`, `Chat.js`) and redesigned the top utility bar to show phone, email, and text language dropdown in one clean horizontal row.
+- Validation: `npm run lint`, `npm test` (45/45), and `npm run build` pass.
+
 ## 28 November 2026 — Editorial Hero, About organic shapes, ShowcaseBanner, PartnerEcosystem & glassmorphism SafariPlanner
 
 - Bundled `Brittany Signature Script` (`src/assets/fonts/BrittanySignatureScript.ttf`) and added `Quicksand` + `Cormorant Garamond` for cohesive editorial typography across Hero and landing sections.

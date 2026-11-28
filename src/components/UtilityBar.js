@@ -70,7 +70,7 @@ export function UtilityBar() {
         </div>
         <div class="utility-bar__contacts">
           <a href="tel:+255693442933">+255 693 442 933</a>
-          <a href="mailto:Josephernesti82@gmail.com">Josephernesti82@gmail.com</a>
+          <a href="mailto:info@deafsafaris.co.tz">info@deafsafaris.co.tz</a>
         </div>
         <div class="utility-bar__region">
           <span>Arusha, Tanzania</span>

@@ -99,9 +99,6 @@ export function SafariPlanner() {
           )}
           </details>
         </form>
-        <div class="hero__book-row">
-          <a class="button hero__book-now" href="#booking-request" data-track="book_now_click">Book Now</a>
-        </div>
         <p class="hero__planner-note sr-only" id="hero-planner-note" data-i18n="planner.note">Explore safari ideas, then create a personal brief. Draft itineraries; dates and sign-language support to be confirmed.</p>
       </div>
     </section>

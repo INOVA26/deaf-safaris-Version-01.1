@@ -12,11 +12,8 @@ import { Chat, initChat } from './components/Chat.js';
 import { Hero, SafariPlanner, initHeroPlanner } from './components/Hero.js';
 import { initHeroBackdrop } from './utils/heroBackdrop.js';
 import { TripCards, initTripCards } from './components/TripCards.js';
-import { Places } from './components/Places.js';
-import { PromiseBanner, initPromiseBanner } from './components/PromiseBanner.js';
 import { GalleryResources } from './components/GalleryResources.js';
 import { initGalleryCarousel } from './utils/galleryCarousel.js';
-import { FeaturedTrips } from './components/FeaturedTrips.js';
 import { initPlannerDropdowns } from './utils/plannerDropdowns.js';
 import { About } from './components/About.js';
 import { PartnerEcosystem } from './components/PartnerEcosystem.js';
@@ -32,7 +29,6 @@ import { MissionVisionPage } from './components/MissionVisionPage.js';
 import { CertificatesPage } from './components/CertificatesPage.js';
 import { Planning, initPlanning } from './components/Planning.js';
 import { Reviews, initReviews } from './components/Reviews.js';
-import { ReviewPreview, initReviewPreview } from './components/ReviewPreview.js';
 import {
   DestinationListings,
   initDestinationListings,
@@ -59,14 +55,10 @@ app.innerHTML = `
       ${TripCards()}
       ${PartnerEcosystem()}
       ${SafariPlanner()}
-      ${PromiseBanner()}
-      ${Places()}
-      ${ReviewPreview()}
       ${GalleryResources()}
       ${Guides()}
-      ${FeaturedTrips()}
-      ${TravelInsights()}
       ${BookingRequest()}
+      ${TravelInsights()}
       ${SafariResults()}
       ${AboutPage()}
       ${MissionVisionPage()}
@@ -95,8 +87,6 @@ const disposeAboutPage = initAboutPage();
 const disposeDestinationPages = initDestinationPages();
 const disposePhotoGallery = initPhotoGallery();
 const disposeReviews = initReviews();
-const disposeReviewPreview = initReviewPreview();
-const disposePromiseBanner = initPromiseBanner();
 const disposeShowcaseBanner = initShowcaseBanner();
 const disposeGalleryCarousel = initGalleryCarousel();
 const disposeTravelInsights = initTravelInsights();
@@ -165,8 +155,6 @@ if (import.meta.hot) {
     disposeDestinationPages();
     disposePhotoGallery();
     disposeReviews();
-    disposeReviewPreview();
-    disposePromiseBanner();
     disposeShowcaseBanner();
     disposeGalleryCarousel();
     disposeTravelInsights();
@@ -198,6 +186,7 @@ function syncPageView() {
     'planning',
     'photo-gallery',
     'traveller-destinations',
+    'travel-insights',
     'mission-vision',
     'certificates',
     ...detailPlaces.map((place) => `place-${place.id}`),
@@ -227,6 +216,7 @@ function syncPageView() {
     planning: 'Planning your journey',
     'photo-gallery': 'Photo gallery',
     'traveller-destinations': 'Explore Tanzania',
+    'travel-insights': 'Travel insights',
     'mission-vision': 'Our mission & vision',
     certificates: 'Certificates',
   };

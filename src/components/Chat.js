@@ -49,7 +49,7 @@ export function Chat() {
           <button class="chat-widget__channel is-active" type="button" data-chat-channel="email" aria-pressed="true">${contactIcons.mail} Email</button>
           <button class="chat-widget__channel" type="button" data-chat-channel="whatsapp" aria-pressed="false">${contactIcons.message} WhatsApp</button>
         </div>
-        <p class="chat-widget__recipient"><span>To</span><strong data-chat-recipient>Josephernesti82@gmail.com</strong></p>
+        <p class="chat-widget__recipient"><span>To</span><strong data-chat-recipient>info@deafsafaris.co.tz</strong></p>
         <form class="chat-widget__composer" id="chat-composer">
           <label for="chat-message">Your message</label>
           <textarea id="chat-message" rows="5" required placeholder="Write your email message here..."></textarea>
@@ -80,7 +80,7 @@ export function initChat() {
   const brief = panel.querySelector('.chat-widget__brief');
   let channel = 'email';
   const recipients = {
-    email: 'Josephernesti82@gmail.com',
+    email: 'info@deafsafaris.co.tz',
     whatsapp: '+255 693 442 933',
   };
   const channelHandlers = new Map();

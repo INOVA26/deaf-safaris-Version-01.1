@@ -44,15 +44,15 @@ export function BookingRequest() {
     <section class="booking-section" id="booking-request" aria-labelledby="booking-heading">
       <div class="container booking-section__inner">
         <div class="booking-section__intro">
-          <p class="reference-eyebrow">Direct booking request</p>
-          <h2 id="booking-heading" class="reference-heading">Book your safari</h2>
+          <p class="booking-section__script">Direct Booking</p>
+          <h2 id="booking-heading" class="booking-section__title">Book Your Safari</h2>
           <p class="booking-section__subtitle">
-            Share your trip details below. When you submit, WhatsApp will open with your request ready to send — nothing is stored or sent to a server.
+            Share your trip details below. Pressing send opens WhatsApp with your request ready — nothing is stored on any server.
           </p>
-          <ul class="booking-section__highlights" aria-label="Booking highlights">
-            <li>Clear, text-based confirmation — no phone calls required</li>
-            <li>Deaf-led planning with your preferred sign language</li>
-            <li>No payment required to request availability</li>
+          <ul class="booking-section__highlights" aria-label="Booking highlights" role="list">
+            <li><span class="booking-check" aria-hidden="true">✓</span><span>Clear text-based confirmation — no phone calls needed</span></li>
+            <li><span class="booking-check" aria-hidden="true">✓</span><span>Deaf-led planning in your preferred sign language</span></li>
+            <li><span class="booking-check" aria-hidden="true">✓</span><span>No payment required to check availability</span></li>
           </ul>
         </div>
 
@@ -60,130 +60,143 @@ export function BookingRequest() {
           <form id="booking-form" class="booking-form" novalidate aria-describedby="booking-privacy">
             <div class="booking-form__alert" id="booking-error-summary" role="alert" hidden></div>
 
-            <div class="booking-form__grid">
-              <div class="booking-field">
-                <label for="booking-name">Full name <span class="booking-required" aria-hidden="true">*</span></label>
-                <input
-                  id="booking-name"
-                  name="fullName"
-                  type="text"
-                  required
-                  autocomplete="name"
-                  maxlength="120"
-                  placeholder="e.g. Amina Hassan"
-                  aria-describedby="booking-name-error"
-                />
-                <p class="booking-field__error" id="booking-name-error" hidden></p>
-              </div>
-
-              <div class="booking-field">
-                <label for="booking-country">Country <span class="booking-required" aria-hidden="true">*</span></label>
-                <input
-                  id="booking-country"
-                  name="country"
-                  type="text"
-                  required
-                  autocomplete="country-name"
-                  maxlength="100"
-                  placeholder="e.g. United States, UK, Tanzania"
-                  aria-describedby="booking-country-error"
-                />
-                <p class="booking-field__error" id="booking-country-error" hidden></p>
-              </div>
-
-              <div class="booking-field booking-field--wide">
-                <label for="booking-email">Email <span class="booking-required" aria-hidden="true">*</span></label>
-                <input
-                  id="booking-email"
-                  name="email"
-                  type="email"
-                  required
-                  autocomplete="email"
-                  maxlength="160"
-                  placeholder="you@example.com"
-                  aria-describedby="booking-email-error"
-                />
-                <p class="booking-field__error" id="booking-email-error" hidden></p>
-              </div>
-
-              <div class="booking-field">
-                <label for="booking-safari">Which safari</label>
-                <select id="booking-safari" name="safari">
-                  ${safariOptions.map((option) => `<option value="${option}">${option}</option>`).join('')}
-                </select>
-              </div>
-
-              <div class="booking-field">
-                <label for="booking-date">Travel date <span class="booking-required" aria-hidden="true">*</span></label>
-                <input
-                  id="booking-date"
-                  name="travelDate"
-                  type="date"
-                  required
-                  aria-describedby="booking-date-error"
-                />
-                <p class="booking-field__error" id="booking-date-error" hidden></p>
-              </div>
-
-              <div class="booking-field">
-                <label for="booking-adults">Adults <span class="booking-required" aria-hidden="true">*</span></label>
-                <input
-                  id="booking-adults"
-                  name="adults"
-                  type="number"
-                  min="1"
-                  max="99"
-                  step="1"
-                  value="2"
-                  required
-                  aria-describedby="booking-adults-error"
-                />
-                <p class="booking-field__error" id="booking-adults-error" hidden></p>
-              </div>
-
-              <div class="booking-field">
-                <label for="booking-children">Children</label>
-                <input
-                  id="booking-children"
-                  name="children"
-                  type="number"
-                  min="0"
-                  max="99"
-                  step="1"
-                  value="0"
-                />
-              </div>
-
-              <fieldset class="booking-fieldset booking-field--wide">
-                <legend>Is anyone in the group Deaf or hard of hearing?</legend>
-                <div class="booking-radio-row">
-                  <label class="booking-radio">
-                    <input type="radio" name="deafOrHardOfHearing" value="Yes" checked />
-                    <span>Yes</span>
-                  </label>
-                  <label class="booking-radio">
-                    <input type="radio" name="deafOrHardOfHearing" value="No" />
-                    <span>No</span>
-                  </label>
+            <div class="booking-group">
+              <p class="booking-group__label"><span class="booking-group__num">01</span> Your Details</p>
+              <div class="booking-form__grid">
+                <div class="booking-field">
+                  <label for="booking-name">Full name <span class="booking-required" aria-hidden="true">*</span></label>
+                  <input
+                    id="booking-name"
+                    name="fullName"
+                    type="text"
+                    required
+                    autocomplete="name"
+                    maxlength="120"
+                    placeholder="e.g. Amina Hassan"
+                    aria-describedby="booking-name-error"
+                  />
+                  <p class="booking-field__error" id="booking-name-error" hidden></p>
                 </div>
-              </fieldset>
 
-              <div class="booking-field booking-field--wide">
-                <label for="booking-sign-language">Preferred sign language</label>
-                <select id="booking-sign-language" name="signLanguage">
-                  ${SIGN_LANGUAGES.map((lang) => `<option value="${lang}">${lang}</option>`).join('')}
-                </select>
+                <div class="booking-field">
+                  <label for="booking-country">Country <span class="booking-required" aria-hidden="true">*</span></label>
+                  <input
+                    id="booking-country"
+                    name="country"
+                    type="text"
+                    required
+                    autocomplete="country-name"
+                    maxlength="100"
+                    placeholder="e.g. United States, UK, Tanzania"
+                    aria-describedby="booking-country-error"
+                  />
+                  <p class="booking-field__error" id="booking-country-error" hidden></p>
+                </div>
+
+                <div class="booking-field booking-field--wide">
+                  <label for="booking-email">Email <span class="booking-required" aria-hidden="true">*</span></label>
+                  <input
+                    id="booking-email"
+                    name="email"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    maxlength="160"
+                    placeholder="you@example.com"
+                    aria-describedby="booking-email-error"
+                  />
+                  <p class="booking-field__error" id="booking-email-error" hidden></p>
+                </div>
               </div>
+            </div>
 
-              <div class="booking-field booking-field--wide">
-                <label for="booking-message">Message / special requests <span class="booking-optional">(optional)</span></label>
-                <textarea
-                  id="booking-message"
-                  name="message"
-                  rows="4"
-                  maxlength="1500"
-                  placeholder="Share preferred pace, accommodation style, dietary needs, or questions..."
-                ></textarea>
+            <div class="booking-group">
+              <p class="booking-group__label"><span class="booking-group__num">02</span> Trip &amp; Group</p>
+              <div class="booking-form__grid">
+                <div class="booking-field">
+                  <label for="booking-safari">Which safari</label>
+                  <select id="booking-safari" name="safari">
+                    ${safariOptions.map((option) => `<option value="${option}">${option}</option>`).join('')}
+                  </select>
+                </div>
+
+                <div class="booking-field">
+                  <label for="booking-date">Travel date <span class="booking-required" aria-hidden="true">*</span></label>
+                  <input
+                    id="booking-date"
+                    name="travelDate"
+                    type="date"
+                    required
+                    aria-describedby="booking-date-error"
+                  />
+                  <p class="booking-field__error" id="booking-date-error" hidden></p>
+                </div>
+
+                <div class="booking-field">
+                  <label for="booking-adults">Adults <span class="booking-required" aria-hidden="true">*</span></label>
+                  <input
+                    id="booking-adults"
+                    name="adults"
+                    type="number"
+                    min="1"
+                    max="99"
+                    step="1"
+                    value="2"
+                    required
+                    aria-describedby="booking-adults-error"
+                  />
+                  <p class="booking-field__error" id="booking-adults-error" hidden></p>
+                </div>
+
+                <div class="booking-field">
+                  <label for="booking-children">Children</label>
+                  <input
+                    id="booking-children"
+                    name="children"
+                    type="number"
+                    min="0"
+                    max="99"
+                    step="1"
+                    value="0"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="booking-group">
+              <p class="booking-group__label"><span class="booking-group__num">03</span> Sign Language &amp; Notes</p>
+              <div class="booking-form__grid">
+                <fieldset class="booking-fieldset booking-field--wide">
+                  <legend>Is anyone in the group Deaf or hard of hearing?</legend>
+                  <div class="booking-radio-row">
+                    <label class="booking-radio">
+                      <input type="radio" name="deafOrHardOfHearing" value="Yes" checked />
+                      <span>Yes</span>
+                    </label>
+                    <label class="booking-radio">
+                      <input type="radio" name="deafOrHardOfHearing" value="No" />
+                      <span>No</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="booking-field booking-field--wide">
+                  <label for="booking-sign-language">Preferred sign language</label>
+                  <select id="booking-sign-language" name="signLanguage">
+                    ${SIGN_LANGUAGES.map((lang) => `<option value="${lang}">${lang}</option>`).join('')}
+                  </select>
+                </div>
+
+                <div class="booking-field booking-field--wide">
+                  <label for="booking-message">Message / special requests <span class="booking-optional">(optional)</span></label>
+                  <textarea
+                    id="booking-message"
+                    name="message"
+                    rows="3"
+                    maxlength="1500"
+                    placeholder="Share preferred pace, accommodation style, dietary needs, or questions..."
+                  ></textarea>
+                </div>
               </div>
             </div>
 

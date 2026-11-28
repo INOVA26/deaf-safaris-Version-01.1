@@ -23,7 +23,8 @@ export function Footer() {
             <h2>Expeditions</h2>
             <a href="#hero-planner" data-trip-destination="Serengeti">Serengeti &amp; Ngorongoro</a>
             <a href="#hero-planner" data-trip-destination="Kilimanjaro">Kilimanjaro Hiking</a>
-            <a href="#places">Places</a>
+            <a href="#travel-insights">Travel Insights</a>
+            <a href="#reviews">Traveller Reviews</a>
             <a href="#traveller-destinations">Cultural Experiences</a>
           </nav>
           <div class="site-footer__status">

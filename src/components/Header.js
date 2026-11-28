@@ -23,12 +23,10 @@ export function Header() {
             <li><a href="#about">About us</a></li>
             <li><a href="#photo-gallery">Gallery</a></li>
             <li class="site-nav__mobile-action"><a class="button site-header__book" href="#booking-request" data-track="book_now_click">Book Now</a></li>
-            <li class="site-nav__mobile-action"><a class="button site-header__plan" href="#enquiries" data-i18n="nav.plan">Plan your Safari</a></li>
           </ul>
         </nav>
         <div class="site-header__actions">
           <a class="button site-header__book site-header__desktop-action" href="#booking-request" data-track="book_now_click">Book Now</a>
-          <a class="button site-header__plan site-header__desktop-action" href="#enquiries" data-i18n="nav.plan">Plan your Safari</a>
         </div>
       </div>
     </header>

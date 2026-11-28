@@ -2,6 +2,13 @@
 
 Last updated: 28 November 2026 (Africa/Dar_es_Salaam).
 
+## Latest addition — Streamlined landing page, Booking UX, Compact Gallery, Single-Row Top Bar & Email Fix (28 November 2026)
+
+- Objective: streamline the homepage from 14 sections to 9 high-converting sections (removing duplicate `PromiseBanner`, `Places`, `FeaturedTrips`, `ReviewPreview` from homepage scroll and routing `TravelInsights` as its own `#travel-insights` opening page), redesign `#booking-request` into a scannable 3-step form, remove duplicate CTAs in `SafariPlanner` and `Header`, replace the tall homepage gallery carousel with a compact 4-photo preview grid linking to `#photo-gallery`, update contact email to `info@deafsafaris.co.tz`, and redesign the top bar to show phone + email + text language dropdown in one row.
+- Files: `src/components/BookingRequest.js`, `src/components/GalleryResources.js`, `src/components/Header.js`, `src/components/UtilityBar.js`, `src/components/Chat.js`, `src/components/Hero.js`, `src/components/Footer.js`, `src/main.js`, `src/styles/components.css`, `docs/handoff.md`, `docs/progress.md`.
+- Checks: `npx prettier --write`, `npm run lint`, `npm test` (45/45 passing), and `npm run build` (built in 1.99s) all pass.
+- Exact stopping point: committed and pushed to `origin/main`.
+
 ## Latest addition — Hero editorial redesign, About organic shapes, ShowcaseBanner, PartnerEcosystem & glassmorphism SafariPlanner (28 November 2026)
 
 - Objective: refine Hero with `Brittany Signature Script` + `Cormorant Garamond` + `Quicksand` on compact mobile height; replace `#our-story` below Hero with pure `#ffffff` background, low-opacity `paw-watermark.png`, 3-tier editorial heading, concise Deaf-led copy, and 4 background-removed uploaded shapes with white sign-language symbols + scroll-reveal; add full-width split `ShowcaseBanner` with pill CTA and 4 script-labelled thumbnails; polish `TripCards`; add `PartnerEcosystem`; and rebuild `#safari-planner` as a responsive animated frosted-glassmorphism section.
