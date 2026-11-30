@@ -1,5 +1,11 @@
 # Project progress
 
+## 30 November 2026 — Developer workflow polish & live Cloudflare deployment
+
+- Added `npm run verify` and `npm run deploy` scripts in `package.json` plus matching VS Code tasks in `.vscode/tasks.json`.
+- Removed broken GitHub Pages starter workflows (`static.yml`, `jekyll-gh-pages.yml`) so GitHub Actions runs only the clean Vite CI check (`deploy.yml`).
+- Added `.wrangler/` to `.gitignore`, verified `npm run verify` (ESLint, Prettier, 45/45 tests, Vite build), and deployed the latest build to Cloudflare (`https://deafsafaris.com/`).
+
 ## 30 November 2026 — Repository cleanup & scannable component architecture
 
 - Reorganized the flat 47-file `src/components/` folder into 5 clear domain folders (`layout/`, `home/`, `pages/`, `shared/`, `legacy/`) using `git mv` to preserve history, renaming `About.js` → `home/HomeStory.js` and `GalleryResources.js` → `home/GalleryPreview.js`.

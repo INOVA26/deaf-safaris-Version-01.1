@@ -13,8 +13,7 @@ release-artifacts/
 .DS_Store
 Thumbs.db
 
-# Local editor state
+# Local editor & deploy tool state
 .vscode/*.local.json
-
-.vercel
-.env*
+.wrangler/
+.vercel/

@@ -2,6 +2,17 @@
 
 Last updated: 30 November 2026 (Africa/Dar_es_Salaam).
 
+## Latest addition — Developer workflow polish & Cloudflare deployment verification (30 November 2026)
+
+- Objective: tighten developer scripts, VS Code tasks, GitHub Actions CI, and verify live Cloudflare deployment for `https://deafsafaris.com/`.
+- Completed:
+  - `package.json`: added `npm run verify` (`npm run check && npm test && npm run build`) and `npm run deploy` (`npm run build && npx wrangler deploy`).
+  - `.vscode/tasks.json`: added `Deaf Safaris: Run tests`, `Deaf Safaris: Verify all (lint, format, test, build)`, and `Deaf Safaris: Deploy to Cloudflare`.
+  - `.github/workflows/`: removed broken GitHub Pages starter workflows (`static.yml`, `jekyll-gh-pages.yml`) that failed on every push, keeping `.github/workflows/deploy.yml` (`Check website`).
+  - `.gitignore`: added `.wrangler/` and cleaned duplicate `.env*` entry.
+- Checks: `npm run verify` (ESLint, Prettier, 45/45 tests, Vite production build) and Cloudflare `wrangler deploy` pass.
+- Exact stopping point: verified, deployed to `https://deafsafaris.com/`, and pushed to `origin/main`.
+
 ## Latest addition — Senior-developer repository organization & scannable architecture (30 November 2026)
 
 - Objective: reorganize and rename repository folders and components so any developer can immediately scan the project and know where to edit every feature without breaking tests or live builds.
