@@ -1,5 +1,12 @@
 # Project progress
 
+## 30 November 2026 — Repository cleanup & scannable component architecture
+
+- Reorganized the flat 47-file `src/components/` folder into 5 clear domain folders (`layout/`, `home/`, `pages/`, `shared/`, `legacy/`) using `git mv` to preserve history, renaming `About.js` → `home/HomeStory.js` and `GalleryResources.js` → `home/GalleryPreview.js`.
+- Cleaned up the repository root: renamed `Images/` → `client-materials/`, moved stray root images (`file.jpe`, `file.png`, `screen.png`) to `client-materials/unsorted-images/`, moved `test-phone.ps1` → `scripts/test-phone.ps1`, and grouped decorative shapes/icons into `src/assets/images/brand-icons/`.
+- Updated all relative imports in `src/main.js`, `src/components/**`, and `tests/*.test.js`, and added a scannable directory map and "Where do I edit...?" quick guide to `README.md`.
+- Validation: `npm run check`, `npm test` (45/45 passing), and `npm run build` pass.
+
 ## 28 November 2026 — Know More CTA, AboutPage editorial overlapping blocks & earthy Reviews From Visitors band
 
 - Added a gold `Know More` pill button under the 4 organic-shape Deaf Safaris pillars in `About.js` linking to `#about`.

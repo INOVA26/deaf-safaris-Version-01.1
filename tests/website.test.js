@@ -566,10 +566,10 @@ test('review submission updates recent stories, filters places, escapes content 
   let disposePreview;
   try {
     const { initReviews, Reviews } = await server.ssrLoadModule(
-      '/src/components/Reviews.js',
+      '/src/components/pages/Reviews.js',
     );
     const { initReviewPreview } = await server.ssrLoadModule(
-      '/src/components/ReviewPreview.js',
+      '/src/components/legacy/ReviewPreview.js',
     );
     const makeElement = () =>
       Object.assign(new EventTarget(), {
@@ -800,7 +800,9 @@ test('about page copy translates text, rich headings, and accessible media label
     appType: 'custom',
   });
   try {
-    const { AboutPage } = await server.ssrLoadModule('/src/components/AboutPage.js');
+    const { AboutPage } = await server.ssrLoadModule(
+      '/src/components/pages/AboutPage.js',
+    );
     const html = AboutPage();
     assert.match(html, /data-i18n="aboutPage.hero.primary"/);
     assert.match(html, /data-i18n-html="aboutPage.hero.heading"/);
@@ -890,7 +892,7 @@ test('results controls save journeys, recover from empty searches, and hand pref
   let results;
   try {
     const { initSafariResults } = await server.ssrLoadModule(
-      '/src/components/SafariResults.js',
+      '/src/components/pages/SafariResults.js',
     );
     globalThis.document = { activeElement: null };
     globalThis.window = {
@@ -1073,7 +1075,7 @@ test('photo viewer wraps, handles keyboard navigation, restores focus, and clean
   let dispose;
   try {
     const { initPhotoGallery } = await server.ssrLoadModule(
-      '/src/components/PhotoGallery.js',
+      '/src/components/pages/PhotoGallery.js',
     );
     const { galleryPhotos } = await server.ssrLoadModule('/src/data/galleryPhotos.js');
     const classes = new Set();
@@ -1165,43 +1167,44 @@ test('rendered sections have unique IDs, working internal links, and labelled in
     appType: 'custom',
   });
   try {
-    const names = [
-      'Header',
-      'Hero',
-      'ShowcaseBanner',
-      'PartnerEcosystem',
-      'TripCards',
-      'Places',
-      'PromiseBanner',
-      'GalleryResources',
-      'FeaturedTrips',
-      'TravelInsights',
-      'BookingRequest',
-      'FloatingWhatsApp',
-      'ContactPrompt',
-      'SafariResults',
-      'About',
-      'Guides',
-      'VisitorReviewsBand',
-      'PhotoGallery',
-      'AboutPage',
-      'MissionVisionPage',
-      'CertificatesPage',
-      'Planning',
-      'ReviewPreview',
-      'DestinationListings',
-      'DestinationPages',
-      'Reviews',
-      'Enquiry',
-      'Footer',
-      'Chat',
+    const components = [
+      ['layout/Header', 'Header'],
+      ['home/Hero', 'Hero'],
+      ['home/ShowcaseBanner', 'ShowcaseBanner'],
+      ['home/PartnerEcosystem', 'PartnerEcosystem'],
+      ['home/TripCards', 'TripCards'],
+      ['legacy/Places', 'Places'],
+      ['legacy/PromiseBanner', 'PromiseBanner'],
+      ['home/GalleryPreview', 'GalleryResources'],
+      ['legacy/FeaturedTrips', 'FeaturedTrips'],
+      ['pages/TravelInsights', 'TravelInsights'],
+      ['pages/BookingRequest', 'BookingRequest'],
+      ['layout/FloatingWhatsApp', 'FloatingWhatsApp'],
+      ['shared/ContactPrompt', 'ContactPrompt'],
+      ['pages/SafariResults', 'SafariResults'],
+      ['home/HomeStory', 'About'],
+      ['home/Guides', 'Guides'],
+      ['home/VisitorReviewsBand', 'VisitorReviewsBand'],
+      ['pages/PhotoGallery', 'PhotoGallery'],
+      ['pages/AboutPage', 'AboutPage'],
+      ['pages/MissionVisionPage', 'MissionVisionPage'],
+      ['pages/CertificatesPage', 'CertificatesPage'],
+      ['pages/Planning', 'Planning'],
+      ['legacy/ReviewPreview', 'ReviewPreview'],
+      ['pages/DestinationListings', 'DestinationListings'],
+      ['pages/DestinationPages', 'DestinationPages'],
+      ['pages/Reviews', 'Reviews'],
+      ['pages/Enquiry', 'Enquiry'],
+      ['layout/Footer', 'Footer'],
+      ['layout/Chat', 'Chat'],
     ];
+    const names = components.map(([, exportName]) => exportName);
     const rendered = await Promise.all(
-      names.map(async (name) => {
-        const module = await server.ssrLoadModule(`/src/components/${name}.js`);
-        return name === 'Hero'
+      components.map(async ([filePath, exportName]) => {
+        const module = await server.ssrLoadModule(`/src/components/${filePath}.js`);
+        return exportName === 'Hero'
           ? `${module.Hero()}${module.SafariPlanner()}`
-          : module[name]();
+          : module[exportName]();
       }),
     );
     const html = `<main id="main-content">${rendered.join('')}</main>`;
@@ -1248,7 +1251,7 @@ test('tours follow requested order and Places reveals the requested extra three'
   let dispose;
   try {
     const { initTripCards, TripCards } = await server.ssrLoadModule(
-      '/src/components/TripCards.js',
+      '/src/components/home/TripCards.js',
     );
     const html = TripCards();
     assert.equal([...html.matchAll(/<article class="reference-trip"/g)].length, 3);
@@ -1259,7 +1262,7 @@ test('tours follow requested order and Places reveals the requested extra three'
     assert.doesNotMatch(html, /data-tour-toggle/);
     assert.match(html, /href="#traveller-destinations">See More Tours/);
     assert.doesNotMatch(html, /\$195|\$650|\$250/);
-    const { Places } = await server.ssrLoadModule('/src/components/Places.js');
+    const { Places } = await server.ssrLoadModule('/src/components/legacy/Places.js');
     const places = Places();
     const [firstRow, extraRow] = places.split('<div class="tour-extra"');
     const names = (row) =>
@@ -1284,7 +1287,7 @@ test('tours follow requested order and Places reveals the requested extra three'
     assert.match(places, /A visitor holding a basket between two zebras/);
     assert.match(places, /Serval Wildlife/);
     const { DestinationListings } = await server.ssrLoadModule(
-      '/src/components/DestinationListings.js',
+      '/src/components/pages/DestinationListings.js',
     );
     const listing = DestinationListings();
     assert.equal([...listing.matchAll(/<article class="reference-trip"/g)].length, 7);
@@ -1330,9 +1333,11 @@ test('destination pages retain card identities and prices, and banners escape pa
   });
   try {
     const { DestinationPages, detailPlaces } = await server.ssrLoadModule(
-      '/src/components/DestinationPages.js',
+      '/src/components/pages/DestinationPages.js',
     );
-    const { PageBanner } = await server.ssrLoadModule('/src/components/PageBanner.js');
+    const { PageBanner } = await server.ssrLoadModule(
+      '/src/components/layout/PageBanner.js',
+    );
     const html = DestinationPages();
     assert.equal(detailPlaces.length, 11);
     for (const place of detailPlaces) {
@@ -1389,10 +1394,10 @@ test('floating WhatsApp and booking request validate visibly and open WhatsApp',
   });
   try {
     const { FloatingWhatsApp } = await server.ssrLoadModule(
-      '/src/components/FloatingWhatsApp.js',
+      '/src/components/layout/FloatingWhatsApp.js',
     );
     const { BookingRequest } = await server.ssrLoadModule(
-      '/src/components/BookingRequest.js',
+      '/src/components/pages/BookingRequest.js',
     );
     const waHtml = FloatingWhatsApp();
     assert.ok(

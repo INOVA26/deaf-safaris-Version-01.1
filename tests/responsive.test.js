@@ -1,4 +1,4 @@
-import { ReviewText } from '../src/components/ReviewText.js';
+import { ReviewText } from '../src/components/shared/ReviewText.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createMobileMenu } from '../src/utils/mobileMenu.js';

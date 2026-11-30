@@ -4,7 +4,7 @@ import { createServer } from 'vite';
 import { createTypewriter } from '../src/utils/typewriter.js';
 import { initHeroMotion } from '../src/utils/heroMotion.js';
 import { initHeroBackdrop } from '../src/utils/heroBackdrop.js';
-import { HeroWeather } from '../src/components/HeroWeather.js';
+import { HeroWeather } from '../src/components/legacy/HeroWeather.js';
 
 test('team includes Mike’s supplied portrait, senior role and the digital media profile', async () => {
   const server = await createServer({
@@ -15,9 +15,9 @@ test('team includes Mike’s supplied portrait, senior role and the digital medi
     appType: 'custom',
   });
   try {
-    const { Guides } = await server.ssrLoadModule('/src/components/Guides.js');
+    const { Guides } = await server.ssrLoadModule('/src/components/home/Guides.js');
     const { ReviewPreview } = await server.ssrLoadModule(
-      '/src/components/ReviewPreview.js',
+      '/src/components/legacy/ReviewPreview.js',
     );
     const markup = Guides();
     assert.equal((markup.match(/class="about-page__guide-card"/g) || []).length, 3);
@@ -52,10 +52,10 @@ test('explore grid filters destinations, expands and hands a choice to the plann
   });
   try {
     const { DestinationListings, initDestinationListings } = await server.ssrLoadModule(
-      '/src/components/DestinationListings.js',
+      '/src/components/pages/DestinationListings.js',
     );
     assert.match(DestinationListings(), /All Tours &amp; Destinations/);
-    const { Header } = await server.ssrLoadModule('/src/components/Header.js');
+    const { Header } = await server.ssrLoadModule('/src/components/layout/Header.js');
     assert.match(Header(), /href="#traveller-destinations">National Park/);
     assert.match(Header(), /href="#place-kilimanjaro"/);
     assert.match(Header(), /href="#place-culture"/);
@@ -242,7 +242,7 @@ test('adventure banner links to Explore and rotates backgrounds with motion pref
   let dispose;
   try {
     const { FeaturedSafari, initFeaturedSafari } = await server.ssrLoadModule(
-      '/src/components/FeaturedSafari.js',
+      '/src/components/legacy/FeaturedSafari.js',
     );
     const env = motionEnvironment();
     const markup = FeaturedSafari();
@@ -338,7 +338,7 @@ test('reference hero retains labelled safari search fields without unverified cl
   });
   try {
     const { Hero, SafariPlanner } = await server.ssrLoadModule(
-      '/src/components/Hero.js',
+      '/src/components/home/Hero.js',
     );
     const markup = Hero() + SafariPlanner();
     assert.equal([...markup.matchAll(/class="hero__background is-active"/g)].length, 1);
@@ -505,7 +505,7 @@ test('safari experience preview reveals and collapses the remaining cards', asyn
   let dispose;
   try {
     const { SafariIdeaCards, initSafariIdeaCards } = await server.ssrLoadModule(
-      '/src/components/SafariIdeaCards.js',
+      '/src/components/shared/SafariIdeaCards.js',
     );
     const html = SafariIdeaCards();
     const detailRows = [
@@ -561,7 +561,7 @@ test('destination tabs support keyboard wrapping, a single selected panel, and p
   let dispose;
   try {
     const { Destinations, initDestinations } = await server.ssrLoadModule(
-      '/src/components/Destinations.js',
+      '/src/components/legacy/Destinations.js',
     );
     const { destinations } = await server.ssrLoadModule('/src/data/destinations.js');
     assert.doesNotMatch(Destinations(), /data-gallery-motion|Pause gallery/);
@@ -728,7 +728,9 @@ test('planner preserves visitor notes, updates its own summary, and retains grou
   const previousFormData = globalThis.FormData;
   let dispose;
   try {
-    const { initHeroPlanner } = await server.ssrLoadModule('/src/components/Hero.js');
+    const { initHeroPlanner } = await server.ssrLoadModule(
+      '/src/components/home/Hero.js',
+    );
     const selectors = Object.fromEntries(
       [
         '#hero-planner',
