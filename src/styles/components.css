@@ -14035,9 +14035,17 @@ body.photo-viewer-open {
     );
 }
 
-/* Editorial tapered lines on "— Bespoke Trip Planner —" */
+/* Editorial tapered lines on "— Bespoke Trip Planner —" & Luxury 4-Pillar Showcase */
+.home-page .reference-welcome {
+  padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
+  background: linear-gradient(180deg, #ffffff 0%, #faf6ef 100%);
+  border-bottom: 1px solid rgb(108 66 41 / 9%);
+}
+
 .home-page .reference-welcome .reference-heading {
-  gap: 0.35rem;
+  gap: 0.45rem;
+  max-width: 44rem;
+  margin-inline: auto;
 }
 
 .home-page .reference-welcome .reference-heading .reference-eyebrow {
@@ -14045,60 +14053,245 @@ body.photo-viewer-open {
   align-items: center;
   justify-content: center;
   gap: 0.85rem;
-  margin-bottom: 0.2rem;
+  margin: 0 0 0.15rem;
   rotate: 0deg;
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  line-height: 1.2;
   color: #6c4229;
   font-weight: 400;
-  -webkit-text-stroke: 0.25px currentColor;
+  -webkit-text-stroke: 0.2px currentColor;
 }
 
 .home-page .reference-welcome .reference-heading .reference-eyebrow::before,
 .home-page .reference-welcome .reference-heading .reference-eyebrow::after {
   content: '';
   display: inline-block;
-  width: clamp(1.5rem, 3.5vw, 2.75rem);
+  width: clamp(1.5rem, 3.2vw, 2.5rem);
   height: 1px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgb(108 66 41 / 65%) 50%,
-    rgb(108 66 41 / 65%) 100%
+    rgb(108 66 41 / 60%) 50%,
+    rgb(108 66 41 / 60%) 100%
   );
 }
 
 .home-page .reference-welcome .reference-heading .reference-eyebrow::after {
   background: linear-gradient(
     90deg,
-    rgb(108 66 41 / 65%) 0%,
-    rgb(108 66 41 / 65%) 50%,
+    rgb(108 66 41 / 60%) 0%,
+    rgb(108 66 41 / 60%) 50%,
     transparent 100%
   );
 }
 
 .home-page .reference-welcome .reference-heading .reference-subhead {
+  margin: 0;
   font-family: var(--editorial-sans-font);
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  color: #55504a;
+  font-size: clamp(0.7rem, 1vw, 0.78rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  white-space: normal;
+  color: #7c695a;
 }
 
 .home-page .reference-welcome .reference-heading h2 {
+  margin: 0.1rem 0 0;
   font-family: var(--editorial-sans-font);
+  font-size: clamp(1.6rem, 3vw, 2.35rem);
   font-weight: 700;
+  line-height: 1.18;
   letter-spacing: -0.02em;
-  color: #161b18;
+  white-space: normal;
+  color: #16201b;
 }
 
 .home-page
   .reference-welcome
   .reference-heading
   > p:not(.reference-eyebrow):not(.reference-subhead) {
-  max-width: 39rem;
-  margin-top: 0.55rem;
+  max-width: 40rem;
+  margin-top: 0.65rem;
   font-family: var(--editorial-sans-font);
+  font-size: clamp(0.92rem, 1.15vw, 1.02rem);
   font-weight: 400;
-  color: #464947;
+  color: #4c544f;
   line-height: 1.72;
+}
+
+.home-page .about-pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  max-width: 74rem;
+  margin: clamp(2.5rem, 4.5vw, 3.5rem) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 38rem) {
+  .home-page .about-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .home-page .about-pillars {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.home-page .about-pillars__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 1.75rem 1.5rem 1.55rem;
+  border-radius: 1.25rem;
+  background: #ffffff;
+  border: 1px solid rgb(108 66 41 / 12%);
+  box-shadow:
+    0 8px 26px rgb(22 32 27 / 4%),
+    0 1px 2px rgb(22 32 27 / 3%);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease,
+    border-color 240ms ease;
+}
+
+@media (hover: hover) {
+  .home-page .about-pillars__item:hover {
+    transform: translateY(-4px);
+    border-color: rgb(23 59 43 / 24%);
+    box-shadow:
+      0 18px 38px rgb(22 32 27 / 9%),
+      0 2px 6px rgb(22 32 27 / 4%);
+  }
+
+  .home-page .about-pillars__item:hover .about-pillars__badge {
+    transform: none;
+    background: #173b2b;
+    border-color: #173b2b;
+    color: #ffffff;
+  }
+
+  .home-page .about-pillars__item:hover .about-pillars__icon {
+    color: #ffffff;
+  }
+}
+
+.home-page .about-pillars__index {
+  position: absolute;
+  top: 1.35rem;
+  right: 1.4rem;
+  font-family: var(--editorial-sans-font);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgb(108 66 41 / 42%);
+}
+
+.home-page .about-pillars__badge {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 1.25rem;
+  border-radius: 1rem;
+  background: #f5efe4;
+  border: 1px solid rgb(108 66 41 / 16%);
+  display: grid;
+  place-items: center;
+  color: #173b2b;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease;
+}
+
+.home-page .about-pillars__icon {
+  width: 1.55rem;
+  height: 1.55rem;
+  color: #173b2b;
+  transition: color 220ms ease;
+}
+
+.home-page .about-pillars__item h3 {
+  margin: 0 0 0.55rem;
+  font-family: var(--editorial-sans-font);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #16201b;
+}
+
+.home-page .about-pillars__item p {
+  margin: 0 0 1.25rem;
+  max-width: none;
+  font-family: var(--editorial-sans-font);
+  font-size: 0.89rem;
+  line-height: 1.62;
+  color: #535b56;
+}
+
+.home-page .about-pillars__link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--editorial-sans-font);
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: #6c4229;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.home-page .about-pillars__arrow {
+  display: inline-block;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-page .about-pillars__link:hover {
+  color: #147d3f;
+  text-decoration: none;
+}
+
+.home-page .about-pillars__link:hover .about-pillars__arrow {
+  transform: translateX(4px);
+}
+
+.home-page .about-pillars__cta-row {
+  margin-top: clamp(2.25rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.home-page .about-pillars__more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.72rem 2.1rem;
+  border-radius: 999px;
+  background: #173b2b;
+  color: #ffffff;
+  font-family: var(--editorial-sans-font);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 26px rgb(23 59 43 / 20%);
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.home-page .about-pillars__more:hover {
+  background: #147d3f;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgb(20 125 63 / 26%);
 }
 
 @media (prefers-reduced-motion: reduce) {
