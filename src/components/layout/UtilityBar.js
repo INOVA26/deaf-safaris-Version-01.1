@@ -1,7 +1,3 @@
-import socialFacebookIcon from '../../assets/images/figma/social-3.svg';
-import socialInstagramIcon from '../../assets/images/figma/social-2.svg';
-import socialWhatsappIcon from '../../assets/images/figma/social-4.svg';
-import socialXIcon from '../../assets/images/figma/social-1.svg';
 import { currencyReference, initCurrencySelector } from '../../utils/currencyPrice.js';
 import { initDropdownSearch } from '../../utils/dropdownSearch.js';
 import { applyLanguage } from '../../utils/i18n.js';
@@ -70,16 +66,16 @@ export function UtilityBar() {
       <div class="utility-bar__inner">
         <div class="utility-bar__socials" aria-label="Social links">
           <button class="utility-bar__social-icon" type="button" popovertarget="social-contact-info" aria-label="Deaf Safaris on X">
-            <img src="${socialXIcon}" alt="" width="12" height="12" aria-hidden="true" />
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           </button>
           <button class="utility-bar__social-icon" type="button" popovertarget="social-contact-info" aria-label="Deaf Safaris on Instagram">
-            <img src="${socialInstagramIcon}" alt="" width="12" height="12" aria-hidden="true" />
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
           </button>
           <button class="utility-bar__social-icon" type="button" popovertarget="social-contact-info" aria-label="Deaf Safaris on Facebook">
-            <img src="${socialFacebookIcon}" alt="" width="12" height="12" aria-hidden="true" />
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4z"/></svg>
           </button>
           <a class="utility-bar__social-icon" href="https://wa.me/255693442933" target="_blank" rel="noopener noreferrer" aria-label="Message Deaf Safaris on WhatsApp">
-            <img src="${socialWhatsappIcon}" alt="" width="12" height="12" aria-hidden="true" />
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.49 15.02L2 22l5.12-1.51A9.92 9.92 0 1 0 12.04 2m0 18.14a8.18 8.18 0 0 1-4.18-1.15l-.3-.18-3.04.89.91-2.96-.2-.31a8.18 8.18 0 1 1 6.81 3.71m4.49-6.13c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.17.25-.63.8-.78.97-.14.17-.29.19-.53.06a6.68 6.68 0 0 1-1.97-1.22 7.45 7.45 0 0 1-1.37-1.71c-.14-.24-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.13.16 1.73 2.65 4.2 3.71.59.25 1.05.4 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.46-.6 1.67-1.17.21-.58.21-1.07.14-1.17-.06-.1-.23-.17-.47-.29"/></svg>
           </a>
         </div>
         <div class="utility-bar__contacts">
