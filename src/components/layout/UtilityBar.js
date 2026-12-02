@@ -1,3 +1,7 @@
+import socialFacebookIcon from '../../assets/images/figma/social-3.svg';
+import socialInstagramIcon from '../../assets/images/figma/social-2.svg';
+import socialWhatsappIcon from '../../assets/images/figma/social-4.svg';
+import socialXIcon from '../../assets/images/figma/social-1.svg';
 import { currencyReference, initCurrencySelector } from '../../utils/currencyPrice.js';
 import { initDropdownSearch } from '../../utils/dropdownSearch.js';
 import { applyLanguage } from '../../utils/i18n.js';
@@ -64,13 +68,30 @@ export function UtilityBar() {
   return `
     <div class="utility-bar" aria-label="Language and contact information">
       <div class="utility-bar__inner">
-        <div class="utility-bar__preferences">
-          ${preferenceMenu('language', 'Language preference', languages, 'English is currently available. Other website translations are coming soon.')}
-          ${preferenceMenu('currency', 'Display currency', currencies, `Updates the card price using ECB reference rates from ${currencyReference.label}. Converted prices are approximate.`)}
+        <div class="utility-bar__socials" aria-label="Social links">
+          <button class="utility-bar__social-icon" type="button" popovertarget="social-contact-info" aria-label="Deaf Safaris on X">
+            <img src="${socialXIcon}" alt="" width="12" height="12" aria-hidden="true" />
+          </button>
+          <button class="utility-bar__social-icon" type="button" popovertarget="social-contact-info" aria-label="Deaf Safaris on Instagram">
+            <img src="${socialInstagramIcon}" alt="" width="12" height="12" aria-hidden="true" />
+          </button>
+          <button class="utility-bar__social-icon" type="button" popovertarget="social-contact-info" aria-label="Deaf Safaris on Facebook">
+            <img src="${socialFacebookIcon}" alt="" width="12" height="12" aria-hidden="true" />
+          </button>
+          <a class="utility-bar__social-icon" href="https://wa.me/255693442933" target="_blank" rel="noopener noreferrer" aria-label="Message Deaf Safaris on WhatsApp">
+            <img src="${socialWhatsappIcon}" alt="" width="12" height="12" aria-hidden="true" />
+          </a>
         </div>
         <div class="utility-bar__contacts">
           <a href="tel:+255693442933">+255 693 442 933</a>
+          <span class="utility-bar__divider" aria-hidden="true"></span>
           <a href="mailto:info@deafsafaris.co.tz">info@deafsafaris.co.tz</a>
+          <span class="utility-bar__divider utility-bar__divider--badge" aria-hidden="true"></span>
+          <span class="utility-bar__trust-badge">Travelers’ Choice</span>
+        </div>
+        <div class="utility-bar__preferences">
+          ${preferenceMenu('language', 'Language preference', languages, 'English is currently available. Other website translations are coming soon.')}
+          ${preferenceMenu('currency', 'Display currency', currencies, `Updates the card price using ECB reference rates from ${currencyReference.label}. Converted prices are approximate.`)}
         </div>
         <div class="utility-bar__region">
           <span>Arusha, Tanzania</span>

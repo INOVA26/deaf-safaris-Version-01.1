@@ -1,5 +1,5 @@
 import safariKilimanjaroPhoto from '../../assets/images/hero-tanzania-safari.jpg';
-import mountainPhoto from '../../assets/images/hero-kilimanjaro.jpg';
+import mountainPhoto from '../../assets/images/figma/hero-climbers.png';
 import plainsPhoto from '../../assets/images/destinations/serengeti-2.jpg';
 
 function field(name, label, options, placeholder = '') {
@@ -29,7 +29,10 @@ export function Hero() {
           <p class="hero__script-kicker">Tanzania Beyond Words</p>
           <h1 id="hero-heading" class="hero__slide-text"><span data-hero-copy="0" class="is-active">DEAF SAFARIS<br />TANZANIA</span><span data-hero-copy="1" aria-hidden="true">KILIMANJARO<br />A DIFFERENT PERSPECTIVE</span><span data-hero-copy="2" aria-hidden="true">SERENGETI<br />ROOM TO DISCOVER</span></h1>
           <p class="hero__subtitle hero__slide-text"><span data-hero-copy="0" class="is-active">Wildlife, Culture &amp; Mountain Adventure</span><span data-hero-copy="1" aria-hidden="true">Above the Clouds, Beyond Limits</span><span data-hero-copy="2" aria-hidden="true">Azure Plains and Golden Horizons</span></p>
-          <p class="hero__description hero__slide-text"><span data-hero-copy="0" class="is-active">From the heights of Kilimanjaro to the wilds of the Serengeti, discover Tanzania through shared experiences — guided by Deaf and hearing guides who speak your language.</span><span data-hero-copy="1" aria-hidden="true">Discover mountain landscapes above the clouds. Plan your Kilimanjaro journey with a route, pace and sign-language support shaped around you.</span><span data-hero-copy="2" aria-hidden="true">Wide-open plains, acacia trees and moments to observe wildlife in silence. Shape a Serengeti journey around what moves you.</span></p>
+          <p class="hero__description hero__slide-text"><span data-hero-copy="0" class="is-active">A Deaf-led Tanzania outfitter crafting <strong>barrier-free wildlife safaris &amp; Kilimanjaro climbs</strong> — guided in your preferred sign language for deeply visual, unforgettable journeys.</span><span data-hero-copy="1" aria-hidden="true">Climb Africa’s highest peak with <strong>sign-language guided support at every step</strong> — tailored routes, steady pacing, and visual briefings built to guide you safely above the clouds.</span><span data-hero-copy="2" aria-hidden="true">Experience <strong>wide-open savannahs through visual storytelling</strong> — expert Deaf and signing guides sharing wildlife behavior, tracking, and quiet moments across Tanzania.</span></p>
+          <div class="hero__cta-wrap">
+            <a class="hero__glass-cta" href="#safari-planner" data-track="hero_plan_click">We Can Take You There!</a>
+          </div>
         </div>
       </div>
     </section>

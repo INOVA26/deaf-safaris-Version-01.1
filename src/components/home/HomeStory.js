@@ -51,7 +51,7 @@ export function About() {
       <img src="${pawWatermark}" alt="" loading="lazy" />
     </div>
     <div class="reference-container reference-welcome__content">
-      <header class="reference-heading"><p class="reference-eyebrow">Bespoke Trip Planner</p><p class="reference-subhead">Well-Connected Travel Organizer</p><h2 id="about-heading">Trusted Local Tour Operator</h2><p>As a Deaf-led team in Tanzania, we craft inclusive safaris and Kilimanjaro climbs guided in your preferred sign language — personal, visual, and barrier-free.</p></header>
+      <header class="reference-heading"><p class="reference-eyebrow">Bespoke Trip Planner</p><p class="reference-subhead">Well-Connected Travel Organizer</p><h2 id="about-heading">Trusted · Local · Tour · Operator</h2><p>As a Deaf-led team in Tanzania, we craft inclusive safaris and Kilimanjaro climbs guided in your preferred sign language — personal, visual, and barrier-free.</p></header>
       <ul class="about-pillars" role="list">
         ${pillars
           .map(
