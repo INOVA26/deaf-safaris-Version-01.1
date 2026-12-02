@@ -12,7 +12,12 @@
 ## Project approach
 
 - Build and review one page section at a time.
-- Keep `Header.js`, `Hero.js`, each future section, and `Footer.js` as separate modules in `src/components/`.
+- Keep components organized by role in `src/components/`:
+  - `src/components/layout/` — global chrome (`Header.js`, `UtilityBar.js`, `Brand.js`, `Footer.js`, `PageBanner.js`, `FloatingWhatsApp.js`, `Chat.js`)
+  - `src/components/home/` — active homepage sections (`Hero.js`, `HomeStory.js`, `ShowcaseBanner.js`, `TripCards.js`, `PartnerEcosystem.js`, `GalleryPreview.js`, `Guides.js`, `VisitorReviewsBand.js`)
+  - `src/components/pages/` — dedicated hash-routed inner pages (`AboutPage.js`, `BookingRequest.js`, `DestinationListings.js`, `DestinationPages.js`, `PhotoGallery.js`, `Reviews.js`, `TravelInsights.js`, etc.)
+  - `src/components/shared/` — reusable UI cards and helpers (`TourCard.js`, `ReviewCards.js`, `ReviewForm.js`, `PawTrail.js`, etc.)
+  - `src/components/legacy/` — archived older components kept for test coverage
 - Assemble components in `src/main.js`; do not hide page order in unrelated files.
 - Keep content factual. Use an explicit draft or placeholder when information has not been approved.
 - Do not add bookings, payments, backend logic, external trackers, or unapproved third-party dependencies without discussion.

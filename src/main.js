@@ -1,44 +1,60 @@
-import { PageBanner } from './components/PageBanner.js';
+// Layout & site-wide chrome
+import { Header, initHeader } from './components/layout/Header.js';
+import { PageBanner } from './components/layout/PageBanner.js';
+import { Footer, initFooter } from './components/layout/Footer.js';
+import { Chat, initChat } from './components/layout/Chat.js';
+import { FloatingWhatsApp } from './components/layout/FloatingWhatsApp.js';
+
+// Active homepage sections (in visual order)
+import { Hero, SafariPlanner, initHeroPlanner } from './components/home/Hero.js';
+import { About } from './components/home/HomeStory.js';
+import {
+  ShowcaseBanner,
+  initShowcaseBanner,
+} from './components/home/ShowcaseBanner.js';
+import { TripCards, initTripCards } from './components/home/TripCards.js';
+import { PartnerEcosystem } from './components/home/PartnerEcosystem.js';
+import { GalleryResources } from './components/home/GalleryPreview.js';
+import { Guides } from './components/home/Guides.js';
+import {
+  VisitorReviewsBand,
+  initVisitorReviewsBand,
+} from './components/home/VisitorReviewsBand.js';
+
+// Dedicated inner pages (routed by hash in syncPageView)
+import {
+  BookingRequest,
+  initBookingRequest,
+} from './components/pages/BookingRequest.js';
+import {
+  TravelInsights,
+  initTravelInsights,
+} from './components/pages/TravelInsights.js';
+import { SafariResults, initSafariResults } from './components/pages/SafariResults.js';
+import { AboutPage, initAboutPage } from './components/pages/AboutPage.js';
+import { MissionVisionPage } from './components/pages/MissionVisionPage.js';
+import { CertificatesPage } from './components/pages/CertificatesPage.js';
+import { Planning, initPlanning } from './components/pages/Planning.js';
+import { PhotoGallery, initPhotoGallery } from './components/pages/PhotoGallery.js';
+import {
+  DestinationListings,
+  initDestinationListings,
+} from './components/pages/DestinationListings.js';
 import {
   DestinationPages,
   detailPlaces,
   initDestinationPages,
-} from './components/DestinationPages.js';
+} from './components/pages/DestinationPages.js';
+import { Reviews, initReviews } from './components/pages/Reviews.js';
+import { Enquiry, initEnquiry } from './components/pages/Enquiry.js';
+
+// Data, utilities & stylesheets
 import { galleryPhotos } from './data/galleryPhotos.js';
 import { initResponsiveRows } from './utils/responsiveRows.js';
-import { Footer, initFooter } from './components/Footer.js';
-import { Header, initHeader } from './components/Header.js';
-import { Chat, initChat } from './components/Chat.js';
-import { Hero, SafariPlanner, initHeroPlanner } from './components/Hero.js';
 import { initHeroBackdrop } from './utils/heroBackdrop.js';
-import { TripCards, initTripCards } from './components/TripCards.js';
-import { GalleryResources } from './components/GalleryResources.js';
 import { initGalleryCarousel } from './utils/galleryCarousel.js';
 import { initPlannerDropdowns } from './utils/plannerDropdowns.js';
-import { About } from './components/About.js';
-import { PartnerEcosystem } from './components/PartnerEcosystem.js';
-import { ShowcaseBanner, initShowcaseBanner } from './components/ShowcaseBanner.js';
-import { TravelInsights, initTravelInsights } from './components/TravelInsights.js';
-import { BookingRequest, initBookingRequest } from './components/BookingRequest.js';
-import { FloatingWhatsApp } from './components/FloatingWhatsApp.js';
 import { initAnalytics } from './utils/analytics.js';
-import { Guides } from './components/Guides.js';
-import {
-  VisitorReviewsBand,
-  initVisitorReviewsBand,
-} from './components/VisitorReviewsBand.js';
-import { PhotoGallery, initPhotoGallery } from './components/PhotoGallery.js';
-import { AboutPage, initAboutPage } from './components/AboutPage.js';
-import { MissionVisionPage } from './components/MissionVisionPage.js';
-import { CertificatesPage } from './components/CertificatesPage.js';
-import { Planning, initPlanning } from './components/Planning.js';
-import { Reviews, initReviews } from './components/Reviews.js';
-import {
-  DestinationListings,
-  initDestinationListings,
-} from './components/DestinationListings.js';
-import { Enquiry, initEnquiry } from './components/Enquiry.js';
-import { SafariResults, initSafariResults } from './components/SafariResults.js';
 import { safariSearchHash } from './utils/safariSearch.js';
 import { initTourDisclosure } from './utils/tourDisclosure.js';
 import { initScrollReveal } from './utils/scrollReveal.js';
@@ -62,6 +78,16 @@ app.innerHTML = `
       ${GalleryResources()}
       ${Guides()}
       ${VisitorReviewsBand()}
+      <section class="booking-cta-band" aria-labelledby="booking-cta-heading">
+        <div class="container">
+          <div class="booking-cta-band__card">
+            <p class="booking-cta-band__script">Ready to Explore?</p>
+            <h2 id="booking-cta-heading">Book Your Tanzania Safari</h2>
+            <p>Fill out our quick 3-step booking request and send your safari details directly to our Deaf-led team on WhatsApp — no payment required.</p>
+            <a class="booking-cta-band__btn" href="#booking-request" data-track="book_now_click">Open Booking Form →</a>
+          </div>
+        </div>
+      </section>
       ${BookingRequest()}
       ${TravelInsights()}
       ${SafariResults()}
@@ -190,6 +216,7 @@ function syncPageView() {
   document.body.classList.toggle('reviews-page', reviewsPage);
   const extraPages = [
     'enquiries',
+    'booking-request',
     'planning',
     'photo-gallery',
     'traveller-destinations',
@@ -220,6 +247,7 @@ function syncPageView() {
     about: 'About us',
     reviews: 'Traveller reviews',
     enquiries: 'Plan your safari',
+    'booking-request': 'Book your safari',
     planning: 'Planning your journey',
     'photo-gallery': 'Photo gallery',
     'traveller-destinations': 'Explore Tanzania',

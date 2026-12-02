@@ -1,10 +1,37 @@
 # Current project handoff
 
-Last updated: 28 November 2026 (Africa/Dar_es_Salaam).
+Last updated: 30 November 2026 (Africa/Dar_es_Salaam).
+
+## Latest addition — Developer workflow polish & Cloudflare deployment verification (30 November 2026)
+
+- Objective: tighten developer scripts, VS Code tasks, GitHub Actions CI, and verify live Cloudflare deployment for `https://deafsafaris.com/`.
+- Completed:
+  - `package.json`: added `npm run verify` (`npm run check && npm test && npm run build`) and `npm run deploy` (`npm run build && npx wrangler deploy`).
+  - `.vscode/tasks.json`: added `Deaf Safaris: Run tests`, `Deaf Safaris: Verify all (lint, format, test, build)`, and `Deaf Safaris: Deploy to Cloudflare`.
+  - `.github/workflows/`: removed broken GitHub Pages starter workflows (`static.yml`, `jekyll-gh-pages.yml`) that failed on every push, keeping `.github/workflows/deploy.yml` (`Check website`).
+  - `.gitignore`: added `.wrangler/` and cleaned duplicate `.env*` entry.
+- Checks: `npm run verify` (ESLint, Prettier, 45/45 tests, Vite production build) and Cloudflare `wrangler deploy` pass.
+- Exact stopping point: verified, deployed to `https://deafsafaris.com/`, and pushed to `origin/main`.
+
+## Latest addition — Senior-developer repository organization & scannable architecture (30 November 2026)
+
+- Objective: reorganize and rename repository folders and components so any developer can immediately scan the project and know where to edit every feature without breaking tests or live builds.
+- Completed:
+  - Root cleanup: renamed `Images/` → `client-materials/` (holding raw `.docx`/`.pdf` proposals and original logo), moved unreferenced root images (`file.jpe`, `file.png`, `screen.png`) into `client-materials/unsorted-images/` (preserving all user files), and moved `test-phone.ps1` → `scripts/test-phone.ps1`.
+  - Component architecture: grouped all 47 flat files in `src/components/` into 5 clear folders using `git mv` (preserving full Git history):
+    - `src/components/layout/` (`Header.js`, `UtilityBar.js`, `Brand.js`, `Footer.js`, `PageBanner.js`, `FloatingWhatsApp.js`, `Chat.js`)
+    - `src/components/home/` (`Hero.js`, `HomeStory.js` [renamed from `About.js`], `ShowcaseBanner.js`, `TripCards.js`, `PartnerEcosystem.js`, `GalleryPreview.js` [renamed from `GalleryResources.js`], `Guides.js`, `VisitorReviewsBand.js`)
+    - `src/components/pages/` (`AboutPage.js`, `BookingRequest.js`, `CertificatesPage.js`, `DestinationListings.js`, `DestinationPages.js`, `Enquiry.js`, `MissionVisionPage.js`, `PhotoGallery.js`, `Planning.js`, `Reviews.js`, `SafariResults.js`, `TravelInsights.js`)
+    - `src/components/shared/` (`ContactPrompt.js`, `DestinationTripSections.js`, `PawTrail.js`, `ReviewCards.js`, `ReviewForm.js`, `ReviewGuidance.js`, `ReviewLibrary.js`, `ReviewText.js`, `SafariIdeaCards.js`, `TourCard.js`)
+    - `src/components/legacy/` (archived older components still covered by unit tests)
+  - Assets: moved decorative brand icons (`paw-watermark.png`, `shape-1..4.png`, `sign-hands-white.png`, `sign-ily-white.png`) into `src/assets/images/brand-icons/`.
+  - Updated all imports across `src/main.js`, `src/components/**`, and `tests/*.test.js`, plus updated `README.md` with a visual directory map and "Where do I edit...?" guide, and updated `AGENTS.md`.
+- Checks: `npm run check` (ESLint + Prettier), `npm test` (45/45 passing), and `npm run build` (built in 1.01s) all pass.
+- Exact stopping point: ready to commit and push to `origin/main`.
 
 ## Latest addition — Unique-Safaris-inspired Know More CTA, AboutPage overlapping story blocks & earthy Reviews From Visitors band (28 November 2026)
 
-- Objective: add a warm gold `Know More` pill button below the 4 Deaf Safaris pillars in `#our-story` linking to `#about`, enhance `#about` (`AboutPage.js`) with a brush-edge banner divider and alternating overlapping 2-photo editorial blocks (*Private, Sign-Accessible Itineraries* & *Visual-First Guiding & Personal Care*), and add an earthy textured `Reviews From Visitors` 3-card preview band (`VisitorReviewsBand.js`) with prev/next controls and `View All` → `#reviews` above `#booking-request`.
+- Objective: add a warm gold `Know More` pill button below the 4 Deaf Safaris pillars in `#our-story` linking to `#about`, enhance `#about` (`AboutPage.js`) with a brush-edge banner divider and alternating overlapping 2-photo editorial blocks (_Private, Sign-Accessible Itineraries_ & _Visual-First Guiding & Personal Care_), and add an earthy textured `Reviews From Visitors` 3-card preview band (`VisitorReviewsBand.js`) with prev/next controls and `View All` → `#reviews` above `#booking-request`.
 - Files: `src/components/About.js`, `src/components/AboutPage.js`, `src/components/VisitorReviewsBand.js`, `src/main.js`, `src/styles/components.css`, `tests/website.test.js`, `docs/handoff.md`, `docs/progress.md`.
 - Checks: `npx prettier --write`, `npm run lint`, `npm test` (45/45 passing), and `npm run build` (built in 1.42s) all pass.
 - Exact stopping point: committed and pushed to `origin/main`.

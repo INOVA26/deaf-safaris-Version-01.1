@@ -55,9 +55,28 @@
       "problemMatcher": []
     },
     {
+      "label": "Deaf Safaris: Run tests",
+      "type": "npm",
+      "script": "test",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
       "label": "Deaf Safaris: Check all",
       "dependsOrder": "sequence",
       "dependsOn": ["Deaf Safaris: Lint", "Deaf Safaris: Check formatting"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Deaf Safaris: Verify all (lint, format, test, build)",
+      "type": "npm",
+      "script": "verify",
+      "problemMatcher": []
+    },
+    {
+      "label": "Deaf Safaris: Deploy to Cloudflare",
+      "type": "npm",
+      "script": "deploy",
       "problemMatcher": []
     }
   ]

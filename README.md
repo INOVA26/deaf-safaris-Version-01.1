@@ -8,18 +8,75 @@ Suggested prompt for Cursor, Antigravity, or another assistant: "Read AGENTS.md,
 
 Deaf Safaris is a responsive safari website preview built with Vite and plain JavaScript. The homepage includes a photographic Hero, safari inspiration, a brand introduction, planning guidance, FAQs, and a local enquiry-brief builder. Business details awaiting approval are explicitly identified. The brief builder does not send messages or create bookings.
 
-## Website organisation
+## Website organisation (Scannable Developer Map)
 
-- `src/main.js`: the visible page order and component initialisation.
-- `src/components/`: one file per page section; `Brand.js` shares the approved logo between Header and Footer.
-- `src/data/siteContent.js`: editable safari inspiration, planning steps, and FAQs.
-- `src/data/photos.js`: local image imports, dimensions, and descriptive alternative text.
-- `src/assets/images/`: locally hosted stock photography. The original user logo stays in `Images/`.
-- `src/assets/fonts/`: locally hosted Inter variable font and its licence.
-- `src/utils/`: plain-text brief generation, review validation/export, and the reusable typing animation, separate from section markup.
-- `src/styles/tokens.css`: shared colours, type, spacing, and radii; `global.css`: shared controls and base styles; `components.css`: styles grouped by page section.
-- `tests/`: brief output, internal destination, duplicate ID, input-label, and hero motion-policy checks using Node's test runner and Vite.
-- `docs/`: progress, photography guidance, and source/licence records.
+```text
+deaf-safaris-Version-01.1/
+├── index.html                        # HTML entry point & Google Fonts
+├── wrangler.jsonc                    # Cloudflare Workers live deployment config (serves ./dist)
+├── vite.config.js                    # Vite bundler config
+├── package.json                      # npm scripts (dev, build, test, lint, format)
+├── src/
+│   ├── main.js                       # Page order, hash router & component initialization
+│   ├── components/
+│   │   ├── layout/                   # Always-visible site chrome
+│   │   │   ├── Header.js             # Top navigation bar & mobile drawer
+│   │   │   ├── UtilityBar.js         # Top contact bar (phone, email, language)
+│   │   │   ├── Brand.js              # Deaf Safaris logo component
+│   │   │   ├── Footer.js             # Site footer
+│   │   │   ├── PageBanner.js         # Inner-page hero banner
+│   │   │   ├── FloatingWhatsApp.js   # Floating bottom-right WhatsApp CTA
+│   │   │   └── Chat.js               # Live support chat widget
+│   │   ├── home/                     # Active homepage sections (top to bottom)
+│   │   │   ├── Hero.js               # Top Hero banner + SafariPlanner glass section
+│   │   │   ├── HomeStory.js          # #our-story (4 Deaf Safaris pillars + Know More)
+│   │   │   ├── ShowcaseBanner.js     # Interactive Tanzania destination showcase
+│   │   │   ├── TripCards.js          # Handpicked Journeys 3-card preview
+│   │   │   ├── PartnerEcosystem.js   # Conservation & travel partner logos (draft)
+│   │   │   ├── GalleryPreview.js     # Compact 4-photo gallery preview
+│   │   │   ├── Guides.js             # Meet our team (Mike, Ertines, Hyune)
+│   │   │   └── VisitorReviewsBand.js # Earthy 3-card visitor reviews preview
+│   │   ├── pages/                    # Dedicated inner pages (opened via #hash links)
+│   │   │   ├── AboutPage.js          # #about (story, values, team)
+│   │   │   ├── BookingRequest.js     # #booking-request (3-step WhatsApp booking form)
+│   │   │   ├── DestinationListings.js# #traveller-destinations (All Tours & Destinations)
+│   │   │   ├── DestinationPages.js   # #place-* (11 individual destination guides)
+│   │   │   ├── PhotoGallery.js       # #photo-gallery (full gallery + lightbox)
+│   │   │   ├── Reviews.js            # #reviews (review composer + review library)
+│   │   │   ├── TravelInsights.js     # #travel-insights (articles & stories)
+│   │   │   ├── SafariResults.js      # #safaris (planner search results)
+│   │   │   ├── Planning.js           # #planning (journey planning guide)
+│   │   │   ├── Enquiry.js            # #enquiries (plain-text brief builder)
+│   │   │   ├── MissionVisionPage.js  # #mission-vision
+│   │   │   └── CertificatesPage.js   # #certificates
+│   │   ├── shared/                   # Reusable cards & sub-components
+│   │   └── legacy/                   # Archived older sections (not live, covered by tests)
+│   ├── data/                         # Editable copy, destinations, photos, reviews, articles
+│   ├── styles/
+│   │   ├── tokens.css                # Design tokens (colours, fonts, spacing, radii)
+│   │   ├── global.css                # Base reset, @font-face, shared buttons
+│   │   └── components.css            # Section & component styles
+│   ├── utils/                        # Interactive helpers (i18n, search, animations, analytics)
+│   └── assets/
+│       ├── fonts/                    # BrittanySignatureScript.ttf & InterVariable.woff2
+│       ├── flags/                    # Language selector SVG flags
+│       └── images/                   # Website photography & brand-icons/
+├── scripts/                          # Developer scripts (test-phone.ps1, responsive-audit.js)
+├── tests/                            # 45 automated unit & structural tests
+├── docs/                             # Handoff notes, progress log, photo credits
+└── client-materials/                 # Raw client proposals (.docx/.pdf) & original logo
+```
+
+### Quick "Where do I edit...?" guide
+
+- **Top navigation / phone / email:** `src/components/layout/Header.js` & `UtilityBar.js`
+- **Homepage hero & planner:** `src/components/home/Hero.js`
+- **Homepage Deaf Safaris story & pillars:** `src/components/home/HomeStory.js`
+- **Meet our team (guides):** `src/components/home/Guides.js`
+- **3-step WhatsApp booking form:** `src/components/pages/BookingRequest.js`
+- **All tours & destination details:** `src/data/destinations.js`, `src/data/destinationExperiences.js`, `src/components/pages/DestinationPages.js`
+- **Section order & page routes:** `src/main.js`
+- **Colours, fonts, spacing & layout CSS:** `src/styles/tokens.css`, `src/styles/global.css`, `src/styles/components.css`
 
 Run `npm run test` alongside `npm run check` and `npm run build` when changing the enquiry builder or page navigation. The brief form validates inputs in the browser, lets the visitor edit their answers, and downloads a `.txt` file on request. It has no backend or persistent storage.
 

@@ -8,6 +8,7 @@ export function initGalleryCarousel(
   const track = root.querySelector('[data-gallery-track]');
   const viewport = root.querySelector('[data-gallery-viewport]');
   const slides = [...root.querySelectorAll('[data-gallery-slide]')];
+  if (!track || !viewport || !slides.length) return () => {};
   const dots = [...root.querySelectorAll('[data-gallery-dot]')];
   const announcement = root.querySelector('[data-gallery-announcement]');
   const motion = clock.matchMedia('(prefers-reduced-motion: reduce)');
