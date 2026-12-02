@@ -13067,7 +13067,7 @@ body.photo-viewer-open {
   width: min(calc(100% - 1.5rem), 78rem);
   max-width: 78rem;
   margin-inline: auto;
-  border-radius: 1.25rem;
+  border-radius: 999px;
   background: rgb(255 255 255 / 92%);
   backdrop-filter: blur(22px) saturate(175%);
   -webkit-backdrop-filter: blur(22px) saturate(175%);
@@ -13076,6 +13076,11 @@ body.photo-viewer-open {
     0 12px 34px rgb(17 24 28 / 12%),
     0 2px 6px rgb(17 24 28 / 5%);
   padding: 0;
+}
+
+.site-header.is-scrolled:has(.menu-toggle[aria-expanded='true']),
+.home-page .site-header.is-scrolled:has(.menu-toggle[aria-expanded='true']) {
+  border-radius: 1.5rem;
 }
 
 .site-header.is-scrolled .utility-bar,
