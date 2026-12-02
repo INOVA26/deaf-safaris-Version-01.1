@@ -13342,28 +13342,46 @@ body.photo-viewer-open {
 
   .site-header .site-nav a:not(.button),
   .home-page .site-header .site-nav a:not(.button) {
+    position: relative;
     width: auto;
     min-height: 2.35rem;
     padding: 0.35rem clamp(0.42rem, 0.72vw, 0.72rem);
-    border-radius: 999px;
+    border-radius: 0;
+    background: transparent;
     font-size: clamp(0.8rem, 0.88vw, 0.875rem);
     font-weight: 600;
     color: #1e2930;
     white-space: nowrap;
-    transition:
-      color 180ms ease,
-      background-color 180ms ease;
+    transition: color 180ms ease;
   }
 
   .site-header .site-nav a:not(.button)::after,
   .home-page .site-header .site-nav a:not(.button)::after {
-    display: none;
+    content: '';
+    display: block;
+    position: absolute;
+    left: clamp(0.42rem, 0.72vw, 0.72rem);
+    right: clamp(0.42rem, 0.72vw, 0.72rem);
+    bottom: 0.2rem;
+    height: 2px;
+    border-radius: 999px;
+    background: #147d3f;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .site-header .site-nav a:not(.button):hover,
   .home-page .site-header .site-nav a:not(.button):hover {
     color: #147d3f;
-    background: rgb(20 125 63 / 8%);
+    background: transparent;
+  }
+
+  .site-header .site-nav a:not(.button):hover::after,
+  .home-page .site-header .site-nav a:not(.button):hover::after,
+  .site-header .site-nav a:not(.button):focus-visible::after,
+  .home-page .site-header .site-nav a:not(.button):focus-visible::after {
+    transform: scaleX(1);
   }
 
   .site-header
@@ -13374,8 +13392,18 @@ body.photo-viewer-open {
     .site-nav
     a:not(.button):is([aria-current='location'], [aria-current='page']) {
     color: #147d3f;
-    background: rgb(20 125 63 / 11%);
+    background: transparent;
     font-weight: 700;
+  }
+
+  .site-header
+    .site-nav
+    a:not(.button):is([aria-current='location'], [aria-current='page'])::after,
+  .home-page
+    .site-header
+    .site-nav
+    a:not(.button):is([aria-current='location'], [aria-current='page'])::after {
+    transform: scaleX(1);
   }
 
   .site-header__actions {
