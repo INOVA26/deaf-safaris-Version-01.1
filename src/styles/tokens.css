@@ -541,7 +541,7 @@
   --hero-display-font: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --hero-script-font:
     'Brittany Signature Script', 'Sacramento', 'Brush Script MT', cursive;
-  --editorial-sans-font: 'Quicksand', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --editorial-sans-font: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 @media (min-width: 64rem) {

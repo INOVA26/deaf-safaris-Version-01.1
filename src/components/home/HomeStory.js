@@ -37,9 +37,12 @@ export function About() {
   return `<section class="reference-welcome" id="our-story" aria-labelledby="about-heading">
     <div class="reference-container reference-welcome__content">
       <header class="reference-heading">
-        <p class="reference-eyebrow">Bespoke Trip Planner</p>
-        <p class="reference-subhead">Well-Connected Travel Organizer</p>
-        <h2 id="about-heading">Trusted · Local · Tour · Operator</h2>
+        <div class="reference-heading__lockup">
+          <p class="reference-kicker">We are your</p>
+          <p class="reference-eyebrow">Bespoke Trip Planner</p>
+          <p class="reference-subhead">Well-Connected Travel Organizer</p>
+          <h2 id="about-heading">Trusted Local Tour Operator</h2>
+        </div>
         <p>As a Deaf-led team in Tanzania, we craft inclusive safaris and Kilimanjaro climbs guided in your preferred sign language — personal, visual, and completely barrier-free.</p>
       </header>
       <ul class="about-pillars" role="list">
