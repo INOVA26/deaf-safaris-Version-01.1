@@ -13370,7 +13370,7 @@ body.photo-viewer-open {
     bottom: 0.2rem;
     height: 2px;
     border-radius: 999px;
-    background: #147d3f;
+    background: #6c4229;
     transform: scaleX(0);
     transform-origin: center;
     transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -13378,7 +13378,7 @@ body.photo-viewer-open {
 
   .site-header .site-nav a:not(.button):hover,
   .home-page .site-header .site-nav a:not(.button):hover {
-    color: #147d3f;
+    color: #6c4229;
     background: transparent;
   }
 
@@ -13396,7 +13396,7 @@ body.photo-viewer-open {
     .site-header
     .site-nav
     a:not(.button):is([aria-current='location'], [aria-current='page']) {
-    color: #147d3f;
+    color: #6c4229;
     background: transparent;
     font-weight: 700;
   }
@@ -13542,14 +13542,14 @@ body.photo-viewer-open {
   min-height: 2.5rem;
   padding: 0.5rem 1.25rem;
   border-radius: 999px;
-  background: #147d3f;
+  background: #6c4229;
   color: #ffffff;
   font-family: var(--editorial-sans-font);
   font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   white-space: nowrap;
-  box-shadow: 0 6px 18px rgb(20 125 63 / 20%);
+  box-shadow: 0 6px 18px rgb(108 66 41 / 22%);
   transition:
     background-color 180ms ease,
     transform 180ms ease;
@@ -13557,7 +13557,7 @@ body.photo-viewer-open {
 
 .site-header .site-header__book:hover,
 .home-page .site-header__book:hover {
-  background: #0f6432;
+  background: #52311d;
   transform: translateY(-1px);
 }
 
@@ -14138,9 +14138,9 @@ body.photo-viewer-open {
 }
 
 .trust-strip__inner {
-  width: min(100%, 78rem);
+  width: min(100%, 82rem);
   margin-inline: auto;
-  padding: clamp(1.35rem, 2.5vw, 2rem) clamp(1rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 2.2vw, 1.75rem) clamp(1rem, 2.5vw, 1.75rem);
 }
 
 .trust-strip__list {
@@ -14149,7 +14149,7 @@ body.photo-viewer-open {
   flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(1.25rem, 2.5vw, 2rem);
+  gap: clamp(1rem, 1.8vw, 1.5rem);
   margin: 0;
   padding: 0.25rem 0;
   list-style: none;
@@ -14167,12 +14167,12 @@ body.photo-viewer-open {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.75rem;
   flex: 0 0 auto;
   scroll-snap-align: start;
 }
 
-@media (min-width: 60rem) {
+@media (min-width: 68rem) {
   .trust-strip__list {
     overflow-x: visible;
     justify-content: space-between;
@@ -14186,25 +14186,25 @@ body.photo-viewer-open {
   .trust-strip__item + .trust-strip__item::before {
     content: '';
     position: absolute;
-    left: calc(-1 * clamp(0.625rem, 1.25vw, 1rem));
+    left: calc(-1 * clamp(0.5rem, 0.9vw, 0.75rem));
     top: 50%;
     transform: translateY(-50%);
     width: 1px;
-    height: 2.25rem;
-    background: rgb(108 66 41 / 12%);
+    height: 2rem;
+    background: rgb(108 66 41 / 14%);
   }
 }
 
 .trust-strip__icon-wrap {
   display: grid;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
+  width: 2.75rem;
+  height: 2.75rem;
   flex: 0 0 auto;
   border-radius: 999px;
-  background: rgb(20 125 63 / 8%);
-  box-shadow: 0 0 0 6px rgb(20 125 63 / 3.5%);
-  color: #147d3f;
+  background: rgb(108 66 41 / 9%);
+  box-shadow: 0 0 0 5px rgb(108 66 41 / 4%);
+  color: #6c4229;
   transition:
     background-color 220ms ease,
     color 220ms ease,
@@ -14213,7 +14213,7 @@ body.photo-viewer-open {
 }
 
 .trust-strip__icon {
-  font-size: 1.5rem;
+  font-size: 1.38rem;
   line-height: 1;
   font-variation-settings:
     'FILL' 0,
@@ -14224,9 +14224,9 @@ body.photo-viewer-open {
 
 @media (hover: hover) {
   .trust-strip__item:hover .trust-strip__icon-wrap {
-    background: #147d3f;
+    background: #6c4229;
     color: #ffffff;
-    box-shadow: 0 0 0 6px rgb(20 125 63 / 12%);
+    box-shadow: 0 0 0 5px rgb(108 66 41 / 14%);
     transform: translateY(-1px);
   }
 }
@@ -14240,20 +14240,20 @@ body.photo-viewer-open {
 
 .trust-strip__text strong {
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(0.92rem, 1.2vw, 1.08rem);
+  font-size: clamp(0.86rem, 1.05vw, 0.96rem);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.015em;
-  color: #16201b;
+  color: #1c1917;
 }
 
 .trust-strip__text span {
-  margin-top: 0.18rem;
+  margin-top: 0.16rem;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(0.75rem, 0.88vw, 0.83rem);
+  font-size: clamp(0.72rem, 0.82vw, 0.78rem);
   font-weight: 400;
   line-height: 1.3;
-  color: #646c67;
+  color: #6b645e;
 }
 
 /* Editorial Typographic Lockup ("We are your / Bespoke Trip Planner / Well-Connected Travel Organizer / Trusted Local Tour Operator") & Luxury 4-Pillar Showcase */
@@ -14383,16 +14383,16 @@ body.photo-viewer-open {
 @media (hover: hover) {
   .home-page .about-pillars__item:hover {
     transform: translateY(-4px);
-    border-color: rgb(23 59 43 / 24%);
+    border-color: rgb(108 66 41 / 32%);
     box-shadow:
-      0 18px 38px rgb(22 32 27 / 9%),
-      0 2px 6px rgb(22 32 27 / 4%);
+      0 18px 38px rgb(28 24 20 / 9%),
+      0 2px 6px rgb(28 24 20 / 4%);
   }
 
   .home-page .about-pillars__item:hover .about-pillars__badge {
     transform: none;
-    background: #173b2b;
-    border-color: #173b2b;
+    background: #6c4229;
+    border-color: #6c4229;
     color: #ffffff;
   }
 
@@ -14421,7 +14421,7 @@ body.photo-viewer-open {
   border: 1px solid rgb(108 66 41 / 16%);
   display: grid;
   place-items: center;
-  color: #173b2b;
+  color: #6c4229;
   transition:
     background-color 220ms ease,
     border-color 220ms ease,
@@ -14431,7 +14431,7 @@ body.photo-viewer-open {
 .home-page .about-pillars__icon {
   width: 1.55rem;
   height: 1.55rem;
-  color: #173b2b;
+  color: #6c4229;
   transition: color 220ms ease;
 }
 
@@ -14473,7 +14473,7 @@ body.photo-viewer-open {
 }
 
 .home-page .about-pillars__link:hover {
-  color: #147d3f;
+  color: #4f2f1c;
   text-decoration: none;
 }
 
@@ -14494,13 +14494,13 @@ body.photo-viewer-open {
   min-height: 3rem;
   padding: 0.72rem 2.1rem;
   border-radius: 999px;
-  background: #173b2b;
+  background: #6c4229;
   color: #ffffff;
   font-family: var(--editorial-sans-font);
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  box-shadow: 0 10px 26px rgb(23 59 43 / 20%);
+  box-shadow: 0 10px 26px rgb(108 66 41 / 22%);
   transition:
     background-color 180ms ease,
     transform 180ms ease,
@@ -14508,9 +14508,9 @@ body.photo-viewer-open {
 }
 
 .home-page .about-pillars__more:hover {
-  background: #147d3f;
+  background: #52311d;
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px rgb(20 125 63 / 26%);
+  box-shadow: 0 14px 30px rgb(108 66 41 / 28%);
 }
 
 @media (prefers-reduced-motion: reduce) {

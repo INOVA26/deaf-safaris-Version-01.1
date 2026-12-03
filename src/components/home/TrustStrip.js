@@ -1,23 +1,28 @@
 const trustHighlights = [
   {
     icon: 'sign_language',
-    value: '4+ Sign Languages',
+    value: 'Sign Language Guides',
     label: 'ASL · BSL · TSL · Intl. Sign',
   },
   {
-    icon: 'landscape',
-    value: '7+ Iconic Parks',
-    label: 'Safaris & Kilimanjaro',
-  },
-  {
     icon: 'verified_user',
-    value: 'Deaf-Led Team',
-    label: 'Based in Arusha, Tanzania',
+    value: 'WFR-Certified Guides',
+    label: 'Wilderness First Responder',
   },
   {
-    icon: 'forum',
-    value: 'Direct Visual Care',
-    label: 'WhatsApp Text & Video',
+    icon: 'air',
+    value: 'Oxygen on Every Climb',
+    label: 'Kilimanjaro Safety Standard',
+  },
+  {
+    icon: 'tune',
+    value: '100% Tailor-Made',
+    label: 'Built Around Your Pace',
+  },
+  {
+    icon: 'star',
+    value: '5-Star Rated',
+    label: 'Trusted Traveller Reviews',
   },
 ];
 
