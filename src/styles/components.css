@@ -15009,15 +15009,14 @@ body.photo-viewer-open {
 /* Dedicated 4-Pillar Torn-Edge Safari Earth Brown Banner + Overlapping White Cards (#why-deaf-safaris) */
 .pillars-band {
   position: relative;
-  padding: clamp(4.25rem, 7vw, 5.5rem) clamp(1.25rem, 4vw, 3.5rem)
-    clamp(2.75rem, 5vw, 4rem);
+  padding: clamp(2.5rem, 6vw, 5.25rem) clamp(0.75rem, 3.5vw, 3.5rem)
+    clamp(2rem, 4.5vw, 3.75rem);
   background: #ffffff;
 }
 
 .pillars-band__backdrop {
   position: absolute;
-  inset: 0 0 auto 0;
-  height: clamp(16.5rem, 26vw, 18.25rem);
+  inset: 0 0 clamp(4.25rem, 10vw, 7.25rem) 0;
   background: linear-gradient(135deg, #56321e 0%, #6c4229 55%, #5a3520 100%);
   mask-image: url('../assets/images/brand-icons/banner-torn-top-mask.png');
   -webkit-mask-image: url('../assets/images/brand-icons/banner-torn-top-mask.png');
@@ -15039,20 +15038,21 @@ body.photo-viewer-open {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  margin-bottom: clamp(2rem, 3.8vw, 2.75rem);
+  gap: clamp(0.65rem, 2.5vw, 1.5rem);
+  margin-bottom: clamp(1.35rem, 3.5vw, 2.65rem);
   text-align: left;
 }
 
 .pillars-band__head-left {
   display: flex;
   align-items: flex-start;
-  gap: clamp(0.85rem, 2vw, 1.35rem);
+  gap: clamp(0.5rem, 1.8vw, 1.35rem);
+  min-width: 0;
   max-width: 44rem;
 }
 
 .pillars-band__lead-icon {
-  font-size: clamp(2.15rem, 3.2vw, 2.75rem);
+  font-size: clamp(1.45rem, 3.2vw, 2.75rem);
   line-height: 1;
   color: rgb(255 255 255 / 92%);
   font-variation-settings:
@@ -15061,13 +15061,17 @@ body.photo-viewer-open {
     'GRAD' 0,
     'opsz' 48;
   flex-shrink: 0;
-  margin-top: 0.1rem;
+  margin-top: 0.08rem;
+}
+
+.pillars-band__head-copy {
+  min-width: 0;
 }
 
 .pillars-band__head-copy h2 {
   margin: 0;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(1.3rem, 2.3vw, 1.85rem);
+  font-size: clamp(0.96rem, 2.3vw, 1.85rem);
   font-weight: 700;
   line-height: 1.22;
   letter-spacing: -0.02em;
@@ -15075,11 +15079,11 @@ body.photo-viewer-open {
 }
 
 .pillars-band__head-copy p {
-  margin: 0.45rem 0 0;
+  margin: clamp(0.25rem, 0.8vw, 0.45rem) 0 0;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(0.82rem, 1.05vw, 0.9rem);
+  font-size: clamp(0.66rem, 1.15vw, 0.9rem);
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.48;
   color: rgb(255 255 255 / 84%);
   max-width: 54ch;
 }
@@ -15089,17 +15093,18 @@ body.photo-viewer-open {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  min-height: 2.35rem;
-  padding: 0.45rem 1.55rem;
+  min-height: clamp(1.9rem, 4.5vw, 2.35rem);
+  padding: clamp(0.32rem, 0.9vw, 0.45rem) clamp(0.75rem, 2.2vw, 1.55rem);
   border-radius: 100px;
   background: #ffffff;
   color: #52311d;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.74rem;
+  font-size: clamp(0.56rem, 1.2vw, 0.74rem);
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   text-decoration: none;
+  white-space: nowrap;
   box-shadow: 0 10px 24px rgb(17 24 20 / 18%);
   transition:
     background-color 180ms ease,
@@ -15118,7 +15123,7 @@ body.photo-viewer-open {
 .pillars-band__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(0.9rem, 2vw, 1.5rem);
+  gap: clamp(0.45rem, 1.8vw, 1.5rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -15126,6 +15131,7 @@ body.photo-viewer-open {
 
 .pillars-band__item {
   display: flex;
+  min-width: 0;
 }
 
 .pillars-band__card {
@@ -15134,15 +15140,15 @@ body.photo-viewer-open {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.9rem;
-  min-height: 9.75rem;
-  padding: clamp(1.45rem, 2.5vw, 1.85rem) clamp(1rem, 1.8vw, 1.35rem);
-  border-radius: 0.85rem;
+  gap: clamp(0.42rem, 1.3vw, 0.9rem);
+  min-height: clamp(5.75rem, 16vw, 9.75rem);
+  padding: clamp(0.85rem, 2.2vw, 1.85rem) clamp(0.35rem, 1.5vw, 1.35rem);
+  border-radius: clamp(0.55rem, 1.4vw, 0.85rem);
   background: #ffffff;
   border: 1px solid rgb(26 32 29 / 6%);
   text-align: center;
   text-decoration: none;
-  box-shadow: 0 14px 34px rgb(17 24 20 / 8%);
+  box-shadow: 0 12px 28px rgb(17 24 20 / 8%);
   transition:
     transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 220ms ease,
@@ -15169,7 +15175,7 @@ body.photo-viewer-open {
 }
 
 .pillars-band__icon-box .material-symbols-rounded {
-  font-size: clamp(2.15rem, 3vw, 2.55rem);
+  font-size: clamp(1.45rem, 3.2vw, 2.55rem);
   line-height: 1;
   font-variation-settings:
     'FILL' 0,
@@ -15181,42 +15187,11 @@ body.photo-viewer-open {
 .pillars-band__card h3 {
   margin: 0;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(0.86rem, 1.1vw, 0.95rem);
+  font-size: clamp(0.62rem, 1.3vw, 0.95rem);
   font-weight: 700;
-  line-height: 1.38;
+  line-height: 1.32;
   letter-spacing: -0.01em;
   color: #1c221d;
-}
-
-@media (max-width: 56rem) {
-  .pillars-band__backdrop {
-    height: 19.5rem;
-  }
-
-  .pillars-band__head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.25rem;
-  }
-
-  .pillars-band__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 30rem) {
-  .pillars-band {
-    padding: 3.5rem 1.15rem 2.5rem;
-  }
-
-  .pillars-band__backdrop {
-    height: 20.5rem;
-  }
-
-  .pillars-band__card {
-    min-height: 8.5rem;
-    padding: 1.25rem 0.85rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
