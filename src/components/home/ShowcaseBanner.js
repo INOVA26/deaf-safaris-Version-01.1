@@ -1,198 +1,173 @@
+import pawWatermark from '../../assets/images/brand-icons/paw-watermark.png';
+import culturePhoto from '../../assets/images/destinations/culture-1.jpg';
 import kilimanjaroPhoto from '../../assets/images/destinations/kilimanjaro-1.jpg';
-import ngorongoroPhoto from '../../assets/images/destinations/ngorongoro-1.jpg';
-import serengetiPhoto from '../../assets/images/destinations/serengeti-2.jpg';
-import teamPhoto from '../../assets/images/team-group.jpeg';
+import elephantsPhoto from '../../assets/images/safari-elephants.jpg';
+import giraffesPhoto from '../../assets/images/savannah-giraffes.jpg';
+import sunsetPhoto from '../../assets/images/savannah-sunset.jpg';
 
-const slides = [
+const storyCards = [
   {
-    index: '01',
-    image: serengetiPhoto,
-    place: 'Serengeti',
-    teaser: 'Endless Golden Plains',
-    badge: 'Northern Circuit · Tanzania',
-    kicker: 'Golden Plains',
-    alt: 'An acacia tree across the golden Serengeti plains.',
-    title: 'Custom Tanzania Wildlife Safaris',
-    copy: 'Explore Serengeti, Ngorongoro, and Tarangire in a private 4×4 with Deaf-inclusive guides, clear visual briefings, and an unhurried pace built around you.',
-    tags: ['Private 4×4 Cruiser', 'Visual Wildlife Briefings'],
-    exploreHref: '#place-serengeti',
-    exploreLabel: 'Explore Serengeti',
+    featured: true,
+    image: elephantsPhoto,
+    icon: 'pets',
+    tag: 'Big Five Wildlife',
+    title: 'Simba & The Wild Giants',
+    copy: 'Have you locked eyes with <strong>Simba</strong> in the golden grass or watched <strong>elephants</strong> cross just meters from your 4×4?',
+    href: '#place-serengeti',
+    cta: 'Explore Serengeti',
+    alt: 'Wild African elephants walking close along a red Tanzania safari trail.',
   },
   {
-    index: '02',
+    featured: true,
     image: kilimanjaroPhoto,
-    place: 'Kilimanjaro',
-    teaser: 'Roof of Africa · 5,895m',
-    badge: 'WFR Guides · Oxygen Included',
-    kicker: 'Above the Clouds',
-    alt: 'Snow-capped Mount Kilimanjaro rising above the clouds.',
-    title: 'Climb Kilimanjaro With Sign Support',
-    copy: 'Reach Uhuru Peak with WFR-certified mountain guides, oxygen on every climb, thoughtful acclimatization pacing, and direct sign-language communication.',
-    tags: ['WFR-Certified Crew', 'Tailored Acclimatization'],
-    exploreHref: '#place-kilimanjaro',
-    exploreLabel: 'Explore Kilimanjaro',
+    icon: 'landscape',
+    tag: '5,895m · Roof of Africa',
+    title: 'Climb Mount Kilimanjaro',
+    copy: 'Have you stood atop <strong>Africa’s highest peak</strong> — above the clouds where no other mountain rises higher?',
+    href: '#place-kilimanjaro',
+    cta: 'Explore Kilimanjaro',
+    alt: 'Snow-capped Mount Kilimanjaro rising majestically above the clouds.',
   },
   {
-    index: '03',
-    image: ngorongoroPhoto,
-    place: 'Ngorongoro',
-    teaser: 'Big Five Crater Rim',
-    badge: 'UNESCO World Heritage',
-    kicker: 'Crater Wildlife',
-    alt: 'An elephant beside safari vehicles in Ngorongoro Crater.',
-    title: 'Ngorongoro & Northern Circuit Wildlife',
-    copy: 'Witness elephants, lions, and dramatic crater landscapes up close with front-row visual positioning and relaxed photography stops.',
-    tags: ['Front-Row Sightlines', 'Relaxed Photo Stops'],
-    exploreHref: '#place-ngorongoro',
-    exploreLabel: 'Explore Ngorongoro',
+    featured: false,
+    image: giraffesPhoto,
+    icon: 'photo_camera',
+    tag: 'Nature & Photography',
+    title: 'Walk With Giraffes',
+    copy: 'Have you walked peacefully beside <strong>giraffes</strong> and captured unforgettable photos in untouched nature?',
+    href: '#place-arusha',
+    cta: 'Explore Arusha',
+    alt: 'Giraffes strolling gracefully across the open Tanzanian savannah.',
   },
   {
-    index: '04',
-    image: teamPhoto,
-    place: 'Our Team',
-    teaser: 'ASL · BSL · TSL · Intl.',
-    badge: 'Arusha · Deaf-Led Hospitality',
-    kicker: 'Deaf-Led Hospitality',
-    alt: 'The Deaf Safaris team together at Kilimanjaro summit.',
-    title: 'Guided by a Deaf-Inclusive Local Team',
-    copy: 'Travel alongside people who understand Deaf culture and communicate naturally in ASL, BSL, TSL, or International Sign from arrival to farewell.',
-    tags: ['Deaf & Signing Guides', 'Barrier-Free Care'],
-    exploreHref: '#guides',
-    exploreLabel: 'Meet Our Team',
+    featured: false,
+    image: culturePhoto,
+    icon: 'diversity_3',
+    tag: 'Tanzanian Heritage',
+    title: 'Living Local Culture',
+    copy: 'Have you shared smiles, stories, and timeless traditions with Tanzania’s vibrant <strong>local communities</strong>?',
+    href: '#place-culture',
+    cta: 'Explore Culture',
+    alt: 'Warm cultural exchange and vibrant Tanzanian traditions.',
+  },
+  {
+    featured: false,
+    image: sunsetPhoto,
+    icon: 'nights_stay',
+    tag: 'Peaceful Retreats',
+    title: 'Rest in Wild Sanctuary',
+    copy: 'Have you rested in serene, hand-picked <strong>lodges &amp; natural springs</strong> beneath an endless African sky?',
+    href: '#place-chemka',
+    cta: 'Explore Sanctuaries',
+    alt: 'Golden African sunset glowing behind acacia trees on a tranquil safari trail.',
   },
 ];
 
-function renderTags(tags) {
-  return tags
-    .map(
-      (tag) =>
-        `<span class="showcase-banner__tag"><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>${tag}</span>`,
-    )
-    .join('');
-}
-
 export function ShowcaseBanner() {
-  const initial = slides[0];
-  return `<section id="safari-showcase" class="showcase-banner" aria-labelledby="showcase-heading">
-    <div class="showcase-banner__frame">
-      <div class="showcase-banner__stage">
-        ${slides
+  return `<section id="safari-showcase" class="story-bento" aria-labelledby="showcase-heading">
+    <img class="story-bento__paw story-bento__paw--tl" src="${pawWatermark}" alt="" loading="lazy" aria-hidden="true" />
+    <img class="story-bento__paw story-bento__paw--br" src="${pawWatermark}" alt="" loading="lazy" aria-hidden="true" />
+    <div class="story-bento__container">
+      <header class="story-bento__head">
+        <p class="story-bento__script">Imagine Yourself Here</p>
+        <h2 id="showcase-heading">Have You Ever Experienced Tanzania Beyond Words?</h2>
+        <p class="story-bento__intro">Feel the wild with your eyes — every lion’s gaze, every summit sunrise, every quiet walk in nature, shared effortlessly in your sign language.</p>
+      </header>
+      <div class="story-bento__grid" data-story-track>
+        ${storyCards
           .map(
-            (slide, index) =>
-              `<img class="showcase-banner__photo${index === 0 ? ' is-active' : ''}" src="${slide.image}" alt="${slide.alt}" width="1280" height="720" loading="lazy" data-showcase-photo="${index}" />`,
+            (card, index) => `
+          <a class="story-bento__card${card.featured ? ' story-bento__card--featured' : ''}" href="${card.href}" data-story-card="${index}">
+            <img class="story-bento__photo" src="${card.image}" alt="${card.alt}" width="960" height="640" loading="lazy" decoding="async" />
+            <div class="story-bento__shade" aria-hidden="true"></div>
+            <span class="story-bento__chip">
+              <span class="material-symbols-rounded" aria-hidden="true">${card.icon}</span>
+              <span>${card.tag}</span>
+            </span>
+            <div class="story-bento__body">
+              <h3>${card.title}</h3>
+              <p>${card.copy}</p>
+              <span class="story-bento__link">${card.cta} <span class="story-bento__arrow" aria-hidden="true">&rarr;</span></span>
+            </div>
+          </a>`,
           )
           .join('')}
-        <div class="showcase-banner__shade" aria-hidden="true"></div>
-        <div class="showcase-banner__top-pill">
-          <span class="material-symbols-rounded" aria-hidden="true">location_on</span>
-          <span data-showcase-badge>${initial.badge}</span>
-        </div>
-        <div class="showcase-banner__content" aria-live="polite" aria-atomic="true">
-          <p class="showcase-banner__script" data-showcase-kicker>${initial.kicker}</p>
-          <h2 id="showcase-heading">${initial.title}</h2>
-          <p class="showcase-banner__copy" data-showcase-copy>${initial.copy}</p>
-          <div class="showcase-banner__tags" data-showcase-tags>${renderTags(initial.tags)}</div>
-          <div class="showcase-banner__actions">
-            <a class="showcase-banner__cta" href="#booking-request" data-track="book_now_click">Plan This Experience <span aria-hidden="true">&rarr;</span></a>
-            <a class="showcase-banner__secondary" href="${initial.exploreHref}" data-showcase-explore>${initial.exploreLabel}</a>
-          </div>
-        </div>
       </div>
-      <aside class="showcase-banner__rail" aria-label="Choose a safari highlight">
-        <div class="showcase-banner__rail-head">
-          <span class="showcase-banner__rail-eyebrow">Signature Experiences</span>
-          <span class="showcase-banner__rail-count" data-showcase-counter>01 / 04</span>
-        </div>
-        <div class="showcase-banner__thumbs" role="group" aria-label="Safari experience slides">
-          ${slides
-            .map(
-              (
-                slide,
-                index,
-              ) => `<button class="showcase-banner__thumb${index === 0 ? ' is-active' : ''}" type="button" data-showcase-thumb="${index}" aria-label="${slide.place}: ${slide.title}" aria-pressed="${index === 0}">
-                <span class="showcase-banner__thumb-media">
-                  <img src="${slide.image}" alt="" width="160" height="120" loading="lazy" />
-                </span>
-                <span class="showcase-banner__thumb-meta">
-                  <span class="showcase-banner__thumb-num">${slide.index}</span>
-                  <strong class="showcase-banner__thumb-title">${slide.place}</strong>
-                  <span class="showcase-banner__thumb-teaser">${slide.teaser}</span>
-                </span>
-              </button>`,
-            )
-            .join('')}
-        </div>
-      </aside>
+      <div class="story-bento__dots" role="tablist" aria-label="Swipe Tanzania story moments" data-story-dots>
+        ${storyCards
+          .map(
+            (card, index) =>
+              `<button class="story-bento__dot${index === 0 ? ' is-active' : ''}" type="button" role="tab" aria-selected="${index === 0}" aria-label="View ${card.title}" data-story-dot="${index}"></button>`,
+          )
+          .join('')}
+      </div>
+      <div class="story-bento__footer">
+        <a class="story-bento__cta" href="#booking-request" data-track="book_now_click">Start Your Tanzania Story <span aria-hidden="true">&rarr;</span></a>
+      </div>
     </div>
   </section>`;
 }
 
 export function initShowcaseBanner(root = document.querySelector('#safari-showcase')) {
   if (!root) return () => {};
-  const photos = [...root.querySelectorAll('[data-showcase-photo]')];
-  const thumbs = [...root.querySelectorAll('[data-showcase-thumb]')];
-  const badge = root.querySelector('[data-showcase-badge]');
-  const kicker = root.querySelector('[data-showcase-kicker]');
-  const heading = root.querySelector('#showcase-heading');
-  const copy = root.querySelector('[data-showcase-copy]');
-  const tags = root.querySelector('[data-showcase-tags]');
-  const explore = root.querySelector('[data-showcase-explore]');
-  const counter = root.querySelector('[data-showcase-counter]');
-  let current = 0;
-  let timerId = null;
+  const track = root.querySelector('[data-story-track]');
+  const cards = [...root.querySelectorAll('[data-story-card]')];
+  const dots = [...root.querySelectorAll('[data-story-dot]')];
+  if (!track || !cards.length || !dots.length) return () => {};
 
-  function select(index) {
-    const slide = slides[index];
-    if (!slide) return;
-    current = index;
-    photos.forEach((el, i) => el.classList.toggle('is-active', i === index));
-    thumbs.forEach((btn, i) => {
-      btn.classList.toggle('is-active', i === index);
-      btn.setAttribute('aria-pressed', String(i === index));
+  let rafId = 0;
+
+  function setActive(activeIndex) {
+    dots.forEach((dot, i) => {
+      const active = i === activeIndex;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-selected', String(active));
     });
-    if (badge) badge.textContent = slide.badge;
-    if (kicker) kicker.textContent = slide.kicker;
-    if (heading) heading.textContent = slide.title;
-    if (copy) copy.textContent = slide.copy;
-    if (tags) tags.innerHTML = renderTags(slide.tags);
-    if (explore) {
-      explore.setAttribute('href', slide.exploreHref);
-      explore.textContent = slide.exploreLabel;
-    }
-    if (counter) counter.textContent = `${slide.index} / 0${slides.length}`;
   }
 
-  function stopAuto() {
-    if (timerId) {
-      window.clearInterval(timerId);
-      timerId = null;
-    }
+  function syncFromScroll() {
+    rafId = 0;
+    const center = track.scrollLeft + track.clientWidth / 2;
+    let closestIndex = 0;
+    let closestDistance = Number.POSITIVE_INFINITY;
+    cards.forEach((card, i) => {
+      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+      const distance = Math.abs(cardCenter - center);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = i;
+      }
+    });
+    setActive(closestIndex);
   }
 
-  function startAuto() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    stopAuto();
-    timerId = window.setInterval(() => {
-      select((current + 1) % slides.length);
-    }, 6500);
+  function onScroll() {
+    if (rafId) return;
+    rafId = window.requestAnimationFrame(syncFromScroll);
   }
 
-  function onClick(event) {
-    const btn = event.target.closest('[data-showcase-thumb]');
-    if (!btn) return;
-    stopAuto();
-    select(Number(btn.dataset.showcaseThumb));
+  function onDotClick(event) {
+    const dot = event.target.closest('[data-story-dot]');
+    if (!dot) return;
+    const index = Number(dot.dataset.storyDot);
+    const card = cards[index];
+    if (!card) return;
+    setActive(index);
+    const targetLeft = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
+    track.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth',
+    });
   }
 
-  root.addEventListener('click', onClick);
-  root.addEventListener('mouseenter', stopAuto);
-  root.addEventListener('mouseleave', startAuto);
-  startAuto();
+  track.addEventListener('scroll', onScroll, { passive: true });
+  root.addEventListener('click', onDotClick);
 
   return () => {
-    stopAuto();
-    root.removeEventListener('click', onClick);
-    root.removeEventListener('mouseenter', stopAuto);
-    root.removeEventListener('mouseleave', startAuto);
+    if (rafId) window.cancelAnimationFrame(rafId);
+    track.removeEventListener('scroll', onScroll);
+    root.removeEventListener('click', onDotClick);
   };
 }
