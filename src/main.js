@@ -8,7 +8,7 @@ import { FloatingWhatsApp } from './components/layout/FloatingWhatsApp.js';
 // Active homepage sections (in visual order)
 import { Hero, SafariPlanner, initHeroPlanner } from './components/home/Hero.js';
 import { TrustStrip } from './components/home/TrustStrip.js';
-import { About } from './components/home/HomeStory.js';
+import { About, WhyDeafSafaris } from './components/home/HomeStory.js';
 import {
   ShowcaseBanner,
   initShowcaseBanner,
@@ -74,6 +74,7 @@ app.innerHTML = `
       ${TrustStrip()}
       ${About()}
       ${ShowcaseBanner()}
+      ${WhyDeafSafaris()}
       ${TripCards()}
       ${PartnerEcosystem()}
       ${SafariPlanner()}
