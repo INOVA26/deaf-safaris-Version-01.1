@@ -25,7 +25,7 @@ export function DiscoverTanzania() {
           <p class="discover-tanzania__kicker">Where Adventure Meets the Wild!</p>
           <h2 id="discover-tanzania-heading">Discover The Wonders Of Tanzania</h2>
           <p class="discover-tanzania__lead">
-            At Deaf Safaris, we craft unforgettable safari experiences that immerse you in Tanzania’s breathtaking landscapes, diverse wildlife, and rich cultural heritage. With Deaf and signing guides, customized itineraries, and barrier-free visual communication, we ensure every journey is authentic and unforgettable.
+            Experience Tanzania’s iconic wildlife, Kilimanjaro trails, and vibrant local culture — guided effortlessly in your sign language.
           </p>
 
           <div class="discover-tanzania__features">
@@ -34,7 +34,7 @@ export function DiscoverTanzania() {
                 <span class="material-symbols-rounded">sign_language</span>
               </div>
               <h3>Sign Language Guided</h3>
-              <p>Direct guidance in ASL, BSL, TSL, and International Sign so you never miss a single moment.</p>
+              <p>ASL, BSL, TSL, and International Sign with zero communication barriers.</p>
             </div>
 
             <div class="discover-tanzania__feature">
@@ -42,7 +42,23 @@ export function DiscoverTanzania() {
                 <span class="material-symbols-rounded">verified_user</span>
               </div>
               <h3>Trusted Travel Guides</h3>
-              <p>Our Arusha-based WFR-certified team cares for every detail of your safari and climb.</p>
+              <p>Arusha-based WFR-certified team caring for every safari and climb.</p>
+            </div>
+
+            <div class="discover-tanzania__feature">
+              <div class="discover-tanzania__feature-icon" aria-hidden="true">
+                <span class="material-symbols-rounded">tune</span>
+              </div>
+              <h3>100% Tailor-Made</h3>
+              <p>Private 4×4 itineraries shaped around your dates, comfort, and pace.</p>
+            </div>
+
+            <div class="discover-tanzania__feature">
+              <div class="discover-tanzania__feature-icon" aria-hidden="true">
+                <span class="material-symbols-rounded">forum</span>
+              </div>
+              <h3>Visual-First Care</h3>
+              <p>Clear written briefings plus direct WhatsApp text or video support.</p>
             </div>
           </div>
 
