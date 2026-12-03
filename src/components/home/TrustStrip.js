@@ -26,26 +26,33 @@ const trustHighlights = [
   },
 ];
 
+function renderItems(duplicate = false) {
+  return `<ul class="trust-strip__list${duplicate ? ' trust-strip__list--clone' : ''}" role="list"${duplicate ? ' aria-hidden="true"' : ''}>
+    ${trustHighlights
+      .map(
+        ({ icon, value, label }) => `
+      <li class="trust-strip__item">
+        <span class="trust-strip__icon-wrap" aria-hidden="true">
+          <span class="material-symbols-rounded trust-strip__icon">${icon}</span>
+        </span>
+        <div class="trust-strip__text">
+          <strong>${value}</strong>
+          <span>${label}</span>
+        </div>
+      </li>`,
+      )
+      .join('')}
+  </ul>`;
+}
+
 export function TrustStrip() {
   return `
     <section id="trust-highlights" class="trust-strip" aria-label="Deaf Safaris highlights">
-      <div class="trust-strip__inner">
-        <ul class="trust-strip__list" role="list">
-          ${trustHighlights
-            .map(
-              ({ icon, value, label }) => `
-            <li class="trust-strip__item">
-              <span class="trust-strip__icon-wrap" aria-hidden="true">
-                <span class="material-symbols-rounded trust-strip__icon">${icon}</span>
-              </span>
-              <div class="trust-strip__text">
-                <strong>${value}</strong>
-                <span>${label}</span>
-              </div>
-            </li>`,
-            )
-            .join('')}
-        </ul>
+      <div class="trust-strip__viewport">
+        <div class="trust-strip__track">
+          ${renderItems(false)}
+          ${renderItems(true)}
+        </div>
       </div>
     </section>
   `;
