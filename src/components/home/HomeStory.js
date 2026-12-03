@@ -38,7 +38,10 @@ export function About() {
           <p class="reference-subhead">Well-Connected Travel Organizer</p>
           <h2 id="about-heading">Trusted Local Tour Operator</h2>
         </div>
-        <p>As a Deaf-led team in Tanzania, we craft inclusive safaris and Kilimanjaro climbs guided in your preferred sign language — personal, visual, and completely barrier-free.</p>
+        <div class="reference-heading__story">
+          <p>Founded in Arusha, Tanzania, <strong>Deaf Safaris</strong> was born from a clear conviction: the Deaf and Hard-of-Hearing community deserves to experience Africa’s wildlife, mountains, and cultures without communication barriers. Too many tours rely on spoken commentary that leaves Deaf travellers missing the story unfolding right before their eyes.</p>
+          <p>As a Deaf-led local team fluent in <strong>ASL, BSL, TSL, and International Sign</strong>, we craft private, tailor-made safaris and Kilimanjaro climbs where every briefing, wildlife tracking moment, and cultural encounter is shared directly in your sign language — personal, deeply visual, and unforgettable.</p>
+        </div>
       </header>
     </div>
   </section>`;
