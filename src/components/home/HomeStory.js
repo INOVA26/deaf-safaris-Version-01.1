@@ -34,13 +34,12 @@ export function About() {
     <div class="reference-container reference-welcome__content">
       <header class="reference-heading">
         <div class="reference-heading__lockup">
-          <p class="reference-eyebrow">Bespoke Trip Planner</p>
-          <p class="reference-subhead">Well-Connected Travel Organizer</p>
-          <h2 id="about-heading">Trusted Local Tour Operator</h2>
+          <p class="reference-eyebrow">Our Story</p>
+          <p class="reference-subhead">Deaf-Led Safaris &amp; Kilimanjaro Climbs</p>
+          <h2 id="about-heading">Tanzania, Experienced in Your Sign Language</h2>
         </div>
         <div class="reference-heading__story">
-          <p>Founded in Arusha, Tanzania, <strong>Deaf Safaris</strong> was born from a clear conviction: the Deaf and Hard-of-Hearing community deserves to experience Africa’s wildlife, mountains, and cultures without communication barriers. Too many tours rely on spoken commentary that leaves Deaf travellers missing the story unfolding right before their eyes.</p>
-          <p>As a Deaf-led local team fluent in <strong>ASL, BSL, TSL, and International Sign</strong>, we craft private, tailor-made safaris and Kilimanjaro climbs where every briefing, wildlife tracking moment, and cultural encounter is shared directly in your sign language — personal, deeply visual, and unforgettable.</p>
+          <p>Founded in Arusha by a Deaf-led Tanzanian team, <strong>Deaf Safaris</strong> brings you face-to-face with Africa’s wildlife, mountains, and cultures — with zero communication barriers. Every briefing, game drive, and summit moment is guided directly in <strong>ASL, BSL, TSL, or International Sign</strong>.</p>
         </div>
       </header>
     </div>
