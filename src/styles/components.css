@@ -14755,7 +14755,9 @@ body.photo-viewer-open {
   justify-content: center;
   width: clamp(1.9rem, 4.5vw, 2.35rem);
   padding: clamp(0.85rem, 2vw, 1.15rem) 0 clamp(1.4rem, 3vw, 1.85rem);
-  background: #6c4229;
+  background: rgb(108 66 41 / 90%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: #ffffff;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(0.64rem, 1.6vw, 0.72rem);
@@ -14791,6 +14793,35 @@ body.photo-viewer-open {
   -webkit-mask-repeat: no-repeat;
 }
 
+.discover-tanzania__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      135deg,
+      rgb(255 255 255 / 16%) 0%,
+      rgb(255 255 255 / 3%) 36%,
+      transparent 62%,
+      rgb(17 24 20 / 10%) 100%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+  background-size:
+    100% 100%,
+    160px 160px;
+  mix-blend-mode: soft-light;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 42%),
+    inset 0 0 0 1px rgb(255 255 255 / 14%);
+  mask-image: url('../assets/images/brand-icons/photo-torn-paper-mask.png');
+  -webkit-mask-image: url('../assets/images/brand-icons/photo-torn-paper-mask.png');
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+
 .discover-tanzania__photo--back {
   position: relative;
   z-index: 1;
@@ -14818,9 +14849,33 @@ body.photo-viewer-open {
   justify-content: center;
   min-width: clamp(5.8rem, 18vw, 7.4rem);
   padding: clamp(0.75rem, 2.2vw, 1.15rem) clamp(0.85rem, 2.5vw, 1.25rem);
-  background: #ffffff;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 72%);
+  background: linear-gradient(145deg, rgb(255 255 255 / 76%), rgb(255 255 255 / 58%));
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
   text-align: center;
-  box-shadow: 0 16px 36px rgb(17 24 20 / 14%);
+  box-shadow:
+    0 18px 40px rgb(17 24 20 / 15%),
+    inset 0 1px 0 rgb(255 255 255 / 88%);
+}
+
+.discover-tanzania__stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.28'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+  opacity: 0.45;
+  mix-blend-mode: overlay;
+}
+
+.discover-tanzania__stat-card strong,
+.discover-tanzania__stat-card span {
+  position: relative;
+  z-index: 1;
 }
 
 .discover-tanzania__stat-card strong {
