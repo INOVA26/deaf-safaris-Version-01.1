@@ -14471,14 +14471,14 @@ body.photo-viewer-open {
 
 .home-page .reference-welcome .reference-heading .reference-eyebrow {
   display: block;
-  margin: 0 0 clamp(1rem, 2vw, 1.4rem);
+  margin: 0 0 1.1rem;
   rotate: 0deg;
   font-family: var(--hero-script-font);
-  font-size: clamp(1.4rem, 2.5vw, 2.05rem);
-  line-height: 1.35;
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  line-height: 1.4;
   color: #111111;
   font-weight: 400;
-  -webkit-text-stroke: 0.25px currentColor;
+  -webkit-text-stroke: 0.15px currentColor;
   text-align: center;
 }
 
