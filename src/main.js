@@ -73,8 +73,8 @@ app.innerHTML = `
       ${Hero()}
       ${TrustStrip()}
       ${About()}
-      ${ShowcaseBanner()}
       ${WhyDeafSafaris()}
+      ${ShowcaseBanner()}
       ${TripCards()}
       ${PartnerEcosystem()}
       ${SafariPlanner()}

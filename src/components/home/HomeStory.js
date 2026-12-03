@@ -39,7 +39,7 @@ export function About() {
           <h2 id="about-heading">Tanzania, Experienced in Your Sign Language</h2>
         </div>
         <div class="reference-heading__story">
-          <p>Founded in Arusha by a Deaf-led Tanzanian team, <strong>Deaf Safaris</strong> brings you face-to-face with Africa’s wildlife, mountains, and cultures — with zero communication barriers. Every briefing, game drive, and summit moment is guided directly in <strong>ASL, BSL, TSL, or International Sign</strong>.</p>
+          <p>Founded in Arusha by CEO <strong>Ernest Josephat</strong> and our Deaf-led Tanzanian team, <strong>Deaf Safaris</strong> brings you face-to-face with Africa’s wildlife, mountains, and cultures — with zero communication barriers. Every briefing, game drive, and summit moment is guided directly in <strong>ASL, BSL, TSL, or International Sign</strong>.</p>
         </div>
       </header>
     </div>

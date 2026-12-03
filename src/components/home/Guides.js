@@ -56,12 +56,12 @@ export function Guides(id = 'guides') {
             detail: 'Part of our two-person guiding team.',
           })}
           ${guideCard({
-            name: 'Ertines',
-            role: 'CEO, Deaf Safaris',
+            name: 'Ernest Josephat',
+            role: 'Founder & CEO, Deaf Safaris',
             symbol: 'explore',
-            detail: 'Ertines leads Deaf Safaris Tanzania.',
+            detail: 'Ernest Josephat founded and leads Deaf Safaris Tanzania.',
             image: portrait,
-            alt: "Ertines smiling on the snow near Kilimanjaro's glaciers.",
+            alt: "Ernest Josephat smiling on the snow near Kilimanjaro's glaciers.",
           })}
           ${guideCard({
             name: 'Hyune',

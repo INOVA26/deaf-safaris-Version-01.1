@@ -28,8 +28,8 @@ export const galleryPhotos = [
   },
   {
     src: portrait,
-    alt: 'Ertines smiling in a blue jacket and red hat beside the Kilimanjaro glaciers.',
-    title: 'Ertines on the mountain',
+    alt: 'Ernest Josephat smiling in a blue jacket and red hat beside the Kilimanjaro glaciers.',
+    title: 'Ernest Josephat on the mountain',
     location: 'Kilimanjaro',
     width: 581,
     height: 839,

@@ -809,7 +809,7 @@ test('about page copy translates text, rich headings, and accessible media label
     assert.match(html, /data-i18n-alt="aboutPage.float.alt"/);
     assert.match(html, /data-i18n-aria-label="aboutPage.float.aria"/);
     assert.match(html, /id="about-guides-heading"/);
-    assert.match(html, />Ertines</);
+    assert.match(html, />Ernest Josephat</);
     assert.match(html, />Mike</);
     assert.match(html, /CEO, Deaf Safaris/);
 

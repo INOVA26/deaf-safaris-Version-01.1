@@ -21,7 +21,7 @@ test('team includes Mike’s supplied portrait, senior role and the digital medi
     );
     const markup = Guides();
     assert.equal((markup.match(/class="about-page__guide-card"/g) || []).length, 3);
-    assert.match(markup, /Ertines/);
+    assert.match(markup, /Ernest Josephat/);
     assert.match(markup, /Mike/);
     assert.match(markup, /Senior Safari Guide/);
     assert.match(markup, /mike-profile.png/);
