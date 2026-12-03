@@ -38,7 +38,6 @@ export function About() {
     <div class="reference-container reference-welcome__content">
       <header class="reference-heading">
         <div class="reference-heading__lockup">
-          <p class="reference-kicker">We are your</p>
           <p class="reference-eyebrow">Bespoke Trip Planner</p>
           <p class="reference-subhead">Well-Connected Travel Organizer</p>
           <h2 id="about-heading">Trusted Local Tour Operator</h2>
