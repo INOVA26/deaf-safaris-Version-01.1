@@ -14773,9 +14773,9 @@ body.photo-viewer-open {
 
 .discover-tanzania__photo {
   margin: 0;
-  overflow: hidden;
-  background: #eae6df;
-  box-shadow: 0 14px 34px rgb(17 24 20 / 13%);
+  overflow: visible;
+  background: transparent;
+  filter: drop-shadow(0 14px 26px rgb(17 24 20 / 13%));
 }
 
 .discover-tanzania__photo img {
@@ -14783,6 +14783,45 @@ body.photo-viewer-open {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% 96.5%,
+    97.5% 98.8%,
+    95% 96.2%,
+    92% 99.2%,
+    89% 96.8%,
+    86% 98.6%,
+    83.5% 95.8%,
+    80.5% 99%,
+    77.5% 96.4%,
+    74.5% 98.9%,
+    71.5% 96.2%,
+    68.5% 99.4%,
+    65.5% 96.8%,
+    62.5% 98.5%,
+    59% 96%,
+    56% 99.1%,
+    53% 96.6%,
+    50% 98.8%,
+    47% 95.9%,
+    44% 99.2%,
+    41% 96.5%,
+    38% 98.7%,
+    35% 96.2%,
+    32% 99.3%,
+    29% 96.4%,
+    26% 98.6%,
+    23% 96.1%,
+    20% 99.1%,
+    17% 96.6%,
+    14% 98.9%,
+    11% 96%,
+    8% 99.2%,
+    5% 96.8%,
+    2.5% 98.6%,
+    0% 96.4%
+  );
 }
 
 .discover-tanzania__photo--back {
@@ -14799,7 +14838,6 @@ body.photo-viewer-open {
   z-index: 2;
   width: 64%;
   aspect-ratio: 3 / 4;
-  border: 6px solid #ffffff;
 }
 
 .discover-tanzania__stat-card {
