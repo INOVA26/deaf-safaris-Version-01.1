@@ -11,6 +11,10 @@ import { TrustStrip } from './components/home/TrustStrip.js';
 import { About, WhyDeafSafaris } from './components/home/HomeStory.js';
 import { DiscoverTanzania } from './components/home/DiscoverTanzania.js';
 import {
+  PopularPackages,
+  initPopularPackages,
+} from './components/home/PopularPackages.js';
+import {
   ShowcaseBanner,
   initShowcaseBanner,
 } from './components/home/ShowcaseBanner.js';
@@ -75,6 +79,7 @@ app.innerHTML = `
       ${TrustStrip()}
       ${About()}
       ${DiscoverTanzania()}
+      ${PopularPackages()}
       ${WhyDeafSafaris()}
       ${ShowcaseBanner()}
       ${TripCards()}
@@ -124,6 +129,7 @@ const disposeDestinationPages = initDestinationPages();
 const disposePhotoGallery = initPhotoGallery();
 const disposeReviews = initReviews();
 const disposeShowcaseBanner = initShowcaseBanner();
+const disposePopularPackages = initPopularPackages();
 const disposeVisitorReviewsBand = initVisitorReviewsBand();
 const disposeGalleryCarousel = initGalleryCarousel();
 const disposeTravelInsights = initTravelInsights();
@@ -193,6 +199,7 @@ if (import.meta.hot) {
     disposePhotoGallery();
     disposeReviews();
     disposeShowcaseBanner();
+    disposePopularPackages();
     disposeVisitorReviewsBand();
     disposeGalleryCarousel();
     disposeTravelInsights();
