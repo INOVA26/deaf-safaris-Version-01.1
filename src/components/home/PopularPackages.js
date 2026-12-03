@@ -10,7 +10,7 @@ const safariPackages = [
     badge: 'Private Safari',
     image: serengetiPhoto,
     alt: 'Wildlife and acacia trees across the golden plains of Serengeti National Park.',
-    route: 'Arusha → Tarangire NP → Serengeti → Ngorongoro',
+    route: 'Arusha · Serengeti · Ngorongoro',
     title: '4-Day Serengeti & Ngorongoro Deaf-Led Safari',
     highlight: 'Big Five & Great Migration Plains',
     price: '$1,450',
@@ -21,9 +21,9 @@ const safariPackages = [
     badge: 'Summit Climb',
     image: kilimanjaroPhoto,
     alt: 'Snow-capped slopes of Mount Kilimanjaro rising above highland trails.',
-    route: 'Moshi → Mandara → Horombo → Uhuru Peak',
+    route: 'Moshi · Marangu · Uhuru Peak',
     title: '6-Day Kilimanjaro Marangu Route Climb',
-    highlight: 'Oxygen-Backed Sign Language Guided',
+    highlight: 'Oxygen-Backed Sign Language Climb',
     price: '$1,850',
     href: '#place-kilimanjaro',
   },
@@ -32,9 +32,9 @@ const safariPackages = [
     badge: 'Mid-Range',
     image: ngorongoroPhoto,
     alt: 'Panoramic wildlife view inside Tanzania’s Ngorongoro Crater.',
-    route: 'Arusha → Tarangire NP → Ngorongoro Crater',
+    route: 'Arusha · Tarangire · Ngorongoro',
     title: '3-Day Tarangire & Ngorongoro Crater Escape',
-    highlight: 'Elephants, Baobabs & Crater Wildlife',
+    highlight: 'Elephants, Baobabs & Crater Views',
     price: '$890',
     href: '#place-ngorongoro',
   },
@@ -43,9 +43,9 @@ const safariPackages = [
     badge: 'Tailor-Made',
     image: tarangirePhoto,
     alt: 'Elephants walking beneath giant baobab trees in Tarangire National Park.',
-    route: 'Arusha → Tarangire → Serengeti → Maasai Boma',
+    route: 'Arusha · Serengeti · Maasai Boma',
     title: '5-Day Northern Circuit Wildlife & Culture',
-    highlight: 'Wildlife Tracking & Visual-First Culture',
+    highlight: 'Wildlife Tracking & Local Culture',
     price: '$1,680',
     href: '#place-tarangire',
   },
@@ -54,7 +54,7 @@ const safariPackages = [
     badge: 'Day Trip',
     image: chemkaPhoto,
     alt: 'Crystal-clear turquoise water at Chemka Hot Springs near Arusha.',
-    route: 'Arusha → Arusha NP → Chemka Hot Springs',
+    route: 'Arusha · Arusha NP · Chemka',
     title: '1-Day Arusha Park & Chemka Springs Retreat',
     highlight: 'Forest Giraffes & Thermal Springs',
     price: '$240',
@@ -136,10 +136,7 @@ export function PopularPackages() {
                     <span>Starting From</span>
                     <strong>${pkg.price}</strong>
                   </p>
-                  <a class="popular-package-card__link" href="${pkg.href}">
-                    <span>View Details</span>
-                    <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
-                  </a>
+                  <a class="popular-package-card__link" href="${pkg.href}">View Details</a>
                 </div>
               </div>
             </article>
