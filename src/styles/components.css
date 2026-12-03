@@ -14715,6 +14715,255 @@ body.photo-viewer-open {
   box-shadow: 0 14px 30px rgb(108 66 41 / 28%);
 }
 
+/* Discover The Wonders Of Tanzania — Layered Photo Collage + Ribbon + Stat Card + 2-Column Features */
+.discover-tanzania {
+  padding: clamp(3.5rem, 6.5vw, 5.5rem) clamp(1rem, 3vw, 2rem);
+  background: #ffffff;
+  border-bottom: 1px solid rgb(17 107 68 / 8%);
+}
+
+.discover-tanzania__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  width: min(100%, 74rem);
+  margin-inline: auto;
+}
+
+@media (min-width: 58rem) {
+  .discover-tanzania__inner {
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  }
+}
+
+.discover-tanzania__collage {
+  position: relative;
+  width: min(100%, 31rem);
+  min-height: clamp(23rem, 56vw, 31rem);
+  margin-inline: auto;
+  padding: 0 0 2.5rem 1.25rem;
+}
+
+.discover-tanzania__ribbon {
+  position: absolute;
+  top: 1.25rem;
+  left: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  padding: 1.15rem 0 1.85rem;
+  background: #116b44;
+  color: #ffffff;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 91%, 0 100%);
+  box-shadow: 0 8px 20px rgb(17 107 68 / 28%);
+}
+
+.discover-tanzania__ribbon span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.discover-tanzania__photo {
+  margin: 0;
+  overflow: hidden;
+  background: #eae6df;
+  box-shadow: 0 14px 34px rgb(17 24 20 / 13%);
+}
+
+.discover-tanzania__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.discover-tanzania__photo--back {
+  position: relative;
+  z-index: 1;
+  width: 68%;
+  aspect-ratio: 3 / 4;
+}
+
+.discover-tanzania__photo--front {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 64%;
+  aspect-ratio: 3 / 4;
+  border: 6px solid #ffffff;
+}
+
+.discover-tanzania__stat-card {
+  position: absolute;
+  left: 16%;
+  bottom: 1.65rem;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 7.4rem;
+  padding: 1.15rem 1.25rem;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 16px 36px rgb(17 24 20 / 14%);
+}
+
+.discover-tanzania__stat-card strong {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 2.15rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #116b44;
+}
+
+.discover-tanzania__stat-card span {
+  margin-top: 0.35rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #2b312d;
+}
+
+.discover-tanzania__content {
+  text-align: left;
+}
+
+.discover-tanzania__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.55rem;
+  color: #b5924f;
+  font-family: var(--hero-script-font);
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.discover-tanzania__leaf {
+  flex: 0 0 auto;
+  color: #8a9e52;
+}
+
+.discover-tanzania__content h2 {
+  margin: 0 0 1rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: #1a201d;
+}
+
+.discover-tanzania__lead {
+  margin: 0 0 1.75rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: #5d6460;
+}
+
+.discover-tanzania__features {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 34rem) {
+  .discover-tanzania__features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+}
+
+.discover-tanzania__feature-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.7rem;
+  color: #116b44;
+}
+
+.discover-tanzania__dot {
+  position: absolute;
+  top: 0;
+  right: -0.25rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 999px;
+  background: #c9a661;
+  opacity: 0.85;
+  z-index: 0;
+}
+
+.discover-tanzania__feature-icon svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+.discover-tanzania__feature h3 {
+  margin: 0 0 0.4rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #b5924f;
+}
+
+.discover-tanzania__feature p {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 400;
+  line-height: 1.62;
+  color: #636965;
+}
+
+.discover-tanzania__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0.72rem 1.85rem;
+  border-radius: 0.3rem;
+  background: #116b44;
+  color: #ffffff;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgb(17 107 68 / 22%);
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.discover-tanzania__cta:hover {
+  background: #0d5737;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgb(17 107 68 / 28%);
+}
+
 /* Dedicated 4-Pillar Section styled in calm cream/linen & safari olive-moss aesthetic (matching reference image 2) */
 .pillars-band {
   padding: clamp(3.75rem, 6.5vw, 5.5rem) clamp(1rem, 3vw, 2rem);

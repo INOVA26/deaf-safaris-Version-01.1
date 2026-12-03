@@ -9,6 +9,7 @@ import { FloatingWhatsApp } from './components/layout/FloatingWhatsApp.js';
 import { Hero, SafariPlanner, initHeroPlanner } from './components/home/Hero.js';
 import { TrustStrip } from './components/home/TrustStrip.js';
 import { About, WhyDeafSafaris } from './components/home/HomeStory.js';
+import { DiscoverTanzania } from './components/home/DiscoverTanzania.js';
 import {
   ShowcaseBanner,
   initShowcaseBanner,
@@ -73,6 +74,7 @@ app.innerHTML = `
       ${Hero()}
       ${TrustStrip()}
       ${About()}
+      ${DiscoverTanzania()}
       ${WhyDeafSafaris()}
       ${ShowcaseBanner()}
       ${TripCards()}
