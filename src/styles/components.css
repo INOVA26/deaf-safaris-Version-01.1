@@ -15052,16 +15052,18 @@ body.photo-viewer-open {
 }
 
 .pillars-band__lead-icon {
-  font-size: clamp(1.45rem, 3.2vw, 2.75rem);
-  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: rgb(255 255 255 / 92%);
-  font-variation-settings:
-    'FILL' 0,
-    'wght' 250,
-    'GRAD' 0,
-    'opsz' 48;
   flex-shrink: 0;
   margin-top: 0.08rem;
+}
+
+.pillars-band__lead-svg {
+  display: block;
+  width: clamp(1.55rem, 3.2vw, 2.65rem);
+  height: clamp(1.55rem, 3.2vw, 2.65rem);
 }
 
 .pillars-band__head-copy {
@@ -15174,14 +15176,10 @@ body.photo-viewer-open {
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.pillars-band__icon-box .material-symbols-rounded {
-  font-size: clamp(1.45rem, 3.2vw, 2.55rem);
-  line-height: 1;
-  font-variation-settings:
-    'FILL' 0,
-    'wght' 300,
-    'GRAD' 0,
-    'opsz' 48;
+.pillars-band__icon {
+  display: block;
+  width: clamp(1.45rem, 3.1vw, 2.35rem);
+  height: clamp(1.45rem, 3.1vw, 2.35rem);
 }
 
 .pillars-band__card h3 {
@@ -15544,6 +15542,293 @@ body.photo-viewer-open {
   .popular-package-card,
   .popular-package-card__media img,
   .popular-packages__arrow {
+    transition: none;
+  }
+}
+
+/* ============================================================================
+   Tanzanian Cultural Heritage Section (#cultural-heritage)
+   African Kitenge / Maasai geometric corner ribbons & patterned display title
+   ============================================================================ */
+
+.culture-band {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3.75rem, 7vw, 5.75rem) clamp(1.25rem, 4vw, 3.5rem);
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgb(255 255 255 / 92%) 0%,
+    rgb(248 245 239 / 96%) 65%,
+    #f3eee4 100%
+  );
+  border-top: 1px solid rgb(108 66 41 / 8%);
+  border-bottom: 1px solid rgb(108 66 41 / 8%);
+}
+
+/* Authentic East African Kitenge / Maasai geometric pattern diagonal corner ribbons */
+.culture-band__ribbon {
+  position: absolute;
+  width: clamp(16rem, 30vw, 28rem);
+  height: clamp(2.6rem, 4.4vw, 3.85rem);
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='64' viewBox='0 0 96 64'%3E%3Crect width='96' height='64' fill='%231b1815'/%3E%3Cpath d='M0 0h96v6H0zm0 58h96v6H0z' fill='%23e09f24'/%3E%3Cpath d='M0 8h96v3H0zm0 45h96v3H0z' fill='%23b92b27'/%3E%3Cpolygon points='12,14 24,32 12,50 0,32' fill='%23b92b27'/%3E%3Cpolygon points='12,21 19,32 12,43 5,32' fill='%23e09f24'/%3E%3Ccircle cx='12' cy='32' r='3' fill='%23f7f2e8'/%3E%3Cpolygon points='36,14 48,32 36,50 24,32' fill='%231b5e3c'/%3E%3Cpolygon points='36,21 43,32 36,43 29,32' fill='%23f7f2e8'/%3E%3Ccircle cx='36' cy='32' r='3' fill='%231b1815'/%3E%3Cpolygon points='60,14 72,32 60,50 48,32' fill='%23e09f24'/%3E%3Cpolygon points='60,21 67,32 60,43 53,32' fill='%236c4229'/%3E%3Ccircle cx='60' cy='32' r='3' fill='%23f7f2e8'/%3E%3Cpolygon points='84,14 96,32 84,50 72,32' fill='%23b92b27'/%3E%3Cpolygon points='84,21 91,32 84,43 77,32' fill='%231b5e3c'/%3E%3Ccircle cx='84' cy='32' r='3' fill='%23e09f24'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  box-shadow: 0 8px 24px rgb(27 24 21 / 16%);
+}
+
+.culture-band__ribbon--tr {
+  top: clamp(1.2rem, 2.8vw, 2.4rem);
+  right: clamp(-5.5rem, -7vw, -7.5rem);
+  transform: rotate(38deg);
+}
+
+.culture-band__ribbon--bl {
+  bottom: clamp(1.2rem, 2.8vw, 2.4rem);
+  left: clamp(-5.5rem, -7vw, -7.5rem);
+  transform: rotate(38deg);
+}
+
+.culture-band__inner {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 74rem);
+  margin-inline: auto;
+}
+
+.culture-band__head {
+  max-width: 48rem;
+  margin: 0 auto clamp(2.25rem, 4.5vw, 3.25rem);
+  text-align: center;
+}
+
+.culture-band__org {
+  margin: 0 0 0.4rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6c4229;
+}
+
+.culture-band__script {
+  margin: 0 0 0.35rem;
+  font-family: var(--hero-script-font);
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: #a67c46;
+  -webkit-text-stroke: 0.15px currentColor;
+}
+
+/* Bold East African Kitenge patterned display typography matching the poster reference */
+.culture-band__poster-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 0 1.15rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(2.45rem, 7.2vw, 5.1rem);
+  font-weight: 900;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%23b92b27'/%3E%3Cpath d='M0 0h40v40H0zm40 40h40v40H40zm40 40h40v40H80z' fill='%231b5e3c'/%3E%3Cpath d='M40 0h40v40H40zm40 40h40v40H80zM0 80h40v40H0z' fill='%23e09f24'/%3E%3Cpath d='M80 0h40v40H80zM0 40h40v40H0zm40 80h40v-40H40z' fill='%231b1815'/%3E%3Cpath d='M0 20l20-20 20 20-20 20zm40 0l20-20 20 20-20 20zm40 0l20-20 20 20-20 20zM0 60l20-20 20 20-20 20zm40 0l20-20 20 20-20 20zm40 0l20-20 20 20-20 20zM0 100l20-20 20 20-20 20zm40 0l20-20 20 20-20 20zm40 0l20-20 20 20-20 20z' fill='none' stroke='%23f7f2e8' stroke-width='2.4'/%3E%3Ccircle cx='20' cy='20' r='4.5' fill='%23e09f24'/%3E%3Ccircle cx='60' cy='20' r='4.5' fill='%23b92b27'/%3E%3Ccircle cx='100' cy='20' r='4.5' fill='%23f7f2e8'/%3E%3Ccircle cx='20' cy='60' r='4.5' fill='%23f7f2e8'/%3E%3Ccircle cx='60' cy='60' r='4.5' fill='%23e09f24'/%3E%3Ccircle cx='100' cy='60' r='4.5' fill='%231b1815'/%3E%3Ccircle cx='20' cy='100' r='4.5' fill='%231b5e3c'/%3E%3Ccircle cx='60' cy='100' r='4.5' fill='%23f7f2e8'/%3E%3Ccircle cx='100' cy='100' r='4.5' fill='%23b92b27'/%3E%3C/svg%3E");
+  background-size: 92px 92px;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 10px rgb(27 24 21 / 12%));
+}
+
+.culture-band__lead {
+  margin: 0 auto 1.35rem;
+  max-width: 44ch;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(0.88rem, 1.25vw, 1rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: #4a453f;
+}
+
+.culture-band__lead strong {
+  color: #6c4229;
+  font-weight: 700;
+}
+
+.culture-band__pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.culture-band__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 0.9rem;
+  border-radius: 100px;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+
+.culture-band__pill--ochre {
+  background: #c9861b;
+}
+
+.culture-band__pill--brown {
+  background: #6c4229;
+}
+
+.culture-band__pill--forest {
+  background: #1b5e3c;
+}
+
+.culture-band__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.65rem);
+}
+
+.culture-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  border: 1px solid rgb(108 66 41 / 10%);
+  box-shadow: 0 12px 30px rgb(27 24 21 / 7%);
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.culture-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgb(27 24 21 / 12%);
+}
+
+.culture-card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #ebe4d8;
+}
+
+.culture-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms ease;
+}
+
+.culture-card:hover .culture-card__media img {
+  transform: scale(1.04);
+}
+
+.culture-card__tag {
+  position: absolute;
+  left: 0.85rem;
+  bottom: 0.85rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 100px;
+  background: rgb(27 24 21 / 78%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.culture-card__body {
+  padding: 1.1rem 1.2rem 1.25rem;
+  text-align: left;
+}
+
+.culture-card__body h3 {
+  margin: 0 0 0.4rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: #1c221d;
+}
+
+.culture-card__body h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.culture-card__body h3 a:hover {
+  color: #6c4229;
+}
+
+.culture-card__body p {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.83rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #5c5750;
+}
+
+.culture-band__cta-row {
+  margin-top: clamp(1.85rem, 3.5vw, 2.5rem);
+  text-align: center;
+}
+
+.culture-band__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.35rem;
+  padding: 0.45rem 1.75rem;
+  border-radius: 100px;
+  background: #6c4229;
+  color: #ffffff;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgb(108 66 41 / 22%);
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.culture-band__cta:hover {
+  background: #52311d;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgb(108 66 41 / 30%);
+}
+
+@media (max-width: 54rem) {
+  .culture-band__grid {
+    grid-template-columns: 1fr;
+    max-width: 28rem;
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .culture-card,
+  .culture-card__media img,
+  .culture-band__cta {
     transition: none;
   }
 }

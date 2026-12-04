@@ -14,6 +14,7 @@ import {
   PopularPackages,
   initPopularPackages,
 } from './components/home/PopularPackages.js';
+import { CulturalHeritage } from './components/home/CulturalHeritage.js';
 import {
   ShowcaseBanner,
   initShowcaseBanner,
@@ -81,6 +82,7 @@ app.innerHTML = `
       ${DiscoverTanzania()}
       ${PopularPackages()}
       ${WhyDeafSafaris()}
+      ${CulturalHeritage()}
       ${ShowcaseBanner()}
       ${TripCards()}
       ${PartnerEcosystem()}
