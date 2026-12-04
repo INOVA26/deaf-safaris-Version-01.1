@@ -15548,110 +15548,102 @@ body.photo-viewer-open {
 
 /* ============================================================================
    Tanzanian Cultural Heritage Section (#cultural-heritage)
-   African Kitenge / Maasai geometric corner ribbons & patterned display title
+   Pure typographic poster + real African Kente & beaded artwork + dual CTAs
    ============================================================================ */
 
 .culture-band {
   position: relative;
   overflow: hidden;
-  padding: clamp(3.75rem, 7vw, 5.75rem) clamp(1.25rem, 4vw, 3.5rem);
-  background: radial-gradient(
-    ellipse at 50% 0%,
-    rgb(255 255 255 / 92%) 0%,
-    rgb(248 245 239 / 96%) 65%,
-    #f3eee4 100%
-  );
+  padding: clamp(4.25rem, 8vw, 6.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  background: radial-gradient(ellipse at 50% 0%, #ffffff 0%, #f9f6f0 68%, #f2ece1 100%);
   border-top: 1px solid rgb(108 66 41 / 8%);
   border-bottom: 1px solid rgb(108 66 41 / 8%);
 }
 
-/* Authentic East African Kitenge / Maasai geometric pattern diagonal corner ribbons */
+/* Real woven African Kente fabric diagonal corner ribbons */
 .culture-band__ribbon {
   position: absolute;
-  width: clamp(16rem, 30vw, 28rem);
-  height: clamp(2.6rem, 4.4vw, 3.85rem);
+  width: clamp(18rem, 32vw, 30rem);
+  height: clamp(2.85rem, 4.8vw, 4.1rem);
   pointer-events: none;
   z-index: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='64' viewBox='0 0 96 64'%3E%3Crect width='96' height='64' fill='%231b1815'/%3E%3Cpath d='M0 0h96v6H0zm0 58h96v6H0z' fill='%23e09f24'/%3E%3Cpath d='M0 8h96v3H0zm0 45h96v3H0z' fill='%23b92b27'/%3E%3Cpolygon points='12,14 24,32 12,50 0,32' fill='%23b92b27'/%3E%3Cpolygon points='12,21 19,32 12,43 5,32' fill='%23e09f24'/%3E%3Ccircle cx='12' cy='32' r='3' fill='%23f7f2e8'/%3E%3Cpolygon points='36,14 48,32 36,50 24,32' fill='%231b5e3c'/%3E%3Cpolygon points='36,21 43,32 36,43 29,32' fill='%23f7f2e8'/%3E%3Ccircle cx='36' cy='32' r='3' fill='%231b1815'/%3E%3Cpolygon points='60,14 72,32 60,50 48,32' fill='%23e09f24'/%3E%3Cpolygon points='60,21 67,32 60,43 53,32' fill='%236c4229'/%3E%3Ccircle cx='60' cy='32' r='3' fill='%23f7f2e8'/%3E%3Cpolygon points='84,14 96,32 84,50 72,32' fill='%23b92b27'/%3E%3Cpolygon points='84,21 91,32 84,43 77,32' fill='%231b5e3c'/%3E%3Ccircle cx='84' cy='32' r='3' fill='%23e09f24'/%3E%3C/svg%3E");
-  background-repeat: repeat-x;
-  background-size: auto 100%;
-  box-shadow: 0 8px 24px rgb(27 24 21 / 16%);
+  background-image: url('../assets/images/brand-icons/african-pattern-kente.jpg');
+  background-size: 260px auto;
+  background-position: center;
+  box-shadow: 0 10px 26px rgb(27 24 21 / 18%);
+  border-block: 2px solid rgb(255 255 255 / 72%);
 }
 
 .culture-band__ribbon--tr {
-  top: clamp(1.2rem, 2.8vw, 2.4rem);
-  right: clamp(-5.5rem, -7vw, -7.5rem);
-  transform: rotate(38deg);
+  top: clamp(1.35rem, 3vw, 2.5rem);
+  right: clamp(-6rem, -7.5vw, -8rem);
+  transform: rotate(36deg);
 }
 
 .culture-band__ribbon--bl {
-  bottom: clamp(1.2rem, 2.8vw, 2.4rem);
-  left: clamp(-5.5rem, -7vw, -7.5rem);
-  transform: rotate(38deg);
+  bottom: clamp(1.35rem, 3vw, 2.5rem);
+  left: clamp(-6rem, -7.5vw, -8rem);
+  transform: rotate(36deg);
 }
 
 .culture-band__inner {
   position: relative;
   z-index: 1;
-  width: min(100%, 74rem);
+  width: min(100%, 50rem);
   margin-inline: auto;
-}
-
-.culture-band__head {
-  max-width: 48rem;
-  margin: 0 auto clamp(2.25rem, 4.5vw, 3.25rem);
   text-align: center;
 }
 
 .culture-band__org {
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.45rem;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #6c4229;
 }
 
 .culture-band__script {
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.3rem;
   font-family: var(--hero-script-font);
-  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
   font-weight: 400;
   line-height: 1.3;
   color: #a67c46;
   -webkit-text-stroke: 0.15px currentColor;
 }
 
-/* Bold East African Kitenge patterned display typography matching the poster reference */
+/* Bold display typography filled with real concentric East African beaded pattern */
 .culture-band__poster-title {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: 0 0 1.15rem;
+  margin: 0 0 1.25rem;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(2.45rem, 7.2vw, 5.1rem);
+  font-size: clamp(2.6rem, 7.6vw, 5.4rem);
   font-weight: 900;
-  line-height: 0.94;
-  letter-spacing: -0.02em;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
   text-transform: uppercase;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%23b92b27'/%3E%3Cpath d='M0 0h40v40H0zm40 40h40v40H40zm40 40h40v40H80z' fill='%231b5e3c'/%3E%3Cpath d='M40 0h40v40H40zm40 40h40v40H80zM0 80h40v40H0z' fill='%23e09f24'/%3E%3Cpath d='M80 0h40v40H80zM0 40h40v40H0zm40 80h40v-40H40z' fill='%231b1815'/%3E%3Cpath d='M0 20l20-20 20 20-20 20zm40 0l20-20 20 20-20 20zm40 0l20-20 20 20-20 20zM0 60l20-20 20 20-20 20zm40 0l20-20 20 20-20 20zm40 0l20-20 20 20-20 20zM0 100l20-20 20 20-20 20zm40 0l20-20 20 20-20 20zm40 0l20-20 20 20-20 20z' fill='none' stroke='%23f7f2e8' stroke-width='2.4'/%3E%3Ccircle cx='20' cy='20' r='4.5' fill='%23e09f24'/%3E%3Ccircle cx='60' cy='20' r='4.5' fill='%23b92b27'/%3E%3Ccircle cx='100' cy='20' r='4.5' fill='%23f7f2e8'/%3E%3Ccircle cx='20' cy='60' r='4.5' fill='%23f7f2e8'/%3E%3Ccircle cx='60' cy='60' r='4.5' fill='%23e09f24'/%3E%3Ccircle cx='100' cy='60' r='4.5' fill='%231b1815'/%3E%3Ccircle cx='20' cy='100' r='4.5' fill='%231b5e3c'/%3E%3Ccircle cx='60' cy='100' r='4.5' fill='%23f7f2e8'/%3E%3Ccircle cx='100' cy='100' r='4.5' fill='%23b92b27'/%3E%3C/svg%3E");
-  background-size: 92px 92px;
+  background-image: url('../assets/images/brand-icons/african-pattern-beads.jpg');
+  background-size: 280px 280px;
+  background-position: center;
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 4px 10px rgb(27 24 21 / 12%));
+  filter: drop-shadow(0 5px 12px rgb(27 24 21 / 12%));
 }
 
 .culture-band__lead {
-  margin: 0 auto 1.35rem;
+  margin: 0 auto 1.4rem;
   max-width: 44ch;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(0.88rem, 1.25vw, 1rem);
+  font-size: clamp(0.9rem, 1.25vw, 1.02rem);
   font-weight: 400;
-  line-height: 1.65;
-  color: #4a453f;
+  line-height: 1.68;
+  color: #46413b;
 }
 
 .culture-band__lead strong {
@@ -15665,12 +15657,13 @@ body.photo-viewer-open {
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
+  margin-bottom: 1.85rem;
 }
 
 .culture-band__pill {
   display: inline-flex;
   align-items: center;
-  padding: 0.34rem 0.9rem;
+  padding: 0.34rem 0.92rem;
   border-radius: 100px;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-size: 0.72rem;
@@ -15691,102 +15684,12 @@ body.photo-viewer-open {
   background: #1b5e3c;
 }
 
-.culture-band__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1rem, 2.2vw, 1.65rem);
-}
-
-.culture-card {
+.culture-band__actions {
   display: flex;
-  flex-direction: column;
-  background: #ffffff;
-  border-radius: 0.9rem;
-  overflow: hidden;
-  border: 1px solid rgb(108 66 41 / 10%);
-  box-shadow: 0 12px 30px rgb(27 24 21 / 7%);
-  transition:
-    transform 220ms ease,
-    box-shadow 220ms ease;
-}
-
-.culture-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgb(27 24 21 / 12%);
-}
-
-.culture-card__media {
-  position: relative;
-  display: block;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: #ebe4d8;
-}
-
-.culture-card__media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 420ms ease;
-}
-
-.culture-card:hover .culture-card__media img {
-  transform: scale(1.04);
-}
-
-.culture-card__tag {
-  position: absolute;
-  left: 0.85rem;
-  bottom: 0.85rem;
-  padding: 0.28rem 0.75rem;
-  border-radius: 100px;
-  background: rgb(27 24 21 / 78%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: #ffffff;
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.culture-card__body {
-  padding: 1.1rem 1.2rem 1.25rem;
-  text-align: left;
-}
-
-.culture-card__body h3 {
-  margin: 0 0 0.4rem;
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.32;
-  color: #1c221d;
-}
-
-.culture-card__body h3 a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.culture-card__body h3 a:hover {
-  color: #6c4229;
-}
-
-.culture-card__body p {
-  margin: 0;
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.83rem;
-  font-weight: 400;
-  line-height: 1.55;
-  color: #5c5750;
-}
-
-.culture-band__cta-row {
-  margin-top: clamp(1.85rem, 3.5vw, 2.5rem);
-  text-align: center;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
 }
 
 .culture-band__cta {
@@ -15794,12 +15697,382 @@ body.photo-viewer-open {
   align-items: center;
   justify-content: center;
   min-height: 2.35rem;
-  padding: 0.45rem 1.75rem;
+  padding: 0.45rem 1.7rem;
   border-radius: 100px;
+  border: 1.5px solid #6c4229;
   background: #6c4229;
   color: #ffffff;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgb(108 66 41 / 20%);
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.culture-band__cta:hover {
+  background: #52311d;
+  border-color: #52311d;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgb(108 66 41 / 28%);
+}
+
+.culture-band__cta--outline {
+  background: rgb(255 255 255 / 72%);
+  color: #52311d;
+  border-color: rgb(108 66 41 / 45%);
+  box-shadow: none;
+}
+
+.culture-band__cta--outline:hover {
+  background: #6c4229;
+  color: #ffffff;
+  border-color: #6c4229;
+}
+
+/* ============================================================================
+   Mount Kilimanjaro Expedition Features Section (#kilimanjaro-guide)
+   ============================================================================ */
+
+.kili-section {
+  padding: clamp(3.75rem, 7vw, 5.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  background: #ffffff;
+}
+
+.kili-section__inner {
+  width: min(100%, 74rem);
+  margin-inline: auto;
+}
+
+.kili-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 3.75rem);
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.kili-hero__content {
+  text-align: left;
+}
+
+.kili-hero__kicker {
+  display: block;
+  margin: 0 0 0.55rem;
+  font-family: var(--hero-script-font);
+  font-size: clamp(1.1rem, 1.75vw, 1.45rem);
+  font-weight: 400;
+  line-height: 1.35;
+  color: #a67c46;
+  -webkit-text-stroke: 0.15px currentColor;
+}
+
+.kili-hero__content h2 {
+  margin: 0 0 0.95rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.45rem, 2.7vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+  color: #161b18;
+}
+
+.kili-hero__lead {
+  margin: 0 0 1.65rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.94rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #555d58;
+  max-width: 54ch;
+}
+
+.kili-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid #eceee9;
+}
+
+.kili-stats__item {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.2rem;
+}
+
+.kili-stats__item dd {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #6c4229;
+}
+
+.kili-stats__item dt {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #6b736e;
+}
+
+.kili-hero__media {
+  position: relative;
+  margin: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 22px 46px rgb(22 27 24 / 14%);
+}
+
+.kili-hero__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kili-hero__badge {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  padding: 0.65rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 55%);
+  background: linear-gradient(145deg, rgb(255 255 255 / 82%), rgb(255 255 255 / 64%));
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: 0 12px 28px rgb(17 24 20 / 16%);
+}
+
+.kili-hero__badge strong {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #161b18;
+}
+
+.kili-hero__badge span {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #6c4229;
+}
+
+.kili-routes {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.kili-routes__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.35rem;
+  text-align: left;
+}
+
+.kili-routes__head h3 {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.12rem, 1.8vw, 1.38rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #161b18;
+}
+
+.kili-routes__head p {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.84rem;
+  color: #646c67;
+}
+
+.kili-routes__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.8vw, 1.25rem);
+}
+
+.kili-route-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.2rem 1.15rem;
+  border-radius: 0.85rem;
+  background: #f8f7f3;
+  border: 1px solid rgb(108 66 41 / 10%);
+  text-align: left;
+  transition:
+    transform 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.kili-route-card:hover {
+  transform: translateY(-3px);
+  border-color: rgb(108 66 41 / 28%);
+  box-shadow: 0 16px 32px rgb(22 27 24 / 8%);
+}
+
+.kili-route-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.kili-route-card__badge {
+  display: inline-flex;
+  padding: 0.22rem 0.62rem;
+  border-radius: 100px;
+  background: rgb(108 66 41 / 12%);
+  color: #6c4229;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.kili-route-card__days {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #161b18;
+}
+
+.kili-route-card h4 {
+  margin: 0 0 0.25rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #161b18;
+}
+
+.kili-route-card h4 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.kili-route-card h4 a:hover {
+  color: #6c4229;
+}
+
+.kili-route-card__style {
+  margin: 0 0 0.6rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #a67c46;
+}
+
+.kili-route-card__summary {
+  margin: 0 0 1rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.8rem;
+  line-height: 1.58;
+  color: #5b635e;
+}
+
+.kili-route-card__link {
+  margin-top: auto;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-size: 0.78rem;
+  font-weight: 600;
+  color: #6c4229;
+  text-decoration: underline;
+  text-decoration-color: rgb(108 66 41 / 38%);
+  text-underline-offset: 0.24rem;
+}
+
+.kili-route-card__link:hover {
+  color: #52311d;
+  text-decoration-color: #52311d;
+}
+
+.kili-safety {
+  padding: clamp(1.35rem, 2.8vw, 1.85rem);
+  border-radius: 1rem;
+  background: #181d1a;
+  color: #ffffff;
+  margin-bottom: clamp(1.85rem, 3.5vw, 2.5rem);
+}
+
+.kili-safety__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kili-safety__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  text-align: left;
+}
+
+.kili-safety__icon {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.6rem;
+  background: rgb(166 124 70 / 18%);
+  color: #dfb77c;
+  flex-shrink: 0;
+}
+
+.kili-safety__item h4 {
+  margin: 0 0 0.25rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.kili-safety__item p {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 74%);
+}
+
+.kili-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.kili-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.35rem;
+  padding: 0.45rem 1.75rem;
+  border-radius: 100px;
+  border: 1.5px solid #6c4229;
+  background: #6c4229;
+  color: #ffffff;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -15807,28 +16080,58 @@ body.photo-viewer-open {
   box-shadow: 0 10px 24px rgb(108 66 41 / 22%);
   transition:
     background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
     transform 180ms ease,
     box-shadow 180ms ease;
 }
 
-.culture-band__cta:hover {
+.kili-cta:hover {
   background: #52311d;
+  border-color: #52311d;
   transform: translateY(-2px);
   box-shadow: 0 14px 28px rgb(108 66 41 / 30%);
 }
 
-@media (max-width: 54rem) {
-  .culture-band__grid {
+.kili-cta--outline {
+  background: transparent;
+  color: #52311d;
+  border-color: rgb(108 66 41 / 42%);
+  box-shadow: none;
+}
+
+.kili-cta--outline:hover {
+  background: #6c4229;
+  color: #ffffff;
+  border-color: #6c4229;
+}
+
+@media (max-width: 64rem) {
+  .kili-hero {
     grid-template-columns: 1fr;
-    max-width: 28rem;
-    margin-inline: auto;
+  }
+
+  .kili-routes__grid,
+  .kili-safety__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 36rem) {
+  .kili-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kili-routes__grid,
+  .kili-safety__grid {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .culture-card,
-  .culture-card__media img,
-  .culture-band__cta {
+  .culture-band__cta,
+  .kili-route-card,
+  .kili-cta {
     transition: none;
   }
 }
