@@ -16,12 +16,6 @@ import {
 } from './components/home/PopularPackages.js';
 import { CulturalHeritage } from './components/home/CulturalHeritage.js';
 import { KilimanjaroFeatures } from './components/home/KilimanjaroFeatures.js';
-import {
-  ShowcaseBanner,
-  initShowcaseBanner,
-} from './components/home/ShowcaseBanner.js';
-import { TripCards, initTripCards } from './components/home/TripCards.js';
-import { PartnerEcosystem } from './components/home/PartnerEcosystem.js';
 
 // Dedicated inner pages (routed by hash in syncPageView)
 import {
@@ -78,9 +72,6 @@ app.innerHTML = `
       ${WhyDeafSafaris()}
       ${CulturalHeritage()}
       ${KilimanjaroFeatures()}
-      ${ShowcaseBanner()}
-      ${TripCards()}
-      ${PartnerEcosystem()}
       ${SafariPlanner()}
       ${BookingRequest()}
       ${TravelInsights()}
@@ -112,7 +103,6 @@ const disposeAboutPage = initAboutPage();
 const disposeDestinationPages = initDestinationPages();
 const disposePhotoGallery = initPhotoGallery();
 const disposeReviews = initReviews();
-const disposeShowcaseBanner = initShowcaseBanner();
 const disposePopularPackages = initPopularPackages();
 const disposeTravelInsights = initTravelInsights();
 const disposeBookingRequest = initBookingRequest();
@@ -140,7 +130,6 @@ function chooseDestination(destination) {
     )
     .focus({ preventScroll: true });
 }
-const disposeTripCards = initTripCards(chooseDestination);
 const disposeDestinationListings = initDestinationListings(
   undefined,
   chooseDestination,
@@ -180,14 +169,12 @@ if (import.meta.hot) {
     disposeDestinationPages();
     disposePhotoGallery();
     disposeReviews();
-    disposeShowcaseBanner();
     disposePopularPackages();
     disposeTravelInsights();
     disposeBookingRequest();
     disposeAnalytics();
     disposeHeroPlanner();
     disposePlannerDropdowns();
-    disposeTripCards();
     disposeDestinationListings();
     disposePlanning();
     results.dispose();
