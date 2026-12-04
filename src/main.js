@@ -22,12 +22,6 @@ import {
 } from './components/home/ShowcaseBanner.js';
 import { TripCards, initTripCards } from './components/home/TripCards.js';
 import { PartnerEcosystem } from './components/home/PartnerEcosystem.js';
-import { GalleryResources } from './components/home/GalleryPreview.js';
-import { Guides } from './components/home/Guides.js';
-import {
-  VisitorReviewsBand,
-  initVisitorReviewsBand,
-} from './components/home/VisitorReviewsBand.js';
 
 // Dedicated inner pages (routed by hash in syncPageView)
 import {
@@ -60,7 +54,6 @@ import { Enquiry, initEnquiry } from './components/pages/Enquiry.js';
 import { galleryPhotos } from './data/galleryPhotos.js';
 import { initResponsiveRows } from './utils/responsiveRows.js';
 import { initHeroBackdrop } from './utils/heroBackdrop.js';
-import { initGalleryCarousel } from './utils/galleryCarousel.js';
 import { initPlannerDropdowns } from './utils/plannerDropdowns.js';
 import { initAnalytics } from './utils/analytics.js';
 import { safariSearchHash } from './utils/safariSearch.js';
@@ -89,19 +82,6 @@ app.innerHTML = `
       ${TripCards()}
       ${PartnerEcosystem()}
       ${SafariPlanner()}
-      ${GalleryResources()}
-      ${Guides()}
-      ${VisitorReviewsBand()}
-      <section class="booking-cta-band" aria-labelledby="booking-cta-heading">
-        <div class="container">
-          <div class="booking-cta-band__card">
-            <p class="booking-cta-band__script">Ready to Explore?</p>
-            <h2 id="booking-cta-heading">Book Your Tanzania Safari</h2>
-            <p>Fill out our quick 3-step booking request and send your safari details directly to our Deaf-led team on WhatsApp — no payment required.</p>
-            <a class="booking-cta-band__btn" href="#booking-request" data-track="book_now_click">Open Booking Form →</a>
-          </div>
-        </div>
-      </section>
       ${BookingRequest()}
       ${TravelInsights()}
       ${SafariResults()}
@@ -134,8 +114,6 @@ const disposePhotoGallery = initPhotoGallery();
 const disposeReviews = initReviews();
 const disposeShowcaseBanner = initShowcaseBanner();
 const disposePopularPackages = initPopularPackages();
-const disposeVisitorReviewsBand = initVisitorReviewsBand();
-const disposeGalleryCarousel = initGalleryCarousel();
 const disposeTravelInsights = initTravelInsights();
 const disposeBookingRequest = initBookingRequest();
 const disposeAnalytics = initAnalytics();
@@ -204,8 +182,6 @@ if (import.meta.hot) {
     disposeReviews();
     disposeShowcaseBanner();
     disposePopularPackages();
-    disposeVisitorReviewsBand();
-    disposeGalleryCarousel();
     disposeTravelInsights();
     disposeBookingRequest();
     disposeAnalytics();

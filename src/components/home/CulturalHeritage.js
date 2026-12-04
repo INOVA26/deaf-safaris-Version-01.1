@@ -5,28 +5,37 @@ export function CulturalHeritage() {
       class="culture-band"
       aria-labelledby="cultural-heritage-heading"
     >
-      <div class="culture-band__ribbon culture-band__ribbon--tr" aria-hidden="true"></div>
-      <div class="culture-band__ribbon culture-band__ribbon--bl" aria-hidden="true"></div>
+      <div class="culture-band__trim culture-band__trim--top" aria-hidden="true"></div>
 
       <div class="culture-band__inner">
-        <p class="culture-band__org">DEAF SAFARIS · ARUSHA, TANZANIA</p>
-        <p class="culture-band__script">Living Heritage</p>
+        <p class="culture-band__eyebrow">Living Heritage · Arusha, Tanzania</p>
 
         <h2 id="cultural-heritage-heading" class="culture-band__poster-title">
-          <span>TANZANIAN</span>
-          <span>CULTURE</span>
+          TANZANIAN CULTURE
         </h2>
 
         <p class="culture-band__lead">
-          Experience <strong>diverse Tanzanian culture</strong> — Maasai traditions, Arusha art
-          galleries, and Chagga coffee heritage shared directly in your sign language.
+          Step beyond the game drive into Maasai bomas, Arusha art studios, and Chagga coffee
+          farms — shared directly in your sign language.
         </p>
 
-        <div class="culture-band__pills" aria-label="Cultural tour highlights">
-          <span class="culture-band__pill culture-band__pill--ochre">Maasai Boma Visits</span>
-          <span class="culture-band__pill culture-band__pill--brown">Sign Language Guided</span>
-          <span class="culture-band__pill culture-band__pill--forest">Local Artisans &amp; Coffee</span>
-        </div>
+        <ul class="culture-band__pillars" role="list">
+          <li>
+            <span class="culture-band__num">01</span>
+            <strong>Maasai Bomas</strong>
+            <span>Beadwork, stories &amp; living traditions</span>
+          </li>
+          <li>
+            <span class="culture-band__num">02</span>
+            <strong>Arusha Art &amp; Craft</strong>
+            <span>Carvings, Tingatinga &amp; local makers</span>
+          </li>
+          <li>
+            <span class="culture-band__num">03</span>
+            <strong>Chagga Villages</strong>
+            <span>Highland coffee &amp; warm hospitality</span>
+          </li>
+        </ul>
 
         <div class="culture-band__actions">
           <a class="culture-band__cta" href="#place-culture">Explore Cultural Tours</a>
@@ -35,6 +44,8 @@ export function CulturalHeritage() {
           </a>
         </div>
       </div>
+
+      <div class="culture-band__trim culture-band__trim--bottom" aria-hidden="true"></div>
     </section>
   `;
 }
