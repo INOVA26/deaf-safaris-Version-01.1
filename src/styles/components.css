@@ -15830,9 +15830,9 @@ body.photo-viewer-open {
 /* Full-bleed edge-to-edge sleek horizontal wildlife-to-warm-ochre ribbon banner */
 .kili-strip {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  display: flex;
   align-items: center;
+  justify-content: center;
   width: 100%;
   height: clamp(6.75rem, 10.5vw, 8.75rem);
   margin: 0;
@@ -15854,28 +15854,31 @@ body.photo-viewer-open {
 }
 
 .kili-strip__photo {
-  position: relative;
-  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
   display: flex;
-  align-items: flex-end;
-  justify-content: flex-start;
-  overflow: visible;
+  align-items: center;
+  pointer-events: none;
 }
 
 .kili-strip__photo img {
   display: block;
-  height: 106%;
+  height: 100%;
   width: auto;
   max-width: none;
   object-fit: contain;
-  object-position: left bottom;
+  object-position: left center;
   filter: drop-shadow(8px 0 18px rgb(28 18 8 / 28%));
 }
 
 .kili-strip__copy {
   position: relative;
-  z-index: 1;
-  padding: 0.75rem clamp(1rem, 2.5vw, 2.25rem);
+  z-index: 2;
+  flex: 1 1 auto;
+  padding: 0.5rem clamp(1rem, 3vw, 2.5rem) 0.5rem clamp(6.75rem, 13vw, 11.5rem);
   text-align: center;
 }
 
@@ -16109,8 +16112,11 @@ body.photo-viewer-open {
 
 @media (max-width: 56rem) {
   .kili-strip {
-    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
-    height: 6rem;
+    height: 6.25rem;
+  }
+
+  .kili-strip__copy {
+    padding-left: 6.25rem;
   }
 
   .kili-strip__sub {
