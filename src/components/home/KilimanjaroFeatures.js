@@ -1,4 +1,4 @@
-import kilimanjaroBannerPhoto from '../../assets/images/kilimanjaro.jpg';
+import leopardCutout from '../../assets/images/brand-icons/leopard-cutout.png';
 import kilimanjaroPortraitPhoto from '../../assets/images/destinations/kilimanjaro-1.jpg';
 
 const editorialRows = [
@@ -45,10 +45,10 @@ export function KilimanjaroFeatures() {
         <div class="kili-strip">
           <div class="kili-strip__photo" aria-hidden="true">
             <img
-              src="${kilimanjaroBannerPhoto}"
+              src="${leopardCutout}"
               alt=""
-              width="720"
-              height="240"
+              width="339"
+              height="360"
               loading="lazy"
               decoding="async"
             />
