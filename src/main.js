@@ -16,6 +16,7 @@ import {
 } from './components/home/PopularPackages.js';
 import { CulturalHeritage } from './components/home/CulturalHeritage.js';
 import { KilimanjaroFeatures } from './components/home/KilimanjaroFeatures.js';
+import { JourneyCta } from './components/home/JourneyCta.js';
 
 // Dedicated inner pages (routed by hash in syncPageView)
 import {
@@ -73,6 +74,7 @@ app.innerHTML = `
       ${CulturalHeritage()}
       ${KilimanjaroFeatures()}
       ${SafariPlanner()}
+      ${JourneyCta()}
       ${BookingRequest()}
       ${TravelInsights()}
       ${SafariResults()}
