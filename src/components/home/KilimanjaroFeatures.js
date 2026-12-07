@@ -1,20 +1,22 @@
 import kilimanjaroPhoto from '../../assets/images/kilimanjaro.jpg';
 
 const zones = [
-  { alt: '1,800 m', label: 'Rainforest' },
-  { alt: '3,000 m', label: 'Moorland' },
-  { alt: '4,600 m', label: 'Alpine Desert' },
-  { alt: '5,895 m', label: 'Uhuru Peak' },
+  { alt: '1,800 m', label: 'Rainforest', step: 1 },
+  { alt: '3,000 m', label: 'Moorland', step: 2 },
+  { alt: '4,600 m', label: 'Alpine Desert', step: 3 },
+  { alt: '5,895 m', label: 'Uhuru Peak', step: 4 },
 ];
 
 const routes = [
   {
     name: 'Lemosho Route',
     days: '7–8 Days',
-    badge: 'Highest Success',
+    badge: 'Top Acclimatization',
     style: 'Western Shira Plateau · Camping',
+    acclimLabel: 'Excellent',
+    acclimPct: 95,
     summary:
-      'Scenic western approach with ideal “climb high, sleep low” acclimatization and quiet early trails.',
+      'Scenic western approach with an ideal “climb high, sleep low” profile and quiet early wilderness trails.',
     href: '#place-kilimanjaro',
   },
   {
@@ -22,8 +24,10 @@ const routes = [
     days: '6–7 Days',
     badge: 'Most Popular',
     style: 'Whiskey Trail · Barranco Wall',
+    acclimLabel: 'Strong',
+    acclimPct: 86,
     summary:
-      'Dramatic southern landscapes across five climate zones — 7 days recommended for strong acclimatization.',
+      'Dramatic southern landscapes across five climate zones — 7 days recommended for confident acclimatization.',
     href: '#place-kilimanjaro',
   },
   {
@@ -31,17 +35,21 @@ const routes = [
     days: '5–6 Days',
     badge: 'From $1,850',
     style: 'Mountain Huts · Gentle Slope',
+    acclimLabel: 'Hut Comfort',
+    acclimPct: 76,
     summary:
-      'The only Kilimanjaro route with shared A-frame sleeping huts; 6 days gives extra time to adapt.',
+      'The only Kilimanjaro route with shared A-frame sleeping huts; 6 days gives extra time to adapt safely.',
     href: '#place-kilimanjaro',
   },
   {
     name: 'Rongai Route',
     days: '6–7 Days',
     badge: 'Quiet & Dry',
-    style: 'Northern Flank · Wilderness',
+    style: 'Northern Flank · Remote Trail',
+    acclimLabel: 'Steady',
+    acclimPct: 82,
     summary:
-      'Approaches from the drier northern slopes near Kenya — peaceful trails ideal in wetter months.',
+      'Approaches from the drier northern slopes near Kenya — peaceful trails ideal during wetter seasons.',
     href: '#place-kilimanjaro',
   },
 ];
@@ -88,6 +96,7 @@ export function KilimanjaroFeatures() {
             decoding="async"
           />
           <div class="kili-banner__scrim" aria-hidden="true"></div>
+          <div class="kili-banner__grain" aria-hidden="true"></div>
 
           <div class="kili-banner__content">
             <p class="kili-banner__kicker">Roof of Africa · 5,895 m</p>
@@ -111,6 +120,7 @@ export function KilimanjaroFeatures() {
               .map(
                 (z, i) => `
               <li class="kili-zones__item${i === zones.length - 1 ? ' is-summit' : ''}">
+                <span class="kili-zones__step" aria-hidden="true">0${z.step}</span>
                 <strong>${z.alt}</strong>
                 <span>${z.label}</span>
               </li>
@@ -122,8 +132,13 @@ export function KilimanjaroFeatures() {
 
         <div class="kili-routes">
           <div class="kili-routes__head">
-            <h3>Compare Kilimanjaro Routes</h3>
-            <p>Longer 6–8 day itineraries deliver safer acclimatization and higher summit success.</p>
+            <div>
+              <p class="kili-routes__eyebrow">Choose Your Ascent</p>
+              <h3>Compare Kilimanjaro Routes</h3>
+            </div>
+            <p class="kili-routes__sub">
+              Longer 6–8 day itineraries allow gradual altitude adaptation and stronger summit readiness.
+            </p>
           </div>
 
           <div class="kili-routes__grid">
@@ -138,7 +153,16 @@ export function KilimanjaroFeatures() {
                 <h4><a href="${route.href}">${route.name}</a></h4>
                 <p class="kili-route-card__style">${route.style}</p>
                 <p class="kili-route-card__summary">${route.summary}</p>
-                <a class="kili-route-card__link" href="${route.href}">View Route</a>
+                <div class="kili-route-card__meter" aria-label="Acclimatization profile: ${route.acclimLabel}">
+                  <div class="kili-route-card__meter-meta">
+                    <span>Acclimatization</span>
+                    <strong>${route.acclimLabel}</strong>
+                  </div>
+                  <div class="kili-route-card__meter-track" aria-hidden="true">
+                    <span style="width: ${route.acclimPct}%"></span>
+                  </div>
+                </div>
+                <a class="kili-route-card__link" href="${route.href}">View Route Details</a>
               </article>
             `,
               )
@@ -146,23 +170,25 @@ export function KilimanjaroFeatures() {
           </div>
         </div>
 
-        <ul class="kili-safety__grid" role="list">
-          ${safetyPillars
-            .map(
-              ({ title, copy, icon }) => `
-            <li class="kili-safety__item">
-              <span class="kili-safety__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false">${icon}</svg>
-              </span>
-              <div>
-                <h4>${title}</h4>
-                <p>${copy}</p>
-              </div>
-            </li>
-          `,
-            )
-            .join('')}
-        </ul>
+        <div class="kili-safety">
+          <ul class="kili-safety__grid" role="list">
+            ${safetyPillars
+              .map(
+                ({ title, copy, icon }) => `
+              <li class="kili-safety__item">
+                <span class="kili-safety__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false">${icon}</svg>
+                </span>
+                <div>
+                  <h4>${title}</h4>
+                  <p>${copy}</p>
+                </div>
+              </li>
+            `,
+              )
+              .join('')}
+          </ul>
+        </div>
       </div>
     </section>
   `;
