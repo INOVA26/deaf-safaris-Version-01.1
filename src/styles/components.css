@@ -16564,3 +16564,207 @@ body.photo-viewer-open {
     transition: none;
   }
 }
+
+/* ============================================================================
+   Tanzania Destinations Edge-to-Edge Portrait Showcase (#traveller-destinations)
+   ============================================================================ */
+
+#traveller-destinations.explore-places {
+  padding-top: 0;
+  background: #ffffff;
+}
+
+.dest-showcase {
+  padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(2.5rem, 5vw, 3.75rem);
+  background: #ffffff;
+}
+
+.dest-showcase__head {
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  text-align: center;
+}
+
+.dest-showcase__script {
+  margin: 0 0 0.35rem;
+  font-family: var(--hero-script-font);
+  font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.35;
+  color: #5c5750;
+  -webkit-text-stroke: 0.15px currentColor;
+}
+
+.dest-showcase__title {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.45rem, 2.8vw, 2.25rem);
+  font-weight: 300;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: #5a5d5a;
+}
+
+.dest-showcase__title strong {
+  font-weight: 700;
+  color: #2c2f2c;
+}
+
+.dest-showcase__viewport {
+  position: relative;
+  width: 100%;
+}
+
+.dest-showcase__strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(14.5rem, 22.5vw, 20rem);
+  gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-inline: 8px;
+}
+
+.dest-showcase__strip::-webkit-scrollbar {
+  display: none;
+}
+
+.dest-showcase__panel {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: clamp(21rem, 34vw, 28rem);
+  overflow: hidden;
+  scroll-snap-align: start;
+  text-decoration: none;
+  background: #1c1815;
+}
+
+.dest-showcase__panel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dest-showcase__panel:hover img,
+.dest-showcase__panel:focus-visible img {
+  transform: scale(1.06);
+}
+
+.dest-showcase__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(15 18 16 / 0%) 50%,
+    rgb(15 18 16 / 34%) 78%,
+    rgb(15 18 16 / 74%) 100%
+  );
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+
+.dest-showcase__label {
+  position: relative;
+  z-index: 1;
+  margin-bottom: clamp(1.35rem, 2.5vw, 1.85rem);
+  padding-bottom: 0.25rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  border-bottom: 2px solid rgb(255 255 255 / 92%);
+  text-shadow: 0 2px 12px rgb(0 0 0 / 45%);
+  transition:
+    transform 240ms ease,
+    border-color 240ms ease;
+}
+
+.dest-showcase__panel:hover .dest-showcase__label {
+  transform: translateY(-4px);
+  border-bottom-color: #e4be84;
+}
+
+.dest-showcase__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 86%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #2c2f2c;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 18%);
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.dest-showcase__arrow:hover {
+  background: #6c4229;
+  border-color: #6c4229;
+  color: #ffffff;
+}
+
+.dest-showcase__arrow--prev {
+  left: 1rem;
+}
+
+.dest-showcase__arrow--next {
+  right: 1rem;
+}
+
+.dest-listings-wrap {
+  padding-top: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+#traveller-destinations .explore-places__filters button[aria-pressed='true'] {
+  background: #6c4229;
+  border-color: #6c4229;
+  color: #ffffff;
+}
+
+#traveller-destinations .explore-places__more .button,
+#traveller-destinations .explore-places__heading .button {
+  border-radius: 100px;
+  min-height: 2.35rem;
+}
+
+@media (max-width: 44rem) {
+  .dest-showcase__strip {
+    grid-auto-columns: min(72vw, 16.5rem);
+  }
+
+  .dest-showcase__arrow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dest-showcase__strip {
+    scroll-behavior: auto;
+  }
+
+  .dest-showcase__panel img,
+  .dest-showcase__label,
+  .dest-showcase__arrow {
+    transition: none;
+  }
+}
