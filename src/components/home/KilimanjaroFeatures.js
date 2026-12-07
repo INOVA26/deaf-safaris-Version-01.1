@@ -54,10 +54,11 @@ export function KilimanjaroFeatures() {
             />
           </div>
           <div class="kili-strip__copy">
-            <p class="kili-strip__eyebrow">Roof of Africa · 5,895 m</p>
-            <h2 id="kili-section-heading">Mount Kilimanjaro Expeditions</h2>
+            <h2 id="kili-section-heading">
+              <span>Mount Kilimanjaro</span> Expeditions
+            </h2>
             <p class="kili-strip__sub">
-              WFR-certified signing guides · Twice-daily health checks · Oxygen on every ascent
+              ROOF OF AFRICA · 5,895 M · WFR SIGNING GUIDES · OXYGEN ON EVERY CLIMB
             </p>
           </div>
         </div>
