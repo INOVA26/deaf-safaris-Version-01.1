@@ -16844,3 +16844,211 @@ body.photo-viewer-open {
     transition: none;
   }
 }
+
+/* ============================================================================
+   "What we offer" Full-Bleed Editorial Split + Tanzania Destinations Strip (#what-we-offer)
+   ============================================================================ */
+
+.offer-destinations {
+  background: #ffffff;
+}
+
+.offer-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  background: #ffffff;
+}
+
+.offer-split__left {
+  background: #eae6dd;
+  padding: clamp(2.75rem, 6vw, 4.75rem) clamp(1.5rem, 5vw, 4.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+.offer-split__left h2 {
+  margin: 0 0 clamp(1.75rem, 3.5vw, 2.65rem);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #3f3d39;
+}
+
+.offer-split__list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.35rem, 2.6vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.offer-split__row {
+  display: grid;
+  grid-template-columns: 2.85rem minmax(0, 1fr);
+  align-items: flex-start;
+  gap: clamp(1rem, 2.2vw, 1.65rem);
+}
+
+.offer-split__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  color: #625d56;
+  flex-shrink: 0;
+}
+
+.offer-split__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #5c5750;
+}
+
+.offer-split__group-label {
+  font-weight: 500;
+  color: #46423c;
+}
+
+.offer-split__group-label--gap {
+  margin-top: 0.65rem;
+}
+
+.offer-split__links a {
+  color: #524d46;
+  text-decoration: underline;
+  text-decoration-color: rgb(82 77 70 / 55%);
+  text-underline-offset: 0.22rem;
+  transition: color 160ms ease;
+}
+
+.offer-split__links a:hover {
+  color: #6c4229;
+  text-decoration-color: #6c4229;
+}
+
+.offer-split__right {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+.offer-split__intro {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: clamp(2.25rem, 4.5vw, 3.5rem) clamp(1.5rem, 4vw, 3.5rem)
+    clamp(1.75rem, 3.5vw, 2.5rem);
+  text-align: left;
+}
+
+.offer-split__intro-copy p {
+  margin: 0 0 0.9rem;
+  max-width: 44ch;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #5e5952;
+}
+
+.offer-split__intro-copy strong {
+  color: #2f2c28;
+  font-weight: 600;
+}
+
+.offer-split__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.35rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 2rem;
+  border-radius: 100px;
+  background: #c5b59d;
+  color: #ffffff;
+  font-family: var(--hero-script-font);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.offer-split__cta:hover {
+  background: #6c4229;
+  transform: translateY(-2px);
+}
+
+.offer-split__map-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: -2.25rem;
+  z-index: 2;
+}
+
+.offer-split__map {
+  display: block;
+  width: clamp(6.5rem, 11vw, 9.75rem);
+  height: auto;
+}
+
+.offer-split__photo {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  margin: 0;
+  min-height: clamp(16rem, 26vw, 22rem);
+  overflow: hidden;
+  background: #e5e0d6;
+}
+
+.offer-split__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.dest-showcase--home {
+  padding-top: clamp(3rem, 5.5vw, 4.5rem);
+  padding-bottom: clamp(3rem, 5.5vw, 4.5rem);
+}
+
+@media (max-width: 60rem) {
+  .offer-split {
+    grid-template-columns: 1fr;
+  }
+
+  .offer-split__intro {
+    grid-template-columns: 1fr;
+  }
+
+  .offer-split__map-wrap {
+    margin-bottom: 0;
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offer-split__cta {
+    transition: none;
+  }
+}

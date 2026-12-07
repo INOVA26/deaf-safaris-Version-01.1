@@ -16,6 +16,10 @@ import {
 } from './components/home/PopularPackages.js';
 import { CulturalHeritage } from './components/home/CulturalHeritage.js';
 import { KilimanjaroFeatures } from './components/home/KilimanjaroFeatures.js';
+import {
+  WhatWeOfferDestinations,
+  initWhatWeOfferDestinations,
+} from './components/home/WhatWeOfferDestinations.js';
 import { JourneyCta } from './components/home/JourneyCta.js';
 
 // Dedicated inner pages (routed by hash in syncPageView)
@@ -73,6 +77,7 @@ app.innerHTML = `
       ${WhyDeafSafaris()}
       ${CulturalHeritage()}
       ${KilimanjaroFeatures()}
+      ${WhatWeOfferDestinations()}
       ${SafariPlanner()}
       ${JourneyCta()}
       ${BookingRequest()}
@@ -106,6 +111,7 @@ const disposeDestinationPages = initDestinationPages();
 const disposePhotoGallery = initPhotoGallery();
 const disposeReviews = initReviews();
 const disposePopularPackages = initPopularPackages();
+const disposeWhatWeOfferDestinations = initWhatWeOfferDestinations();
 const disposeTravelInsights = initTravelInsights();
 const disposeBookingRequest = initBookingRequest();
 const disposeAnalytics = initAnalytics();
@@ -172,6 +178,7 @@ if (import.meta.hot) {
     disposePhotoGallery();
     disposeReviews();
     disposePopularPackages();
+    disposeWhatWeOfferDestinations();
     disposeTravelInsights();
     disposeBookingRequest();
     disposeAnalytics();
