@@ -28,11 +28,6 @@ export function Hero() {
         <div class="hero__grain" aria-hidden="true"></div>
         <div class="container hero__body">
           <div class="hero__intro">
-            <div class="hero__chapter-rule" aria-hidden="true">
-              <span class="hero__chapter-line"></span>
-              <span class="hero__chapter-text" data-hero-chapter-label>01 · SAFARI</span>
-              <span class="hero__chapter-line"></span>
-            </div>
             <p class="hero__script-kicker">Tanzania Beyond Words</p>
             <h1 id="hero-heading" class="hero__slide-text"><span data-hero-copy="0" class="is-active">DEAF SAFARIS<br />TANZANIA</span><span data-hero-copy="1" aria-hidden="true">KILIMANJARO<br />A DIFFERENT PERSPECTIVE</span><span data-hero-copy="2" aria-hidden="true">SERENGETI<br />ROOM TO DISCOVER</span></h1>
             <p class="hero__subtitle hero__slide-text"><span data-hero-copy="0" class="is-active">Wildlife, Culture &amp; Mountain Adventure</span><span data-hero-copy="1" aria-hidden="true">Above the Clouds, Beyond Limits</span><span data-hero-copy="2" aria-hidden="true">Azure Plains and Golden Horizons</span></p>
