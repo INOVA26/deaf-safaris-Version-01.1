@@ -123,7 +123,7 @@ export function initHeroBackdrop(root, { clock = window, page = document } = {})
     : null;
   observer?.observe(root);
 
-  // Smooth scroll-linked parallax & cinematic fade (Mbegu-inspired motion)
+  // Mbegu-style pinned scroll-driven chapter storytelling & continuous zoom
   if (
     typeof clock.addEventListener === 'function' &&
     typeof root.getBoundingClientRect === 'function' &&
@@ -137,9 +137,21 @@ export function initHeroBackdrop(root, { clock = window, page = document } = {})
         return;
       }
       const rect = root.getBoundingClientRect();
-      const h = Math.max(rect.height || clock.innerHeight || 720, 1);
-      const progress = Math.max(0, Math.min(1, -rect.top / h));
+      const viewportH = clock.innerHeight || 720;
+      const travel = Math.max(rect.height - viewportH, 1);
+      const progress = Math.max(0, Math.min(1, -rect.top / travel));
       root.style.setProperty('--hero-scroll-y', progress.toFixed(4));
+
+      // Scrub across chapters smoothly as user scrolls through the pinned stage
+      if (photos.length > 1 && -rect.top > 12 && progress < 1) {
+        const targetIndex = Math.min(
+          photos.length - 1,
+          Math.floor(progress * photos.length),
+        );
+        if (targetIndex !== active) {
+          show(targetIndex);
+        }
+      }
     };
     const onScroll = () => {
       if (!rafId && typeof clock.requestAnimationFrame === 'function') {
