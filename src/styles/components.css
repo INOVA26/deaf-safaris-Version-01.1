@@ -17204,3 +17204,225 @@ body.photo-viewer-open {
     transition: none;
   }
 }
+
+/* ============================================================================
+   Mbegu-Inspired Cinematic Hero Atmosphere, Film Grain & Scroll Parallax (#home)
+   ============================================================================ */
+
+#home.hero {
+  --hero-scroll-y: 0;
+  min-height: clamp(36rem, 96svh, 58rem) !important;
+  background: #0d0a08;
+}
+
+#home.hero .hero__backdrop {
+  transform: translate3d(0, calc(var(--hero-scroll-y, 0) * 86px), 0)
+    scale(calc(1.04 + var(--hero-scroll-y, 0) * 0.06));
+  will-change: transform;
+}
+
+#home.hero .hero__shade {
+  background:
+    radial-gradient(
+      ellipse at 50% 44%,
+      rgb(12 9 7 / 22%) 0%,
+      rgb(12 9 7 / 56%) 62%,
+      rgb(10 8 6 / 88%) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgb(10 8 6 / 68%) 0%,
+      rgb(10 8 6 / 24%) 32%,
+      rgb(10 8 6 / 34%) 66%,
+      rgb(10 8 6 / 86%) 100%
+    ) !important;
+}
+
+/* Subtle 35mm editorial film grain over hero backdrop */
+.hero__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='fg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fg)' opacity='0.24'/%3E%3C/svg%3E");
+  opacity: 0.24;
+  mix-blend-mode: soft-light;
+}
+
+#home.hero .hero__body {
+  position: relative;
+  z-index: 3;
+  transform: translate3d(0, calc(var(--hero-scroll-y, 0) * -46px), 0);
+  opacity: calc(1 - var(--hero-scroll-y, 0) * 1.2);
+  will-change: transform, opacity;
+}
+
+/* Hairline-flanked champagne-gold chapter eyebrow (──── 01 · SAFARI ────) */
+.hero__chapter-rule {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.hero__chapter-line {
+  display: inline-block;
+  width: clamp(1.35rem, 3vw, 2.25rem);
+  height: 1px;
+  background: rgb(228 190 132 / 58%);
+}
+
+.hero__chapter-text {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #e4be84;
+}
+
+/* Bottom-left frosted chapter counter pill (01 / 03  SAFARI) */
+.hero__counter {
+  position: absolute;
+  left: clamp(1.25rem, 3.5vw, 2.5rem);
+  bottom: clamp(1.25rem, 3vw, 2rem);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.48rem 1rem;
+  border-radius: 100px;
+  border: 1px solid rgb(228 190 132 / 28%);
+  background: rgb(14 11 9 / 56%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: calc(1 - var(--hero-scroll-y, 0) * 2.4);
+  pointer-events: none;
+}
+
+.hero__counter-num {
+  font-weight: 700;
+  color: #e4be84;
+}
+
+.hero__counter-name {
+  font-weight: 500;
+  color: rgb(255 255 255 / 78%);
+}
+
+/* Right-edge floating vertical progress capsule */
+.hero__rail {
+  position: absolute;
+  right: clamp(1rem, 2.5vw, 2rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 0.42rem;
+  border-radius: 100px;
+  border: 1px solid rgb(228 190 132 / 24%);
+  background: rgb(14 11 9 / 48%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: calc(1 - var(--hero-scroll-y, 0) * 2);
+  pointer-events: none;
+}
+
+.hero__rail-dot {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 38%);
+  transition:
+    height 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 320ms ease;
+}
+
+.hero__rail-dot.is-active {
+  height: 22px;
+  background: #e4be84;
+}
+
+/* Bottom-center animated scroll cue ("SCROLL THE JOURNEY" + breathing vertical beam) */
+.hero__scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1rem, 2.5vw, 1.75rem);
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 72%);
+  opacity: calc(1 - var(--hero-scroll-y, 0) * 3.2);
+  transition: color 180ms ease;
+}
+
+.hero__scroll-cue:hover {
+  color: #e4be84;
+}
+
+.hero__scroll-beam {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 2.15rem;
+  background: rgb(255 255 255 / 22%);
+  overflow: hidden;
+}
+
+.hero__scroll-beam::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, transparent 0%, #e4be84 70%, #ffffff 100%);
+  animation: heroScrollBeam 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes heroScrollBeam {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+@media (max-width: 44rem) {
+  .hero__counter,
+  .hero__rail {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #home.hero .hero__backdrop,
+  #home.hero .hero__body {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .hero__scroll-beam::after {
+    animation: none;
+    top: 0;
+  }
+}

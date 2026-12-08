@@ -20,6 +20,13 @@ export function initHeroBackdrop(root, { clock = window, page = document } = {})
       )
     : null;
   const cleanups = [];
+  const chapterNames = ['SAFARI', 'KILIMANJARO', 'SERENGETI'];
+  const chapterLabel = root.querySelector?.('[data-hero-chapter-label]');
+  const counterNum = root.querySelector?.('[data-hero-counter-num]');
+  const counterName = root.querySelector?.('[data-hero-counter-name]');
+  const dots = root.querySelectorAll
+    ? [...root.querySelectorAll('[data-hero-dot]')]
+    : [];
   let active = 0;
   let paused = false;
   let visible = true;
@@ -31,6 +38,16 @@ export function initHeroBackdrop(root, { clock = window, page = document } = {})
     cleanups.push(() => target.removeEventListener(event, handler));
   };
   const ready = (photo) => photo.complete && photo.naturalWidth > 0;
+
+  function syncChrome(index) {
+    const num = String(index + 1).padStart(2, '0');
+    const total = String(photos.length).padStart(2, '0');
+    const label = chapterNames[index] || 'TANZANIA';
+    if (chapterLabel) chapterLabel.textContent = `${num} · ${label}`;
+    if (counterNum) counterNum.textContent = `${num} / ${total}`;
+    if (counterName) counterName.textContent = label;
+    dots.forEach((dot, i) => dot.classList.toggle('is-active', i === index));
+  }
 
   function show(index) {
     root.dataset.heroSlideStarted = 'true';
@@ -44,6 +61,7 @@ export function initHeroBackdrop(root, { clock = window, page = document } = {})
       copy.classList.toggle('is-active', current);
       copy.setAttribute('aria-hidden', String(!current));
     });
+    syncChrome(index);
     active = index;
   }
   function advance() {
@@ -104,6 +122,43 @@ export function initHeroBackdrop(root, { clock = window, page = document } = {})
       })
     : null;
   observer?.observe(root);
+
+  // Smooth scroll-linked parallax & cinematic fade (Mbegu-inspired motion)
+  if (
+    typeof clock.addEventListener === 'function' &&
+    typeof root.getBoundingClientRect === 'function' &&
+    root.style
+  ) {
+    let rafId = 0;
+    const updateScroll = () => {
+      rafId = 0;
+      if (reduced.matches) {
+        root.style.setProperty('--hero-scroll-y', '0');
+        return;
+      }
+      const rect = root.getBoundingClientRect();
+      const h = Math.max(rect.height || clock.innerHeight || 720, 1);
+      const progress = Math.max(0, Math.min(1, -rect.top / h));
+      root.style.setProperty('--hero-scroll-y', progress.toFixed(4));
+    };
+    const onScroll = () => {
+      if (!rafId && typeof clock.requestAnimationFrame === 'function') {
+        rafId = clock.requestAnimationFrame(updateScroll);
+      } else if (!rafId) {
+        updateScroll();
+      }
+    };
+    clock.addEventListener('scroll', onScroll, { passive: true });
+    cleanups.push(() => {
+      clock.removeEventListener('scroll', onScroll);
+      if (rafId && typeof clock.cancelAnimationFrame === 'function') {
+        clock.cancelAnimationFrame(rafId);
+      }
+    });
+    updateScroll();
+  }
+
+  syncChrome(active);
   sync();
   return () => {
     writer?.stop();
