@@ -16230,217 +16230,277 @@ body.photo-viewer-open {
 }
 
 /* ============================================================================
-   Luxury Safari Espresso Footer (.site-footer)
+   Warm-Stone Editorial Footer + White Pill Newsletter + Dark Legal Bar (.site-footer)
    ============================================================================ */
 
 .site-footer {
   position: relative;
-  background: linear-gradient(180deg, #1b1410 0%, #120d0a 100%) !important;
-  color: rgb(255 255 255 / 82%) !important;
-  padding-top: clamp(3.75rem, 6.5vw, 5rem) !important;
-  padding-bottom: clamp(1.75rem, 3vw, 2.5rem) !important;
-  border-top: 0 !important;
+  background: #f3f1ec !important;
+  color: #4f4c48 !important;
+  padding: 0 !important;
+  border-top: 1px solid rgb(108 66 41 / 10%) !important;
 }
 
-.site-footer__trim {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 4px;
-  background-image: url('../assets/images/brand-icons/african-pattern-kente.jpg');
-  background-size: 320px auto;
-  background-position: center;
-  opacity: 0.85;
-  pointer-events: none;
+.site-footer__main {
+  padding: clamp(3rem, 5.5vw, 4.25rem) clamp(1.25rem, 4vw, 3.5rem)
+    clamp(2.5rem, 4.5vw, 3.5rem);
 }
 
-.site-footer .site-footer__grid {
-  gap: clamp(2rem, 4vw, 3.25rem) !important;
-  padding-bottom: clamp(2.25rem, 4vw, 3rem);
-  border-bottom: 1px solid rgb(255 255 255 / 10%);
+.site-footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.site-footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
 }
 
 .site-footer .site-footer__logo {
-  filter: brightness(0) invert(1);
-  max-width: 9.5rem;
+  filter: none !important;
+  max-width: 10.5rem;
   height: auto;
 }
 
-.site-footer .site-footer__brand > p {
-  margin-top: 0.9rem;
-  color: rgb(255 255 255 / 72%) !important;
+.site-footer__established {
+  margin: 0.55rem 0 0 !important;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.84rem;
-  line-height: 1.65;
-  max-width: 34ch;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7c7770 !important;
 }
 
-.site-footer__contact-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.32rem;
-  margin: 1rem 0 1.15rem;
-  padding: 0;
-  list-style: none;
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.8rem;
-  color: rgb(255 255 255 / 72%);
-}
-
-.site-footer__contact-list a {
-  color: #e4be84 !important;
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.site-footer__contact-list a:hover {
-  color: #ffffff !important;
-  text-decoration: underline;
-}
-
-.site-footer__socials {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.site-footer__socials a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.05rem;
-  height: 2.05rem;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 8%);
-  border: 1px solid rgb(255 255 255 / 14%);
-  color: #ffffff !important;
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    transform 180ms ease;
-}
-
-.site-footer__socials a:hover {
-  background: #6c4229;
-  border-color: #6c4229;
-  transform: translateY(-2px);
+.site-footer__office {
+  text-align: left;
 }
 
 .site-footer h2 {
-  margin: 0 0 1rem !important;
+  margin: 0 0 0.85rem !important;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif !important;
-  font-size: 0.72rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.14em !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
-  color: #e4be84 !important;
+  color: #4a4845 !important;
 }
 
-.site-footer nav a {
-  color: rgb(255 255 255 / 76%) !important;
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.84rem;
-  transition:
-    color 160ms ease,
-    transform 160ms ease;
+.site-footer__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.site-footer nav a:hover {
-  color: #ffffff !important;
-  transform: translateX(3px);
-}
-
-.site-footer .site-footer__status p {
-  color: rgb(255 255 255 / 72%) !important;
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.84rem;
-  line-height: 1.6;
-}
-
-.site-footer .site-footer__subscribe {
+.site-footer__details li {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
-  margin-top: 0.85rem;
+  gap: 0.65rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.84rem;
+  color: #6b6761;
 }
 
-.site-footer .site-footer__subscribe input {
-  flex: 1 1 auto;
+.site-footer__details svg {
+  color: #7a746c;
+  flex-shrink: 0;
+}
+
+.site-footer__details a {
+  color: #5e5a54 !important;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.site-footer__details a:hover {
+  color: #6c4229 !important;
+  text-decoration: underline;
+}
+
+.site-footer__newsletter {
+  width: min(100%, 60rem);
+  margin-inline: auto;
+  text-align: left;
+}
+
+.site-footer__newsletter-label {
+  margin: 0 0 0.9rem !important;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 400;
+  color: #5d5953 !important;
+}
+
+.site-footer__pill-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.52rem 0.48rem 1.35rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgb(79 78 76 / 10%);
+  box-shadow: 0 10px 28px rgb(28 24 21 / 6%);
+}
+
+.site-footer__pill-field {
   min-width: 0;
-  height: 2.45rem;
-  padding: 0 1rem;
-  border-radius: 100px;
-  border: 1px solid rgb(255 255 255 / 18%);
-  background: rgb(255 255 255 / 7%);
-  color: #ffffff;
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.82rem;
 }
 
-.site-footer .site-footer__subscribe input::placeholder {
-  color: rgb(255 255 255 / 50%);
+.site-footer__pill-field + .site-footer__pill-field {
+  border-left: 1px solid #eceae4;
+  padding-left: 0.85rem;
 }
 
-.site-footer .site-footer__subscribe input:focus {
-  outline: none;
-  border-color: #e4be84;
-  background: rgb(255 255 255 / 11%);
-}
-
-.site-footer .site-footer__subscribe .button {
-  min-height: 2.45rem;
-  padding: 0.4rem 1.25rem;
-  border-radius: 100px;
+.site-footer__pill-field input {
+  width: 100%;
+  height: 2.35rem;
   border: 0;
-  background: #6c4229;
+  background: transparent;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.84rem;
+  color: #2b2926;
+  outline: none;
+}
+
+.site-footer__pill-field input::placeholder {
+  color: #a6a29c;
+}
+
+.site-footer__pill-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.35rem;
+  padding: 0.42rem 1.65rem;
+  border: 0;
+  border-radius: 100px;
+  background: #4e4d4b;
   color: #ffffff;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  white-space: nowrap;
   cursor: pointer;
-  transition: background-color 180ms ease;
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
 }
 
-.site-footer .site-footer__subscribe .button:hover {
-  background: #845234;
+.site-footer__pill-submit:hover {
+  background: #6c4229;
+  transform: translateY(-1px);
 }
 
-.site-footer .site-footer__status small {
-  display: block;
-  margin-top: 0.55rem;
-  color: rgb(255 255 255 / 48%) !important;
-  font-size: 0.72rem;
+/* Bottom dark charcoal legal & credit bar */
+.site-footer__bar {
+  background: #4f4e4c;
+  color: rgb(255 255 255 / 86%);
+  padding: 0.9rem clamp(1.25rem, 4vw, 3.5rem);
 }
 
-.site-footer .site-footer__bottom {
+.site-footer__bar-inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 1.5rem;
-  margin-top: 1.5rem !important;
-  padding-top: 0 !important;
-  border-top: 0 !important;
 }
 
-.site-footer .site-footer__bottom p {
+.site-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
   margin: 0;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-size: 0.76rem;
-  color: rgb(255 255 255 / 56%) !important;
+  color: rgb(255 255 255 / 82%) !important;
 }
 
-.site-footer__tagline {
+.site-footer__legal span[aria-hidden='true'] {
+  color: rgb(255 255 255 / 38%);
+}
+
+.site-footer__legal a {
+  color: rgb(255 255 255 / 86%) !important;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 38%);
+  text-underline-offset: 0.2rem;
+  transition: color 160ms ease;
+}
+
+.site-footer__legal a:hover {
+  color: #ffffff !important;
+  text-decoration-color: #ffffff;
+}
+
+.site-footer__credit {
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgb(228 190 132 / 78%) !important;
+  color: #f4d69c !important;
+  text-decoration-color: rgb(244 214 156 / 55%) !important;
+}
+
+.site-footer__bar-socials {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.site-footer__bar-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(255 255 255 / 86%) !important;
+  transition:
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.site-footer__bar-socials a:hover {
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 56rem) {
+  .site-footer__top {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .site-footer__pill-form {
+    grid-template-columns: 1fr;
+    border-radius: 1.15rem;
+    padding: 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .site-footer__pill-field + .site-footer__pill-field {
+    border-left: 0;
+    border-top: 1px solid #eceae4;
+    padding-left: 0;
+    padding-top: 0.35rem;
+  }
+
+  .site-footer__pill-submit {
+    width: 100%;
+    margin-top: 0.35rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-footer__socials a,
-  .site-footer nav a,
+  .site-footer__pill-submit,
+  .site-footer__bar-socials a,
   .hero-planner-section .hero__planner-cta {
     transition: none;
   }
