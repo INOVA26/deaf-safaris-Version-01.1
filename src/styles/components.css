@@ -15548,80 +15548,65 @@ body.photo-viewer-open {
 
 /* ============================================================================
    Tanzanian Cultural Heritage Section (#cultural-heritage)
-   Smooth asymmetric luxury editorial split + subtle woven Kente trim & bead medallion
+   Editorial photo mosaic: Shanga Deaf Artisans, Maasai Shuka, Arusha Artists & Vinyago
    ============================================================================ */
 
 .culture-band {
   position: relative;
   overflow: hidden;
-  padding: clamp(3.75rem, 7vw, 5.75rem) clamp(1.25rem, 4vw, 3.5rem);
-  background: linear-gradient(180deg, #fbf9f4 0%, #f5efe4 100%);
+  padding: clamp(4rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3.5rem);
+  background: linear-gradient(180deg, #faf6ef 0%, #f3ece0 100%);
 }
 
-/* Sleek 5px woven African Kente fabric trim along top seam */
-.culture-band__trim {
+.culture-band__shuka {
   position: absolute;
   inset: 0 0 auto 0;
   height: 5px;
   background-image: url('../assets/images/brand-icons/african-pattern-kente.jpg');
   background-size: 320px auto;
   background-position: center;
-  opacity: 0.9;
-  pointer-events: none;
-}
-
-/* Subtle artisanal East African beaded medallion watermark on the far right */
-.culture-band__medallion {
-  position: absolute;
-  right: clamp(-7rem, -5vw, -4rem);
-  bottom: clamp(-7rem, -6vw, -4.5rem);
-  width: clamp(18rem, 30vw, 26rem);
-  height: clamp(18rem, 30vw, 26rem);
-  border-radius: 999px;
-  background-image: url('../assets/images/brand-icons/african-pattern-beads.jpg');
-  background-size: cover;
-  background-position: center;
-  opacity: 0.08;
+  opacity: 0.92;
   pointer-events: none;
 }
 
 .culture-band__inner {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 4.5rem);
   width: min(100%, 74rem);
   margin-inline: auto;
 }
 
-.culture-band__story {
+.culture-band__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  align-items: end;
+  gap: clamp(1.25rem, 3.5vw, 3rem);
+  margin-bottom: clamp(2rem, 4vw, 2.85rem);
   text-align: left;
 }
 
 .culture-band__kicker {
   display: block;
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.55rem;
   font-family: var(--hero-script-font);
-  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  font-size: clamp(1.18rem, 1.9vw, 1.55rem);
   font-weight: 400;
   line-height: 1.35;
   color: #a67c46;
   -webkit-text-stroke: 0.15px currentColor;
 }
 
-.culture-band__story h2 {
-  margin: 0 0 1rem;
+.culture-band__head h2 {
+  margin: 0;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(1.55rem, 2.8vw, 2.35rem);
+  font-size: clamp(1.6rem, 2.9vw, 2.4rem);
   font-weight: 700;
-  line-height: 1.18;
+  line-height: 1.16;
   letter-spacing: -0.025em;
   color: #1c1815;
 }
 
-.culture-band__story h2 em {
+.culture-band__head h2 em {
   font-family: var(--reference-serif);
   font-style: italic;
   font-weight: 600;
@@ -15629,20 +15614,135 @@ body.photo-viewer-open {
 }
 
 .culture-band__lead {
-  margin: 0 0 1.75rem;
-  max-width: 46ch;
+  margin: 0;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(0.9rem, 1.15vw, 0.98rem);
+  font-size: clamp(0.88rem, 1.12vw, 0.96rem);
   font-weight: 400;
-  line-height: 1.72;
+  line-height: 1.7;
   color: #524b43;
+}
+
+.culture-band__mosaic {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(15.5rem, 1fr) minmax(14.5rem, 1fr);
+  gap: clamp(0.85rem, 1.6vw, 1.2rem);
+}
+
+.culture-tile {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 15rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #1c1815;
+  box-shadow: 0 14px 34px rgb(28 24 21 / 12%);
+}
+
+.culture-tile--feature {
+  grid-row: 1 / span 2;
+  min-height: 31rem;
+}
+
+.culture-tile:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.culture-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.culture-tile:hover img {
+  transform: scale(1.06);
+}
+
+.culture-tile__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(18 14 11 / 6%) 0%,
+    rgb(18 14 11 / 28%) 44%,
+    rgb(18 14 11 / 88%) 100%
+  );
+  pointer-events: none;
+}
+
+.culture-tile__body {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: clamp(1.15rem, 2.2vw, 1.65rem);
+  text-align: left;
+}
+
+.culture-tile__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.5rem;
+}
+
+.culture-tile__num {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #f0ca86;
+}
+
+.culture-tile__tag {
+  display: inline-flex;
+  padding: 0.2rem 0.65rem;
+  border-radius: 100px;
+  border: 1px solid rgb(255 255 255 / 26%);
+  background: rgb(255 255 255 / 14%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.culture-tile__body h3 {
+  margin: 0 0 0.35rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.02rem, 1.5vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.culture-tile--feature .culture-tile__body h3 {
+  font-size: clamp(1.22rem, 2vw, 1.55rem);
+}
+
+.culture-tile__body p {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.81rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: rgb(255 255 255 / 84%);
+  max-width: 46ch;
 }
 
 .culture-band__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: clamp(1.85rem, 3.5vw, 2.5rem);
 }
 
 .culture-band__cta {
@@ -15650,7 +15750,7 @@ body.photo-viewer-open {
   align-items: center;
   justify-content: center;
   min-height: 2.35rem;
-  padding: 0.45rem 1.65rem;
+  padding: 0.45rem 1.7rem;
   border-radius: 100px;
   border: 1.5px solid #6c4229;
   background: #6c4229;
@@ -15680,7 +15780,7 @@ body.photo-viewer-open {
 .culture-band__cta--outline {
   background: transparent;
   color: #52311d;
-  border-color: rgb(108 66 41 / 38%);
+  border-color: rgb(108 66 41 / 40%);
   box-shadow: none;
 }
 
@@ -15690,124 +15790,42 @@ body.photo-viewer-open {
   border-color: #6c4229;
 }
 
-/* Tactile scannable editorial rows (no heavy boxes) */
-.culture-band__list {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid rgb(108 66 41 / 14%);
-}
-
-.culture-band__row {
-  border-bottom: 1px solid rgb(108 66 41 / 14%);
-}
-
-.culture-band__row-link {
-  display: flex;
-  align-items: center;
-  gap: clamp(0.9rem, 2vw, 1.3rem);
-  padding: clamp(1rem, 2vw, 1.25rem) 0.5rem;
-  text-decoration: none;
-  border-radius: 0.75rem;
-  transition:
-    background-color 200ms ease,
-    padding-left 200ms ease;
-}
-
-.culture-band__row-link:hover {
-  background: rgb(255 255 255 / 62%);
-  padding-left: 0.85rem;
-}
-
-.culture-band__thumb {
-  width: clamp(3.5rem, 6vw, 4.35rem);
-  height: clamp(3.5rem, 6vw, 4.35rem);
-  border-radius: 999px;
-  object-fit: cover;
-  flex-shrink: 0;
-  border: 2px solid #ffffff;
-  box-shadow: 0 6px 18px rgb(28 24 21 / 12%);
-  transition: transform 260ms ease;
-}
-
-.culture-band__row-link:hover .culture-band__thumb {
-  transform: scale(1.06);
-}
-
-.culture-band__row-copy {
-  flex: 1 1 auto;
-  min-width: 0;
-  text-align: left;
-}
-
-.culture-band__num {
-  display: inline-block;
-  margin-bottom: 0.15rem;
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: #a67c46;
-}
-
-.culture-band__row-copy h3 {
-  margin: 0 0 0.22rem;
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(0.96rem, 1.3vw, 1.06rem);
-  font-weight: 700;
-  line-height: 1.28;
-  color: #1c1815;
-  transition: color 180ms ease;
-}
-
-.culture-band__row-link:hover .culture-band__row-copy h3 {
-  color: #6c4229;
-}
-
-.culture-band__row-copy p {
-  margin: 0;
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.82rem;
-  font-weight: 400;
-  line-height: 1.5;
-  color: #5d554d;
-}
-
-.culture-band__row-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.15rem;
-  height: 2.15rem;
-  border-radius: 999px;
-  color: #6c4229;
-  background: rgb(108 66 41 / 8%);
-  flex-shrink: 0;
-  transition:
-    background-color 180ms ease,
-    color 180ms ease,
-    transform 180ms ease;
-}
-
-.culture-band__row-link:hover .culture-band__row-icon {
-  background: #6c4229;
-  color: #ffffff;
-  transform: translateX(3px);
-}
-
-@media (max-width: 58rem) {
-  .culture-band__inner {
+@media (max-width: 60rem) {
+  .culture-band__head {
     grid-template-columns: 1fr;
-    gap: 2.25rem;
+    gap: 0.85rem;
+  }
+
+  .culture-band__mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+
+  .culture-tile--feature {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 20rem;
+  }
+
+  .culture-tile:nth-child(4) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 36rem) {
+  .culture-band__mosaic {
+    grid-template-columns: 1fr;
+  }
+
+  .culture-tile,
+  .culture-tile--feature {
+    min-height: 17.5rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .culture-band__row-link,
-  .culture-band__thumb,
-  .culture-band__row-icon {
+  .culture-tile img,
+  .culture-band__cta {
     transition: none;
   }
 }
@@ -16912,7 +16930,7 @@ body.photo-viewer-open {
 }
 
 /* ============================================================================
-   "What we offer" Full-Bleed Editorial Split + Tanzania Destinations Strip (#what-we-offer)
+   Climbing Kilimanjaro — About the Mountain & Why Climb With Us (#what-we-offer)
    ============================================================================ */
 
 .offer-destinations {
@@ -16927,81 +16945,101 @@ body.photo-viewer-open {
 }
 
 .offer-split__left {
-  background: #eae6dd;
-  padding: clamp(2.75rem, 6vw, 4.75rem) clamp(1.5rem, 5vw, 4.5rem);
+  background: #ece8df;
+  padding: clamp(2.75rem, 5.5vw, 4.5rem) clamp(1.5rem, 4.5vw, 4.25rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
   text-align: left;
 }
 
-.offer-split__left h2 {
-  margin: 0 0 clamp(1.75rem, 3.5vw, 2.65rem);
+.offer-split__eyebrow {
+  margin: 0 0 0.45rem;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(1.7rem, 3vw, 2.35rem);
-  font-weight: 300;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: #3f3d39;
-}
-
-.offer-split__list {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(1.35rem, 2.6vw, 2rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.offer-split__row {
-  display: grid;
-  grid-template-columns: 2.85rem minmax(0, 1fr);
-  align-items: flex-start;
-  gap: clamp(1rem, 2.2vw, 1.65rem);
-}
-
-.offer-split__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.65rem;
-  height: 2.65rem;
-  color: #625d56;
-  flex-shrink: 0;
-}
-
-.offer-split__lines {
-  display: flex;
-  flex-direction: column;
-  gap: 0.14rem;
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.84rem;
-  font-weight: 400;
-  line-height: 1.55;
-  color: #5c5750;
-}
-
-.offer-split__group-label {
-  font-weight: 500;
-  color: #46423c;
-}
-
-.offer-split__group-label--gap {
-  margin-top: 0.65rem;
-}
-
-.offer-split__links a {
-  color: #524d46;
-  text-decoration: underline;
-  text-decoration-color: rgb(82 77 70 / 55%);
-  text-underline-offset: 0.22rem;
-  transition: color 160ms ease;
-}
-
-.offer-split__links a:hover {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: #6c4229;
-  text-decoration-color: #6c4229;
+}
+
+.offer-split__left h2 {
+  margin: 0 0 1.15rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #1f1c18;
+}
+
+.offer-split__body {
+  margin: 0 0 0.9rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.87rem;
+  font-weight: 400;
+  line-height: 1.68;
+  color: #4f4a43;
+  max-width: 54ch;
+}
+
+.offer-split__body strong {
+  color: #24201c;
+  font-weight: 600;
+}
+
+.offer-split__subhead {
+  margin: 1.2rem 0 0.65rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6c4229;
+}
+
+.offer-split__glance {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1.25rem;
+  margin: 0;
+  padding: 1rem 1.15rem;
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 62%);
+  border: 1px solid rgb(108 66 41 / 12%);
+}
+
+.offer-split__glance div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgb(108 66 41 / 10%);
+}
+
+.offer-split__glance dt {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7c7469;
+}
+
+.offer-split__glance dd {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #231f1b;
+}
+
+.offer-split__who {
+  margin-top: 0.35rem;
+}
+
+.offer-split__who .offer-split__body {
+  margin-bottom: 0;
 }
 
 .offer-split__right {
@@ -17014,50 +17052,89 @@ body.photo-viewer-open {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
+  align-items: start;
   gap: 1.25rem;
   padding: clamp(2.25rem, 4.5vw, 3.5rem) clamp(1.5rem, 4vw, 3.5rem)
     clamp(1.75rem, 3.5vw, 2.5rem);
   text-align: left;
 }
 
-.offer-split__intro-copy p {
-  margin: 0 0 0.9rem;
-  max-width: 44ch;
+.offer-split__why-title {
+  margin: 0 0 1.1rem;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.84rem;
-  font-weight: 400;
-  line-height: 1.65;
-  color: #5e5952;
+  font-size: clamp(1.2rem, 1.9vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: #1f1c18;
 }
 
-.offer-split__intro-copy strong {
-  color: #2f2c28;
-  font-weight: 600;
+.offer-split__why {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  margin: 0 0 1.45rem;
+  padding: 0;
+  list-style: none;
+}
+
+.offer-split__why > li > strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #24201c;
+}
+
+.offer-split__why ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.offer-split__why ul li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.81rem;
+  line-height: 1.5;
+  color: #555049;
+}
+
+.offer-split__why ul li svg {
+  color: #6c4229;
+  flex-shrink: 0;
+  margin-top: 0.2rem;
 }
 
 .offer-split__cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-top: 0.35rem;
-  min-height: 2.5rem;
-  padding: 0.45rem 2rem;
+  min-height: 2.35rem;
+  padding: 0.45rem 1.7rem;
   border-radius: 100px;
-  background: #c5b59d;
+  background: #6c4229;
   color: #ffffff;
-  font-family: var(--hero-script-font);
-  font-size: 1.25rem;
-  font-weight: 400;
-  line-height: 1.2;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   text-decoration: none;
+  box-shadow: 0 10px 24px rgb(108 66 41 / 22%);
   transition:
     background-color 180ms ease,
     transform 180ms ease;
 }
 
 .offer-split__cta:hover {
-  background: #6c4229;
+  background: #52311d;
   transform: translateY(-2px);
 }
 
@@ -17065,13 +17142,13 @@ body.photo-viewer-open {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: -2.25rem;
+  margin-bottom: -2rem;
   z-index: 2;
 }
 
 .offer-split__map {
   display: block;
-  width: clamp(6.5rem, 11vw, 9.75rem);
+  width: clamp(6rem, 10vw, 9rem);
   height: auto;
 }
 
@@ -17108,8 +17185,13 @@ body.photo-viewer-open {
   }
 
   .offer-split__map-wrap {
-    margin-bottom: 0;
-    justify-content: flex-start;
+    display: none;
+  }
+}
+
+@media (max-width: 34rem) {
+  .offer-split__glance {
+    grid-template-columns: 1fr;
   }
 }
 

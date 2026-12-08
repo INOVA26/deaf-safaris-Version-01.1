@@ -1,32 +1,38 @@
-import zebrasPhoto from '../../assets/images/serval-wildlife/zebras.jpg';
+import kiliPhoto from '../../assets/images/destinations/kilimanjaro-2.jpg';
 import { destinations } from '../../data/destinations.js';
 
-const offerRows = [
+const glance = [
+  ['Summit', 'Uhuru Peak · 5,895 m'],
+  ['Kibo cone', '19,340 ft / 5,895 m'],
+  ['Mawenzi cone', '16,896 ft / 5,149 m'],
+  ['Shira cone', '13,000 ft / 3,962 m'],
+  ['Type', 'Dormant stratovolcano'],
+  ['Location', 'Kilimanjaro N.P., Tanzania'],
+  ['Trek length', '5–9 days, non-technical'],
+];
+
+const whyUs = [
   {
-    icon: `<circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>`,
-    lines: [
-      'Private Wildlife Safaris',
-      'Kilimanjaro Expeditions',
-      'Deaf-Led Tours & Excursions',
+    title: 'We run every climb ourselves',
+    points: [
+      'Our own guides, cooks and porters',
+      'Private departures or small groups, on your dates',
     ],
   },
   {
-    icon: `<circle cx="12" cy="7" r="2.75"/><path d="M7.5 19v-2a4.5 4.5 0 0 1 9 0v2"/><circle cx="5.5" cy="9.5" r="2"/><path d="M2.5 19v-1.5a3.5 3.5 0 0 1 4-3.45"/><circle cx="18.5" cy="9.5" r="2"/><path d="M21.5 19v-1.5a3.5 3.5 0 0 0-4-3.45"/>`,
-    lines: [
-      'Solo travellers, families & Deaf groups',
-      'Honeymooners & wildlife photographers',
+    title: 'Safety we never cut corners on',
+    points: [
+      'Wilderness First Responder-certified guides',
+      'Pulse and blood-oxygen checked twice daily',
+      'Bottled oxygen and full medical kit carried',
+      'Acclimatisation-first routes — never rushed',
     ],
   },
   {
-    icon: `<path d="M4 17c1.5-5 4-8 8-8s6.5 3 8 8"/><path d="M7 17v3M10.5 16v4M14 16v4M17 17v3"/><circle cx="12" cy="6" r="2"/>`,
-    lines: ['Set departure safari packages', '100% Tailor-made private safaris'],
-  },
-  {
-    icon: `<path d="M3 14h18v4H3z"/><path d="M5 14 7 9h9l3 5"/><circle cx="7" cy="18.5" r="1.75"/><circle cx="17" cy="18.5" r="1.75"/>`,
-    lines: [
-      'Private 4×4 Land Cruiser Safaris',
-      'Fly-In Safaris',
-      'Walking & Mountain Treks',
+    title: 'Communication without barriers',
+    points: [
+      'Briefings in ASL, BSL, TSL & International Sign',
+      'Visual trail signals and written summit plans',
     ],
   },
 ];
@@ -63,58 +69,52 @@ export function WhatWeOfferDestinations() {
     >
       <div class="offer-split">
         <div class="offer-split__left">
-          <h2 id="what-we-offer-heading">What we offer</h2>
+          <p class="offer-split__eyebrow">About the mountain</p>
+          <h2 id="what-we-offer-heading">Climbing Kilimanjaro</h2>
+          <p class="offer-split__body">
+            Hiking Mount Kilimanjaro is a <strong>non-technical, high-altitude trek</strong> to Uhuru Peak at
+            5,895 m (19,341 ft) — Africa’s highest point, the world’s largest free-standing mountain and one of
+            the Seven Summits. Most climbs take 5–9 days, depending on route and acclimatisation.
+          </p>
+          <p class="offer-split__body">
+            Kilimanjaro is a giant stratovolcano of three cones: <strong>Kibo</strong>, <strong>Mawenzi</strong>
+            and <strong>Shira</strong>. Mawenzi and Shira are extinct; Kibo is dormant. Its glaciers have shrunk
+            over 80% since 1912 — see them while you still can.
+          </p>
 
-          <ul class="offer-split__list" role="list">
-            ${offerRows
-              .map(
-                (row) => `
-              <li class="offer-split__row">
-                <span class="offer-split__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false">${row.icon}</svg>
-                </span>
-                <div class="offer-split__lines">
-                  ${row.lines.map((line) => `<span>${line}</span>`).join('')}
-                </div>
-              </li>
-            `,
-              )
-              .join('')}
-            <li class="offer-split__row">
-              <span class="offer-split__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                  <path d="M9 3c3-1 6 1 8 4 2 2 4 3 3 6-1 3-3 5-4 8-1 2-3 2-4 0-1-3-2-5-4-7-2-2-4-3-4-6 0-3 2-4 5-5Z"/>
-                </svg>
-              </span>
-              <div class="offer-split__lines">
-                <span class="offer-split__group-label">Northern Circuit:</span>
-                <span class="offer-split__links">
-                  <a href="#place-serengeti">Serengeti</a>,
-                  <a href="#place-ngorongoro">Ngorongoro</a>,
-                  <a href="#place-tarangire">Tarangire</a>,
-                  <a href="#place-kilimanjaro">Kilimanjaro</a>,
-                  <a href="#place-arusha">Arusha NP</a>
-                </span>
-                <span class="offer-split__group-label offer-split__group-label--gap">Local Gems:</span>
-                <span class="offer-split__links">
-                  <a href="#place-chemka">Chemka Hot Springs</a>,
-                  <a href="#place-culture">Cultural Heritage</a>
-                </span>
-              </div>
-            </li>
-          </ul>
+          <h3 class="offer-split__subhead">The mountain at a glance</h3>
+          <dl class="offer-split__glance">
+            ${glance.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
+          </dl>
+
+          <div class="offer-split__who">
+            <h3 class="offer-split__subhead">Who can climb Kilimanjaro?</h3>
+            <p class="offer-split__body">
+              Anyone from children over 10 to climbers in their 60s and 70s. The real challenge is altitude and
+              the rate of ascent — and we’ll be with you, signing every step of the way.
+            </p>
+          </div>
         </div>
 
         <div class="offer-split__right">
           <div class="offer-split__intro">
             <div class="offer-split__intro-copy">
-              <p>
-                As a Deaf-led local safari operator based in Arusha, <strong>we guide travellers face-to-face</strong> in ASL, BSL, TSL, and International Sign.
-              </p>
-              <p>
-                <strong>You’re in expert hands.</strong> Whether you’re planning a once-in-a-lifetime Serengeti safari, a family getaway, or a Kilimanjaro summit — we’ll craft the ideal itinerary just for you.
-              </p>
-              <a class="offer-split__cta" href="#safari-planner">Build Your Safari</a>
+              <p class="offer-split__eyebrow">Why climb with us</p>
+              <h3 class="offer-split__why-title">A Tanzanian team that runs every climb itself</h3>
+              <ul class="offer-split__why" role="list">
+                ${whyUs
+                  .map(
+                    (group) => `
+                  <li>
+                    <strong>${group.title}</strong>
+                    <ul role="list">
+                      ${group.points.map((pt) => `<li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>${pt}</span></li>`).join('')}
+                    </ul>
+                  </li>`,
+                  )
+                  .join('')}
+              </ul>
+              <a class="offer-split__cta" href="#booking-request">Plan My Climb</a>
             </div>
             <div class="offer-split__map-wrap">
               ${africaMapSvg}
@@ -123,8 +123,8 @@ export function WhatWeOfferDestinations() {
 
           <figure class="offer-split__photo">
             <img
-              src="${zebrasPhoto}"
-              alt="Wild zebras standing across the open green plains of Tanzania."
+              src="${kiliPhoto}"
+              alt="Climbers on the trail toward the snow-capped summit of Mount Kilimanjaro."
               width="900"
               height="560"
               loading="lazy"

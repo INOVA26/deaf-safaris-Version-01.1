@@ -66,7 +66,6 @@ export function KilimanjaroFeatures() {
         <div class="kili-editorial">
           <div class="kili-editorial__panel">
             <div class="kili-editorial__head">
-              <p class="kili-editorial__kicker">Guided in ASL, BSL, TSL &amp; International Sign</p>
               <h3>Choose Your Kilimanjaro Ascent</h3>
             </div>
 
