@@ -15,7 +15,10 @@ import {
   initPopularPackages,
 } from './components/home/PopularPackages.js';
 import { CulturalHeritage } from './components/home/CulturalHeritage.js';
-import { KilimanjaroFeatures } from './components/home/KilimanjaroFeatures.js';
+import {
+  KilimanjaroFeatures,
+  initKilimanjaroFeatures,
+} from './components/home/KilimanjaroFeatures.js';
 import {
   WhatWeOfferDestinations,
   initWhatWeOfferDestinations,
@@ -112,6 +115,7 @@ const disposePhotoGallery = initPhotoGallery();
 const disposeReviews = initReviews();
 const disposePopularPackages = initPopularPackages();
 const disposeWhatWeOfferDestinations = initWhatWeOfferDestinations();
+const disposeKilimanjaroFeatures = initKilimanjaroFeatures();
 const disposeTravelInsights = initTravelInsights();
 const disposeBookingRequest = initBookingRequest();
 const disposeAnalytics = initAnalytics();
@@ -179,6 +183,7 @@ if (import.meta.hot) {
     disposeReviews();
     disposePopularPackages();
     disposeWhatWeOfferDestinations();
+    disposeKilimanjaroFeatures();
     disposeTravelInsights();
     disposeBookingRequest();
     disposeAnalytics();

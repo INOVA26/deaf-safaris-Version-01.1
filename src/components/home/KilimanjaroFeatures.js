@@ -1,40 +1,100 @@
 import leopardCutout from '../../assets/images/brand-icons/leopard-cutout.png';
-import kilimanjaroPortraitPhoto from '../../assets/images/destinations/kilimanjaro-1.jpg';
+import kiliPhoto1 from '../../assets/images/destinations/kilimanjaro-1.jpg';
+import kiliPhoto2 from '../../assets/images/destinations/kilimanjaro-2.jpg';
+import kiliPhoto3 from '../../assets/images/destinations/kilimanjaro-3.jpg';
+import kiliCampPhoto from '../../assets/images/kilimanjaro.jpg';
 
-const editorialRows = [
+const routes = [
   {
-    icon: `<path d="m3 19 6.5-11 4.5 7 3-4.5L21 19H3Z"/><path d="m8.2 11.5 2.1 1.7 2.2-1.7"/>`,
-    title: 'Scenic Camping Routes:',
-    copy: 'Gradual “climb high, sleep low” acclimatization across five climate zones.',
-    links: [
-      { label: 'Lemosho (7–8 Days)', href: '#place-kilimanjaro' },
-      { label: 'Machame (6–7 Days)', href: '#place-kilimanjaro' },
+    id: 'lemosho',
+    shortName: 'Lemosho',
+    name: 'Lemosho Route',
+    badge: 'Best Acclimatization',
+    duration: '7–8 Days',
+    stay: 'Expedition Tents',
+    profile: 'Climb High, Sleep Low',
+    startAlt: '2,100 m',
+    highCamp: '4,673 m',
+    summit: '5,895 m',
+    image: kiliPhoto1,
+    alt: 'Snow-capped slopes of Mount Kilimanjaro along the scenic Lemosho approach.',
+    summary:
+      'Approaching from the remote western Shira Plateau, Lemosho offers sweeping panoramic views, quieter early trails, and the most gradual altitude profile on the mountain.',
+    highlights: [
+      'Crosses five distinct climate zones from rainforest to arctic glaciers',
+      'Extra acclimatization days via Lava Tower (4,630 m) before summit night',
+      'WFR-certified signing guides, 2× daily oximeter checks & emergency oxygen',
     ],
   },
   {
-    icon: `<path d="M3 19h18"/><path d="M5 19 12 6l7 13"/><path d="M9.5 19v-5h5v5"/>`,
-    title: 'Hut & Quiet Northern Trails:',
-    copy: 'A-frame mountain huts from $1,850 or the drier, peaceful northern flank.',
-    links: [
-      { label: 'Marangu Huts (5–6 Days)', href: '#place-kilimanjaro' },
-      { label: 'Rongai North (6–7 Days)', href: '#place-kilimanjaro' },
+    id: 'machame',
+    shortName: 'Machame',
+    name: 'Machame Route',
+    badge: 'Most Popular',
+    duration: '6–7 Days',
+    stay: 'Expedition Tents',
+    profile: 'Whiskey Trail · Scenic',
+    startAlt: '1,800 m',
+    highCamp: '4,673 m',
+    summit: '5,895 m',
+    image: kiliPhoto2,
+    alt: 'Dramatic alpine ridge and glaciers on Mount Kilimanjaro’s Machame Route.',
+    summary:
+      'Known as the Whiskey Route, Machame winds up the dramatic southern slopes past Shira Camp and the iconic Barranco Wall — best done over 7 days for strong summit readiness.',
+    highlights: [
+      'Iconic Barranco Wall scramble with breathtaking views of Kibo’s southern icefields',
+      'Natural walk-high, sleep-low stages built into the 7-day itinerary',
+      'WFR-certified signing guides, 2× daily oximeter checks & emergency oxygen',
     ],
   },
   {
-    icon: `<path d="M12 3 4 6v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>`,
-    title: 'Deaf-Led Alpine Safety:',
-    copy: 'WFR-certified signing guides, 2× daily pulse oximeter checks, and emergency oxygen carried on every climb.',
-    links: [],
+    id: 'marangu',
+    shortName: 'Marangu',
+    name: 'Marangu Route',
+    badge: 'Mountain Huts · From $1,850',
+    duration: '5–6 Days',
+    stay: 'A-Frame Huts',
+    profile: 'Gentle Southeastern Slope',
+    startAlt: '1,860 m',
+    highCamp: '4,703 m',
+    summit: '5,895 m',
+    image: kiliCampPhoto,
+    alt: 'High-altitude camp beneath Mount Kilimanjaro’s snow-covered summit.',
+    summary:
+      'Kilimanjaro’s classic route and the only trail with shared A-frame sleeping huts, dining halls, and a gradual slope — 6 days includes an extra acclimatization day at Horombo Hut.',
+    highlights: [
+      'Sleep in sheltered A-frame mountain huts instead of tents every night',
+      'Gradual southeastern trail ideal for first-time high-altitude trekkers',
+      'WFR-certified signing guides, 2× daily oximeter checks & emergency oxygen',
+    ],
   },
   {
-    icon: `<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/>`,
-    title: 'Four Climate Zones:',
-    copy: '1,800 m Rainforest · 3,000 m Moorland · 4,600 m Alpine Desert · 5,895 m Uhuru Peak.',
-    links: [],
+    id: 'rongai',
+    shortName: 'Rongai',
+    name: 'Rongai Route',
+    badge: 'Quiet & Dry',
+    duration: '6–7 Days',
+    stay: 'Expedition Tents',
+    profile: 'Remote Northern Flank',
+    startAlt: '1,950 m',
+    highCamp: '4,703 m',
+    summit: '5,895 m',
+    image: kiliPhoto3,
+    alt: 'Quiet alpine wilderness trail ascending Mount Kilimanjaro from the north.',
+    summary:
+      'The only route approaching from the drier northern slopes near the Kenyan border, offering peaceful wilderness trails, fewer crowds, and wide views across Amboseli.',
+    highlights: [
+      'Lowest rainfall on the mountain — ideal during shoulder and wetter months',
+      'Peaceful northern approach descending via the scenic Marangu trail',
+      'WFR-certified signing guides, 2× daily oximeter checks & emergency oxygen',
+    ],
   },
 ];
 
+const checkSvg = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>`;
+
 export function KilimanjaroFeatures() {
+  const initial = routes[0];
   return `
     <section
       id="kilimanjaro-guide"
@@ -63,58 +123,164 @@ export function KilimanjaroFeatures() {
           </div>
         </div>
 
-        <div class="kili-editorial">
-          <div class="kili-editorial__panel">
-            <div class="kili-editorial__head">
+        <div class="kili-explorer-wrap">
+          <div class="kili-explorer__header">
+            <div>
+              <p class="kili-explorer__eyebrow">Interactive Route Guide</p>
               <h3>Choose Your Kilimanjaro Ascent</h3>
             </div>
-
-            <ul class="kili-editorial__list" role="list">
-              ${editorialRows
+            <div class="kili-tabs" role="tablist" aria-label="Kilimanjaro climbing routes">
+              ${routes
                 .map(
-                  (row) => `
-                <li class="kili-editorial__row">
-                  <span class="kili-editorial__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" focusable="false">${row.icon}</svg>
-                  </span>
-                  <div class="kili-editorial__text">
-                    <h4>${row.title}</h4>
-                    <p>${row.copy}</p>
-                    ${
-                      row.links.length
-                        ? `<div class="kili-editorial__links">${row.links
-                            .map((l) => `<a href="${l.href}">${l.label}</a>`)
-                            .join('<span>,</span> ')}</div>`
-                        : ''
-                    }
-                  </div>
-                </li>
+                  (route, idx) => `
+                <button
+                  type="button"
+                  role="tab"
+                  class="kili-tab${idx === 0 ? ' is-active' : ''}"
+                  data-kili-tab="${route.id}"
+                  aria-selected="${idx === 0}"
+                >
+                  <span>${route.shortName}</span>
+                  <small>${route.duration}</small>
+                </button>
               `,
                 )
                 .join('')}
-            </ul>
-
-            <div class="kili-editorial__actions">
-              <a class="kili-cta" href="#booking-request">Plan My Kilimanjaro Climb</a>
-              <a class="kili-text-link" href="#place-kilimanjaro">Explore Full Route Guide</a>
             </div>
           </div>
 
-          <figure class="kili-editorial__media">
-            <img
-              src="${kilimanjaroPortraitPhoto}"
-              alt="Snow-capped slopes of Mount Kilimanjaro rising above the Tanzanian highlands."
-              width="720"
-              height="900"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption class="kili-editorial__caption">
-              <strong>Uhuru Peak</strong> · 5,895 m / 19,341 ft
-            </figcaption>
-          </figure>
+          <div class="kili-explorer" data-kili-explorer>
+            <figure class="kili-explorer__visual">
+              <img
+                data-kili-img
+                src="${initial.image}"
+                alt="${initial.alt}"
+                width="820"
+                height="640"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="kili-explorer__scrim" aria-hidden="true"></span>
+              <span class="kili-explorer__badge" data-kili-badge>${initial.badge}</span>
+
+              <figcaption class="kili-elevation">
+                <svg class="kili-elevation__curve" viewBox="0 0 360 44" fill="none" aria-hidden="true">
+                  <path d="M4 38 C 68 34, 118 22, 185 20 C 235 19, 275 10, 354 5" stroke="url(#kiliGoldGrad)" stroke-width="2.2" stroke-linecap="round"/>
+                  <defs>
+                    <linearGradient id="kiliGoldGrad" x1="0" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#e4be84" stop-opacity="0.5"/>
+                      <stop offset="100%" stop-color="#fbe094"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="8" cy="37" r="3.5" fill="#e4be84"/>
+                  <circle cx="185" cy="20" r="3.5" fill="#e4be84"/>
+                  <circle cx="352" cy="5.5" r="4.5" fill="#fbe094"/>
+                </svg>
+                <div class="kili-elevation__points">
+                  <div>
+                    <span>Trailhead</span>
+                    <strong data-kili-start>${initial.startAlt}</strong>
+                  </div>
+                  <div>
+                    <span>Base Camp</span>
+                    <strong data-kili-camp>${initial.highCamp}</strong>
+                  </div>
+                  <div class="is-summit">
+                    <span>Uhuru Peak</span>
+                    <strong data-kili-summit>${initial.summit}</strong>
+                  </div>
+                </div>
+              </figcaption>
+            </figure>
+
+            <div class="kili-explorer__dossier">
+              <h4 class="kili-explorer__name" data-kili-name>${initial.name}</h4>
+              <p class="kili-explorer__summary" data-kili-summary>${initial.summary}</p>
+
+              <dl class="kili-explorer__metrics">
+                <div>
+                  <dt>Duration</dt>
+                  <dd data-kili-duration>${initial.duration}</dd>
+                </div>
+                <div>
+                  <dt>Accommodation</dt>
+                  <dd data-kili-stay>${initial.stay}</dd>
+                </div>
+                <div>
+                  <dt>Trail Style</dt>
+                  <dd data-kili-profile>${initial.profile}</dd>
+                </div>
+              </dl>
+
+              <ul class="kili-explorer__highlights" data-kili-highlights role="list">
+                ${initial.highlights
+                  .map((item) => `<li>${checkSvg}<span>${item}</span></li>`)
+                  .join('')}
+              </ul>
+
+              <div class="kili-explorer__actions">
+                <a class="kili-cta" href="#booking-request">Plan This Route</a>
+                <a class="kili-cta kili-cta--outline" href="#place-kilimanjaro">
+                  Full Kilimanjaro Guide
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   `;
+}
+
+export function initKilimanjaroFeatures() {
+  const root = document.querySelector('#kilimanjaro-guide');
+  if (!root) return () => {};
+
+  const tabs = [...root.querySelectorAll('[data-kili-tab]')];
+  const img = root.querySelector('[data-kili-img]');
+  const badge = root.querySelector('[data-kili-badge]');
+  const name = root.querySelector('[data-kili-name]');
+  const summary = root.querySelector('[data-kili-summary]');
+  const duration = root.querySelector('[data-kili-duration]');
+  const stay = root.querySelector('[data-kili-stay]');
+  const profile = root.querySelector('[data-kili-profile]');
+  const start = root.querySelector('[data-kili-start]');
+  const camp = root.querySelector('[data-kili-camp]');
+  const summit = root.querySelector('[data-kili-summit]');
+  const highlights = root.querySelector('[data-kili-highlights]');
+
+  const onClick = (event) => {
+    const btn = event.target.closest('[data-kili-tab]');
+    if (!btn) return;
+    const route = routes.find((r) => r.id === btn.dataset.kiliTab);
+    if (!route) return;
+
+    tabs.forEach((t) => {
+      const active = t === btn;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', String(active));
+    });
+
+    if (img) {
+      img.src = route.image;
+      img.alt = route.alt;
+    }
+    if (badge) badge.textContent = route.badge;
+    if (name) name.textContent = route.name;
+    if (summary) summary.textContent = route.summary;
+    if (duration) duration.textContent = route.duration;
+    if (stay) stay.textContent = route.stay;
+    if (profile) profile.textContent = route.profile;
+    if (start) start.textContent = route.startAlt;
+    if (camp) camp.textContent = route.highCamp;
+    if (summit) summit.textContent = route.summit;
+    if (highlights) {
+      highlights.innerHTML = route.highlights
+        .map((item) => `<li>${checkSvg}<span>${item}</span></li>`)
+        .join('');
+    }
+  };
+
+  root.addEventListener('click', onClick);
+  return () => root.removeEventListener('click', onClick);
 }
