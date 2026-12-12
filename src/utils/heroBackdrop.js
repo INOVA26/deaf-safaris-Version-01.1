@@ -117,11 +117,33 @@ export function initHeroBackdrop(root, { clock = window, page = document } = {})
   );
   const observer = clock.IntersectionObserver
     ? new clock.IntersectionObserver(([entry]) => {
+        const wasVisible = visible;
         visible = entry.isIntersecting;
+        if (visible && !wasVisible && root.classList) {
+          // Replay staggered entrance text animation when scrolling back up into Hero
+          root.classList.remove('is-entered');
+          if (typeof clock.requestAnimationFrame === 'function') {
+            clock.requestAnimationFrame(() => root.classList.add('is-entered'));
+          } else {
+            root.classList.add('is-entered');
+          }
+        }
         sync();
       })
     : null;
   observer?.observe(root);
+
+  // Allow clicking right-edge frosted-glass pill dots to jump directly to a slide
+  dots.forEach((dot, index) => {
+    if (typeof dot.addEventListener === 'function') {
+      listen(dot, 'click', () => {
+        if (ready(photos[index])) {
+          show(index);
+          sync();
+        }
+      });
+    }
+  });
 
   // Mbegu-style pinned scroll-driven chapter storytelling & continuous zoom
   if (

@@ -1,6 +1,7 @@
 import safariKilimanjaroPhoto from '../../assets/images/hero-tanzania-safari.jpg';
-import mountainPhoto from '../../assets/images/figma/hero-climbers.png';
-import plainsPhoto from '../../assets/images/destinations/serengeti-2.jpg';
+import heroFigma1 from '../../assets/images/figma/hero-figma-1.png';
+import heroFigma2 from '../../assets/images/figma/hero-figma-2.png';
+import heroFigma3 from '../../assets/images/figma/hero-figma-3.png';
 
 function field(name, label, options, placeholder = '') {
   const translationKey = {
@@ -17,40 +18,28 @@ function field(name, label, options, placeholder = '') {
 
 export function Hero() {
   return `
-    <section id="home" class="hero" aria-labelledby="hero-heading" data-backdrop-motion="paused" data-hero-slideshow="true">
+    <section id="home" class="hero is-entered" aria-labelledby="hero-heading" data-backdrop-motion="paused" data-hero-slideshow="true">
       <div class="hero__stage">
         <div class="hero__backdrop">
-          <img class="hero__background is-active" data-hero-photo src="${safariKilimanjaroPhoto}" alt="African elephants and giraffes crossing the golden Serengeti plains with snow-capped Mount Kilimanjaro behind them." width="1344" height="768" fetchpriority="high" />
-          <img class="hero__background hero__background--mountain" data-hero-photo src="${mountainPhoto}" alt="Kilimanjaro's snowy summit above the clouds." width="1280" height="853" aria-hidden="true" loading="lazy" decoding="async" />
-          <img class="hero__background" data-hero-photo src="${plainsPhoto}" alt="An acacia tree on the golden Serengeti plains." width="1280" height="853" aria-hidden="true" loading="lazy" decoding="async" />
+          <img class="hero__background is-active" data-hero-photo src="${heroFigma1}" alt="Deaf Safaris travellers celebrating on a safari Land Cruiser across the Tanzanian savannah." width="1440" height="917" fetchpriority="high" />
+          <img class="hero__background hero__background--mountain" data-hero-photo src="${heroFigma2}" alt="Deaf Safaris climbers celebrating on Mount Kilimanjaro holding the Deaf Safaris Tanzania banner." width="1440" height="917" aria-hidden="true" loading="lazy" decoding="async" />
+          <img class="hero__background hero__background--summit" data-hero-photo src="${heroFigma3}" alt="Climbers ascending Mount Kilimanjaro's snow-covered ridge above a sea of clouds." width="1440" height="917" aria-hidden="true" loading="lazy" decoding="async" />
         </div>
         <div class="hero__shade" aria-hidden="true"></div>
         <div class="hero__grain" aria-hidden="true"></div>
         <div class="container hero__body">
           <div class="hero__intro">
             <p class="hero__script-kicker">Tanzania Beyond Words</p>
-            <h1 id="hero-heading" class="hero__slide-text"><span data-hero-copy="0" class="is-active">DEAF SAFARIS<br />TANZANIA</span><span data-hero-copy="1" aria-hidden="true">KILIMANJARO<br />A DIFFERENT PERSPECTIVE</span><span data-hero-copy="2" aria-hidden="true">SERENGETI<br />ROOM TO DISCOVER</span></h1>
-            <p class="hero__subtitle hero__slide-text"><span data-hero-copy="0" class="is-active">Wildlife, Culture &amp; Mountain Adventure</span><span data-hero-copy="1" aria-hidden="true">Above the Clouds, Beyond Limits</span><span data-hero-copy="2" aria-hidden="true">Azure Plains and Golden Horizons</span></p>
-            <p class="hero__description hero__slide-text"><span data-hero-copy="0" class="is-active">A Deaf-led Tanzania outfitter crafting <strong>barrier-free wildlife safaris &amp; Kilimanjaro climbs</strong>, guided in your preferred sign language for deeply visual, unforgettable journeys.</span><span data-hero-copy="1" aria-hidden="true">Climb Africa’s highest peak with <strong>sign-language guided support at every step</strong>, with tailored routes, steady pacing, and visual briefings built to guide you safely above the clouds.</span><span data-hero-copy="2" aria-hidden="true">Experience <strong>wide-open savannahs through visual storytelling</strong>, with expert Deaf and signing guides sharing wildlife behavior, tracking, and quiet moments across Tanzania.</span></p>
-            <div class="hero__actions">
-              <a class="hero__action hero__action--glass-noise" href="#safari-planner" data-track="hero_plan_journey">Plan My Journey</a>
-              <a class="hero__action hero__action--outline" href="#our-story" data-track="hero_watch_sign_language">Watch in Sign Language</a>
-            </div>
+            <h1 id="hero-heading" class="hero__slide-text"><span data-hero-copy="0" class="is-active">DEAF SAFARIS<br />TANZANIA</span><span data-hero-copy="1" aria-hidden="true">DEAF SAFARIS<br />TANZANIA</span><span data-hero-copy="2" aria-hidden="true">DEAF SAFARIS<br />TANZANIA</span></h1>
+            <p class="hero__subtitle hero__slide-text sr-only"><span data-hero-copy="0" class="is-active">Wildlife, Culture &amp; Mountain Adventure</span><span data-hero-copy="1" aria-hidden="true">Above the Clouds, Beyond Limits</span><span data-hero-copy="2" aria-hidden="true">Azure Plains and Golden Horizons</span></p>
+            <p class="hero__description hero__slide-text"><span data-hero-copy="0" class="is-active">A Deaf-led Tanzania outfitter crafting <strong>barrier-free wildlife safaris &amp; Kilimanjaro climbs</strong> — signing guides, tailor-made routes, and deeply visual journeys built to carry you safely to the roof of Africa.</span><span data-hero-copy="1" aria-hidden="true">Climb Africa’s highest peak with <strong>sign-language guided support at every step</strong> — WFR-trained local teams, steady acclimatization, and visual briefings built to guide you safely above the clouds.</span><span data-hero-copy="2" aria-hidden="true">Experience <strong>wide-open Tanzanian savannahs through visual storytelling</strong> — expert Deaf and signing guides sharing wildlife tracking, culture, and unforgettable moments across Tanzania.</span></p>
           </div>
         </div>
-        <div class="hero__counter" aria-hidden="true">
-          <span class="hero__counter-num" data-hero-counter-num>01 / 03</span>
-          <span class="hero__counter-name" data-hero-counter-name>SAFARI</span>
+        <div class="hero__rail" aria-label="Hero slides">
+          <span class="hero__rail-dot is-active" data-hero-dot="0" role="presentation"></span>
+          <span class="hero__rail-dot" data-hero-dot="1" role="presentation"></span>
+          <span class="hero__rail-dot" data-hero-dot="2" role="presentation"></span>
         </div>
-        <div class="hero__rail" aria-hidden="true">
-          <span class="hero__rail-dot is-active" data-hero-dot="0"></span>
-          <span class="hero__rail-dot" data-hero-dot="1"></span>
-          <span class="hero__rail-dot" data-hero-dot="2"></span>
-        </div>
-        <a class="hero__scroll-cue" href="#our-story" aria-label="Scroll the journey">
-          <span>Scroll the journey</span>
-          <span class="hero__scroll-beam" aria-hidden="true"></span>
-        </a>
       </div>
     </section>
   `;
