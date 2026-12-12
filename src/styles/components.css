@@ -17232,12 +17232,12 @@ body.photo-viewer-open {
   padding-top: calc(var(--header-height) + var(--utility-bar-height));
   padding-bottom: 1.5rem;
   perspective: 1200px;
-  transform-style: preserve-3d;
 }
 
 #home.hero .hero__backdrop {
   position: absolute;
   inset: 0;
+  z-index: 1;
   transform: translate3d(
       0,
       calc(var(--hero-scroll-y, 0) * -20px),
@@ -17259,32 +17259,21 @@ body.photo-viewer-open {
 #home.hero .hero__shade {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(
-      ellipse at 50% 48%,
-      rgb(0 0 0 / 48%) 0%,
-      rgb(0 0 0 / 56%) 65%,
-      rgb(0 0 0 / 72%) 100%
-    ),
-    linear-gradient(
-      180deg,
-      rgb(0 0 0 / 42%) 0%,
-      rgb(0 0 0 / 30%) 50%,
-      rgb(0 0 0 / 55%) 100%
-    ) !important;
+  z-index: 2;
+  background: rgb(0 0 0 / 34%) !important;
 }
 
-/* Tactile 35mm film-grain noise matching Figma Hero design */
-.hero__grain {
+/* Tactile monochrome 35mm film-grain noise PNG matching Figma Hero noise layer */
+#home.hero .hero__grain {
   position: absolute;
   inset: -12%;
   z-index: 3;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='fg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fg)'/%3E%3C/svg%3E");
-  background-size: 200px 200px;
-  opacity: 0.28;
-  mix-blend-mode: overlay;
-  animation: heroFilmGrain 1.8s steps(6) infinite;
+  background-image: url('../assets/images/brand-icons/hero-film-grain.png');
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  opacity: 0.44;
+  animation: heroFilmGrain 1.6s steps(6) infinite;
 }
 
 @keyframes heroFilmGrain {
@@ -17336,46 +17325,47 @@ body.photo-viewer-open {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 1rem;
-  max-width: min(100%, 46rem);
+  gap: 16px;
+  max-width: min(100%, 760px);
   margin-inline: auto;
 }
 
 #home.hero .hero__script-kicker {
-  margin: 0 0 -0.25rem;
-  font-family: 'Freehand', 'Sacramento', cursive !important;
-  font-size: clamp(2rem, 3.4vw, 2.875rem) !important;
+  margin: 0 0 -4px !important;
+  font-family: 'Freehand', cursive !important;
+  font-size: clamp(30px, 3.6vw, 46px) !important;
   font-weight: 400 !important;
-  line-height: 1.15 !important;
-  letter-spacing: -0.04em !important;
+  line-height: normal !important;
+  letter-spacing: -1.84px !important;
   color: #ffffff !important;
-  text-shadow: 0 4px 20px rgb(0 0 0 / 45%);
+  text-shadow: 0 2px 12px rgb(0 0 0 / 35%);
   opacity: 0;
 }
 
 #home.hero #hero-heading {
   margin: 0 !important;
-  font-family: 'Times New Roman', Times, 'Cormorant Garamond', Georgia, serif !important;
-  font-size: clamp(2.45rem, 5.45vw, 4.875rem) !important;
+  font-family: 'Times New Roman', Times, serif !important;
+  font-size: clamp(40px, 6vw, 78px) !important;
   font-weight: 400 !important;
   line-height: 0.92 !important;
-  letter-spacing: 0.08em !important;
+  letter-spacing: 6.24px !important;
   text-transform: uppercase;
   color: #ffffff !important;
-  text-shadow: 0 6px 28px rgb(0 0 0 / 45%);
+  text-shadow: 0 3px 18px rgb(0 0 0 / 35%);
   opacity: 0;
 }
 
 #home.hero .hero__description {
-  margin: 0.25rem 0 0 !important;
-  padding-inline: 1rem;
-  max-width: 42rem;
+  margin: 0 !important;
+  padding-inline: 16px !important;
+  max-width: 700px !important;
   font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif !important;
-  font-size: clamp(0.95rem, 1.4vw, 1.25rem) !important;
+  font-size: clamp(15px, 1.55vw, 20px) !important;
   font-weight: 400 !important;
-  line-height: 1.48 !important;
-  color: rgb(255 255 255 / 95%) !important;
-  text-shadow: 0 2px 14px rgb(0 0 0 / 55%);
+  line-height: 1.32 !important;
+  letter-spacing: 0 !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 10px rgb(0 0 0 / 45%);
   opacity: 0;
 }
 
