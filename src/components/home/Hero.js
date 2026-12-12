@@ -1,7 +1,7 @@
 import safariKilimanjaroPhoto from '../../assets/images/hero-tanzania-safari.jpg';
-import heroFigma1 from '../../assets/images/figma/hero-figma-1.png';
-import heroFigma2 from '../../assets/images/figma/hero-figma-2.png';
-import heroFigma3 from '../../assets/images/figma/hero-figma-3.png';
+import heroRealSafariSigning from '../../assets/images/hero/hero-real-safari-signing.jpg';
+import heroRealKiliTeam from '../../assets/images/hero/hero-real-kili-team.jpg';
+import heroRealKiliCamp from '../../assets/images/hero/hero-real-kili-camp.jpg';
 
 function field(name, label, options, placeholder = '') {
   const translationKey = {
@@ -21,9 +21,9 @@ export function Hero() {
     <section id="home" class="hero is-entered" aria-labelledby="hero-heading" data-backdrop-motion="paused" data-hero-slideshow="true">
       <div class="hero__stage">
         <div class="hero__backdrop">
-          <img class="hero__background is-active" data-hero-photo src="${heroFigma1}" alt="Deaf Safaris travellers celebrating on a safari Land Cruiser across the Tanzanian savannah." width="1440" height="917" fetchpriority="high" />
-          <img class="hero__background hero__background--mountain" data-hero-photo src="${heroFigma2}" alt="Deaf Safaris climbers celebrating on Mount Kilimanjaro holding the Deaf Safaris Tanzania banner." width="1440" height="917" aria-hidden="true" loading="lazy" decoding="async" />
-          <img class="hero__background hero__background--summit" data-hero-photo src="${heroFigma3}" alt="Climbers ascending Mount Kilimanjaro's snow-covered ridge above a sea of clouds." width="1440" height="917" aria-hidden="true" loading="lazy" decoding="async" />
+          <img class="hero__background is-active" data-hero-photo src="${heroRealSafariSigning}" alt="A Deaf Safaris guide and travellers sharing stories in sign language over coffee overlooking the Tanzanian savannah." width="1280" height="719" fetchpriority="high" />
+          <img class="hero__background hero__background--mountain" data-hero-photo src="${heroRealKiliTeam}" alt="Deaf Safaris climbers celebrating on Mount Kilimanjaro holding the Deaf Safaris Tanzania banner." width="1280" height="960" aria-hidden="true" loading="lazy" decoding="async" />
+          <img class="hero__background hero__background--summit" data-hero-photo src="${heroRealKiliCamp}" alt="Snow-capped Mount Kilimanjaro towering above a high-altitude expedition tent on the Lemosho route." width="1536" height="1552" aria-hidden="true" loading="lazy" decoding="async" />
         </div>
         <div class="hero__shade" aria-hidden="true"></div>
         <div class="hero__grain" aria-hidden="true"></div>

@@ -17213,17 +17213,17 @@ body.photo-viewer-open {
   --hero-scroll-y: 0;
   position: relative !important;
   display: block !important;
-  height: 240svh !important;
-  min-height: 240svh !important;
+  height: 100svh !important;
+  min-height: 37.5rem !important;
+  max-height: 60rem !important;
   padding: 0 !important;
-  overflow: visible !important;
+  overflow: hidden !important;
   background: #0d0a08;
 }
 
 .hero__stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
+  position: relative;
+  height: 100%;
   width: 100%;
   overflow: hidden;
   display: flex;
@@ -17231,29 +17231,47 @@ body.photo-viewer-open {
   justify-content: center;
   padding-top: calc(var(--header-height) + var(--utility-bar-height));
   padding-bottom: 1.5rem;
-  perspective: 1200px;
 }
 
 #home.hero .hero__backdrop {
   position: absolute;
   inset: 0;
   z-index: 1;
-  transform: translate3d(
-      0,
-      calc(var(--hero-scroll-y, 0) * -20px),
-      calc(var(--hero-scroll-y, 0) * 110px)
-    )
-    scale(calc(1.03 + var(--hero-scroll-y, 0) * 0.14));
-  transition: transform 120ms ease-out;
+  transform: translate3d(0, calc(var(--hero-scroll-y, 0) * 90px), 0)
+    scale(calc(1.01 + var(--hero-scroll-y, 0) * 0.08));
   will-change: transform;
 }
 
-#home.hero .hero__background {
+/* Silky cinematic cross-dissolve + gentle Ken Burns settle (no jarring sideways swipe) */
+#home.hero[data-hero-slideshow] .hero__background {
   object-position: center 42%;
+  opacity: 0;
+  transform: scale(1.05);
+  transition:
+    opacity 1100ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 6500ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: none !important;
+}
+
+#home.hero[data-hero-slideshow] .hero__background.is-active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+  animation: none !important;
+}
+
+#home.hero[data-hero-slideshow] .hero__background.is-leaving {
+  opacity: 0;
+  z-index: 1;
+  animation: none !important;
+}
+
+#home.hero .hero__background--mountain {
+  object-position: center 38%;
 }
 
 #home.hero .hero__background--summit {
-  object-position: center 35%;
+  object-position: center 52%;
 }
 
 #home.hero .hero__shade {
@@ -17298,12 +17316,9 @@ body.photo-viewer-open {
   position: relative;
   z-index: 4;
   padding-block: 0 !important;
-  transform: translate3d(
-    0,
-    calc(var(--hero-scroll-y, 0) * -20px),
-    calc(var(--hero-scroll-y, 0) * 40px)
-  );
-  will-change: transform;
+  transform: translate3d(0, calc(var(--hero-scroll-y, 0) * -36px), 0);
+  opacity: calc(1 - var(--hero-scroll-y, 0) * 0.9);
+  will-change: transform, opacity;
 }
 
 #home.hero .hero__intro {
@@ -17440,8 +17455,8 @@ body.photo-viewer-open {
 
 @media (max-width: 44rem) {
   #home.hero {
-    height: 200svh !important;
-    min-height: 200svh !important;
+    height: 92svh !important;
+    min-height: 32rem !important;
   }
 
   .hero__rail {

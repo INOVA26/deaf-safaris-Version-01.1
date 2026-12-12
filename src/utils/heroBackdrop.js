@@ -117,23 +117,13 @@ export function initHeroBackdrop(root, { clock = window, page = document } = {})
   );
   const observer = clock.IntersectionObserver
     ? new clock.IntersectionObserver(([entry]) => {
-        const wasVisible = visible;
         visible = entry.isIntersecting;
-        if (visible && !wasVisible && root.classList) {
-          // Replay staggered entrance text animation when scrolling back up into Hero
-          root.classList.remove('is-entered');
-          if (typeof clock.requestAnimationFrame === 'function') {
-            clock.requestAnimationFrame(() => root.classList.add('is-entered'));
-          } else {
-            root.classList.add('is-entered');
-          }
-        }
         sync();
       })
     : null;
   observer?.observe(root);
 
-  // Allow clicking right-edge frosted-glass pill dots to jump directly to a slide
+  // Allow clicking right-edge vertical pill dots to jump directly to a slide
   dots.forEach((dot, index) => {
     if (typeof dot.addEventListener === 'function') {
       listen(dot, 'click', () => {
@@ -145,7 +135,7 @@ export function initHeroBackdrop(root, { clock = window, page = document } = {})
     }
   });
 
-  // Mbegu-style pinned scroll-driven chapter storytelling & continuous zoom
+  // Smooth 60fps scroll-linked parallax depth & gentle zoom (no sticky trap or flicker)
   if (
     typeof clock.addEventListener === 'function' &&
     typeof root.getBoundingClientRect === 'function' &&
@@ -159,21 +149,9 @@ export function initHeroBackdrop(root, { clock = window, page = document } = {})
         return;
       }
       const rect = root.getBoundingClientRect();
-      const viewportH = clock.innerHeight || 720;
-      const travel = Math.max(rect.height - viewportH, 1);
+      const travel = Math.max(rect.height, clock.innerHeight || 720);
       const progress = Math.max(0, Math.min(1, -rect.top / travel));
       root.style.setProperty('--hero-scroll-y', progress.toFixed(4));
-
-      // Scrub across chapters smoothly as user scrolls through the pinned stage
-      if (photos.length > 1 && -rect.top > 12 && progress < 1) {
-        const targetIndex = Math.min(
-          photos.length - 1,
-          Math.floor(progress * photos.length),
-        );
-        if (targetIndex !== active) {
-          show(targetIndex);
-        }
-      }
     };
     const onScroll = () => {
       if (!rafId && typeof clock.requestAnimationFrame === 'function') {
