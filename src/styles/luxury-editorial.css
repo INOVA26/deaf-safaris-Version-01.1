@@ -1,0 +1,1003 @@
+/* ============================================================================
+   Deaf Safaris Tanzania — Unified Luxury Editorial Design System
+   Inspired by Amani Afrika (warm ivory, Brittany Signature Script, Playfair
+   Display, Poppins Light) & Africa Safari Trips (crisp Kilimanjaro & itinerary
+   grids, calm spacing, zero visual clutter).
+   NOTE: #home.hero is intentionally untouched (approved by user & manager).
+   ============================================================================ */
+
+:root {
+  --lux-white: #ffffff;
+  --lux-sand: #f8f6f2;
+  --lux-sand-deep: #f1ede6;
+  --lux-ink: #1f1c19;
+  --lux-muted: #5e564d;
+  --lux-soft: #857b70;
+  --lux-brown: #6c4229;
+  --lux-brown-dark: #52311d;
+  --lux-gold: #b89158;
+  --lux-gold-light: #e4be84;
+  --lux-border: #e7e1d7;
+  --lux-font-script: 'Brittany Signature Script', 'Sacramento', cursive;
+  --lux-font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --lux-font-sans: 'Poppins', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --lux-max: 76rem;
+  --lux-space: clamp(4.25rem, 7.5vw, 6.5rem);
+  --lux-radius: 0.625rem;
+}
+
+/* Shared editorial container & section headers */
+.lux-section {
+  position: relative;
+  padding-block: var(--lux-space);
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+  background: var(--lux-white);
+  color: var(--lux-ink);
+  font-family: var(--lux-font-sans);
+}
+
+.lux-section--sand {
+  background: var(--lux-sand);
+}
+
+.lux-section--dark {
+  background: #171411;
+  color: #ffffff;
+}
+
+.lux-container {
+  width: 100%;
+  max-width: var(--lux-max);
+  margin-inline: auto;
+}
+
+.lux-head {
+  max-width: 44rem;
+  margin: 0 auto clamp(2.5rem, 5vw, 3.75rem);
+  text-align: center;
+}
+
+.lux-head--left {
+  margin-inline: 0;
+  text-align: left;
+}
+
+.lux-head--split {
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  text-align: left;
+}
+
+.lux-head--split > div {
+  max-width: 38rem;
+}
+
+.lux-script {
+  margin: 0 0 0.25rem;
+  font-family: var(--lux-font-script);
+  font-size: clamp(1.65rem, 2.5vw, 2.3rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--lux-brown);
+}
+
+.lux-section--dark .lux-script {
+  color: var(--lux-gold-light);
+}
+
+.lux-title {
+  margin: 0;
+  font-family: var(--lux-font-serif);
+  font-size: clamp(1.85rem, 3.1vw, 2.65rem);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  color: var(--lux-ink);
+}
+
+.lux-section--dark .lux-title {
+  color: #ffffff;
+}
+
+.lux-lead {
+  margin: 1rem 0 0;
+  font-family: var(--lux-font-sans);
+  font-size: clamp(0.92rem, 1.1vw, 1.02rem);
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--lux-muted);
+}
+
+.lux-section--dark .lux-lead {
+  color: rgb(255 255 255 / 78%);
+}
+
+/* Unified buttons */
+.lux-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.85rem;
+  padding: 0.7rem 1.75rem;
+  border-radius: 100px;
+  border: 1px solid var(--lux-brown);
+  background: var(--lux-brown);
+  color: #ffffff;
+  font-family: var(--lux-font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    transform 220ms ease;
+}
+
+.lux-btn:hover {
+  background: var(--lux-brown-dark);
+  border-color: var(--lux-brown-dark);
+  transform: translateY(-1px);
+}
+
+.lux-btn--outline {
+  background: transparent;
+  color: var(--lux-brown);
+  border-color: rgb(108 66 41 / 42%);
+}
+
+.lux-btn--outline:hover {
+  background: var(--lux-brown);
+  color: #ffffff;
+  border-color: var(--lux-brown);
+}
+
+.lux-btn--ghost-light {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgb(255 255 255 / 42%);
+}
+
+.lux-btn--ghost-light:hover {
+  background: #ffffff;
+  color: var(--lux-ink);
+  border-color: #ffffff;
+}
+
+.lux-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--lux-brown);
+  text-decoration: none;
+  border-bottom: 1px solid rgb(108 66 41 / 38%);
+  padding-bottom: 0.2rem;
+  transition:
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.lux-text-link:hover {
+  color: var(--lux-brown-dark);
+  border-bottom-color: var(--lux-brown-dark);
+}
+
+/* ============================================================================
+   1. OUR STORY (#our-story) — Amani Afrika Asymmetric Editorial Split
+   ============================================================================ */
+
+.lux-story__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2.25rem, 5vw, 4.75rem);
+  align-items: center;
+}
+
+.lux-story__copy p {
+  margin: 0 0 1.15rem;
+  font-size: 0.96rem;
+  font-weight: 300;
+  line-height: 1.82;
+  color: var(--lux-muted);
+}
+
+.lux-story__copy strong {
+  font-weight: 500;
+  color: var(--lux-ink);
+}
+
+.lux-story__meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.75rem 0 2rem;
+  padding-block: 1.25rem;
+  border-block: 1px solid var(--lux-border);
+}
+
+.lux-story__meta strong {
+  display: block;
+  font-family: var(--lux-font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--lux-ink);
+}
+
+.lux-story__meta span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: var(--lux-soft);
+}
+
+.lux-story__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.lux-story__media {
+  position: relative;
+  margin: 0;
+}
+
+.lux-story__media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 4.6;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: var(--lux-radius);
+  box-shadow: 0 22px 48px rgb(24 20 16 / 10%);
+}
+
+.lux-story__caption {
+  margin-top: 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--lux-soft);
+  letter-spacing: 0.02em;
+}
+
+/* ============================================================================
+   2. KILIMANJARO FLAGSHIP (#kilimanjaro-guide) — Mountain Focus & 6 Routes
+   ============================================================================ */
+
+.lux-kili__glance {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--lux-border);
+  border: 1px solid var(--lux-border);
+  border-radius: var(--lux-radius);
+  overflow: hidden;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.lux-kili__stat {
+  padding: 1.35rem 1.5rem;
+  background: var(--lux-white);
+}
+
+.lux-kili__stat dt {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lux-gold);
+}
+
+.lux-kili__stat dd {
+  margin: 0.35rem 0 0;
+  font-family: var(--lux-font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--lux-ink);
+}
+
+.lux-kili__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.lux-route-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--lux-white);
+  border: 1px solid var(--lux-border);
+  border-radius: var(--lux-radius);
+  overflow: hidden;
+  transition:
+    transform 260ms ease,
+    box-shadow 260ms ease,
+    border-color 260ms ease;
+}
+
+.lux-route-card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(184 145 88 / 55%);
+  box-shadow: 0 20px 42px rgb(24 20 16 / 8%);
+}
+
+.lux-route-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10.5;
+  overflow: hidden;
+  background: #1a1714;
+}
+
+.lux-route-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lux-route-card:hover .lux-route-card__media img {
+  transform: scale(1.04);
+}
+
+.lux-route-card__badge {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 100px;
+  background: rgb(23 20 17 / 78%);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.lux-route-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.4rem 1.5rem 1.55rem;
+}
+
+.lux-route-card__tag {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lux-gold);
+}
+
+.lux-route-card__body h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--lux-font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--lux-ink);
+}
+
+.lux-route-card__body p {
+  margin: 0 0 1.25rem;
+  font-size: 0.86rem;
+  font-weight: 300;
+  line-height: 1.68;
+  color: var(--lux-muted);
+  flex: 1;
+}
+
+.lux-route-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--lux-border);
+  font-size: 0.78rem;
+  color: var(--lux-soft);
+}
+
+.lux-kili__safety {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding: 2rem;
+  background: var(--lux-white);
+  border: 1px solid var(--lux-border);
+  border-radius: var(--lux-radius);
+}
+
+.lux-kili__safety h4 {
+  margin: 0 0 0.4rem;
+  font-family: var(--lux-font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--lux-ink);
+}
+
+.lux-kili__safety p {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--lux-muted);
+}
+
+.lux-kili__cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+/* ============================================================================
+   3. SIGNATURE SAFARI & ZANZIBAR PACKAGES (#popular-packages)
+   ============================================================================ */
+
+#popular-packages.popular-packages {
+  background: var(--lux-white) !important;
+  padding: var(--lux-space) clamp(1.25rem, 4vw, 3rem) !important;
+}
+
+.lux-pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.lux-pkg-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--lux-white);
+  border: 1px solid var(--lux-border);
+  border-radius: var(--lux-radius);
+  overflow: hidden;
+  transition:
+    transform 260ms ease,
+    box-shadow 260ms ease,
+    border-color 260ms ease;
+}
+
+.lux-pkg-card:hover {
+  transform: translateY(-4px);
+  border-color: rgb(184 145 88 / 55%);
+  box-shadow: 0 20px 42px rgb(24 20 16 / 8%);
+}
+
+.lux-pkg-card--featured {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+}
+
+.lux-pkg-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10.5;
+  overflow: hidden;
+  background: #1a1714;
+}
+
+.lux-pkg-card--featured .lux-pkg-card__media {
+  aspect-ratio: auto;
+  min-height: 100%;
+}
+
+.lux-pkg-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lux-pkg-card:hover .lux-pkg-card__media img {
+  transform: scale(1.04);
+}
+
+.lux-pkg-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.5rem;
+}
+
+.lux-pkg-card__route {
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lux-gold);
+}
+
+.lux-pkg-card__body h3 {
+  margin: 0 0 0.65rem;
+  font-family: var(--lux-font-serif);
+  font-size: 1.32rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--lux-ink);
+}
+
+.lux-pkg-card__body p {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.68;
+  color: var(--lux-muted);
+}
+
+.lux-pkg-card__days {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--lux-muted);
+}
+
+.lux-pkg-card__days li strong {
+  font-weight: 500;
+  color: var(--lux-ink);
+}
+
+.lux-pkg-card__foot {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--lux-border);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.lux-pkg-card__price {
+  font-size: 0.76rem;
+  color: var(--lux-soft);
+}
+
+.lux-pkg-card__price strong {
+  display: block;
+  font-family: var(--lux-font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--lux-ink);
+}
+
+/* ============================================================================
+   4. WHY TRAVEL WITH US (#why-deaf-safaris) — Clean 4-Pillar Grid
+   ============================================================================ */
+
+.lux-pillars__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lux-pillar-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.85rem 1.5rem;
+  background: var(--lux-white);
+  border: 1px solid var(--lux-border);
+  border-radius: var(--lux-radius);
+  transition:
+    transform 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.lux-pillar-card:hover {
+  transform: translateY(-3px);
+  border-color: rgb(184 145 88 / 55%);
+  box-shadow: 0 16px 34px rgb(24 20 16 / 6%);
+}
+
+.lux-pillar-card__num {
+  font-family: var(--lux-font-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--lux-gold);
+  margin-bottom: 1rem;
+}
+
+.lux-pillar-card h3 {
+  margin: 0 0 0.55rem;
+  font-family: var(--lux-font-serif);
+  font-size: 1.18rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--lux-ink);
+}
+
+.lux-pillar-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--lux-muted);
+}
+
+/* ============================================================================
+   5. LIVING HERITAGE (#cultural-heritage) — Harmonized 4-Card Gallery
+   ============================================================================ */
+
+.lux-culture__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.lux-culture-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--lux-white);
+  border: 1px solid var(--lux-border);
+  border-radius: var(--lux-radius);
+  overflow: hidden;
+  transition:
+    transform 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.lux-culture-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgb(24 20 16 / 8%);
+}
+
+.lux-culture-card__media {
+  aspect-ratio: 4 / 3.2;
+  overflow: hidden;
+  background: #1a1714;
+}
+
+.lux-culture-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lux-culture-card:hover .lux-culture-card__media img {
+  transform: scale(1.04);
+}
+
+.lux-culture-card__body {
+  padding: 1.35rem 1.35rem 1.5rem;
+}
+
+.lux-culture-card__tag {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lux-gold);
+}
+
+.lux-culture-card__body h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--lux-font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--lux-ink);
+}
+
+.lux-culture-card__body p {
+  margin: 0;
+  font-size: 0.83rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--lux-muted);
+}
+
+/* ============================================================================
+   6. DESTINATIONS STRIP (#what-we-offer) — Harmonized Portrait Strip
+   ============================================================================ */
+
+.lux-dest-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.lux-dest-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4.2;
+  border-radius: var(--lux-radius);
+  overflow: hidden;
+  text-decoration: none;
+  background: #1a1714;
+}
+
+.lux-dest-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lux-dest-card:hover img {
+  transform: scale(1.06);
+}
+
+.lux-dest-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 48%, rgb(15 12 9 / 76%) 100%);
+}
+
+.lux-dest-card__label {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  font-family: var(--lux-font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+/* ============================================================================
+   7. ABOUT US PAGE (#about) — Complete Amani Afrika Luxury Redesign
+   ============================================================================ */
+
+/* Never let #home.hero or legacy #page-banner leak onto #about or inner pages */
+#home.hero[hidden],
+body.about-page-view #page-banner {
+  display: none !important;
+}
+
+#about.about-page {
+  background: var(--lux-white) !important;
+  color: var(--lux-ink) !important;
+  font-family: var(--lux-font-sans) !important;
+}
+
+.lux-section--compact {
+  padding-block: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.lux-about-hero {
+  position: relative;
+  min-height: clamp(26rem, 56vh, 36rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: calc(var(--header-height) + var(--utility-bar-height) + 3rem)
+    clamp(1.25rem, 4vw, 3rem) 4rem;
+  overflow: hidden;
+  background: #171411;
+}
+
+.lux-about-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.lux-about-hero__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(15 12 9 / 48%) 0%,
+    rgb(15 12 9 / 58%) 100%
+  );
+}
+
+.lux-about-hero__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 44rem;
+  margin-inline: auto;
+  color: #ffffff;
+}
+
+.lux-about-hero__crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.76rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 72%);
+}
+
+.lux-about-hero__crumb a {
+  color: rgb(255 255 255 / 88%);
+  text-decoration: none;
+}
+
+.lux-about-hero__crumb a:hover {
+  color: var(--lux-gold-light);
+}
+
+.lux-about-hero__inner h2 {
+  margin: 0.25rem 0 1rem;
+  font-family: var(--lux-font-serif);
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  font-weight: 500;
+  line-height: 1.12;
+  color: #ffffff;
+}
+
+.lux-about-hero__inner h2 em {
+  font-style: italic;
+  color: var(--lux-gold-light);
+}
+
+.lux-about-hero__lead {
+  margin: 0 auto 1.85rem;
+  max-width: 36rem;
+  font-size: clamp(0.92rem, 1.1vw, 1.04rem);
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgb(255 255 255 / 88%);
+}
+
+.lux-about-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.lux-about-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.lux-about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.lux-about-stat {
+  padding: 1.75rem 1.25rem;
+  background: var(--lux-white);
+  border: 1px solid var(--lux-border);
+  border-radius: var(--lux-radius);
+}
+
+.lux-about-stat__val {
+  display: block;
+  font-family: var(--lux-font-serif);
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 600;
+  color: var(--lux-brown);
+  line-height: 1.1;
+}
+
+.lux-about-stat__label {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--lux-muted);
+}
+
+/* Harmonize Guides section inside About Us page */
+#about .about-page__guides-wrap {
+  background: var(--lux-white) !important;
+  padding-block: clamp(3rem, 5vw, 4.5rem) !important;
+}
+
+#about .about-page__guides-wrap h2 {
+  font-family: var(--lux-font-serif) !important;
+  color: var(--lux-ink) !important;
+}
+
+#about .about-page__guides-wrap p {
+  color: var(--lux-muted) !important;
+}
+
+#about .about-page__guide-card {
+  background: var(--lux-sand) !important;
+  border: 1px solid var(--lux-border) !important;
+  border-radius: var(--lux-radius) !important;
+  box-shadow: none !important;
+}
+
+#about .about-page__guide-card h3 {
+  font-family: var(--lux-font-serif) !important;
+  color: var(--lux-ink) !important;
+}
+
+.lux-about-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.lux-about-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3.2;
+  object-fit: cover;
+  border-radius: var(--lux-radius);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 64rem) {
+  .lux-story__grid,
+  .lux-pkg-card--featured {
+    grid-template-columns: 1fr;
+  }
+
+  .lux-pkg-card--featured {
+    grid-column: span 1;
+  }
+
+  .lux-kili__glance,
+  .lux-pillars__grid,
+  .lux-culture__grid,
+  .lux-about-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lux-kili__grid,
+  .lux-kili__safety,
+  .lux-pkg-grid,
+  .lux-about-values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lux-dest-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .lux-kili__grid,
+  .lux-kili__safety,
+  .lux-pkg-grid,
+  .lux-pillars__grid,
+  .lux-culture__grid,
+  .lux-about-values,
+  .lux-about-stats,
+  .lux-about-gallery,
+  .lux-story__meta {
+    grid-template-columns: 1fr;
+  }
+
+  .lux-dest-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lux-kili__glance {
+    grid-template-columns: 1fr 1fr;
+  }
+}

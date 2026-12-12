@@ -5,35 +5,30 @@ import marketPhoto from '../../assets/images/arusha-market.jpg';
 
 const stops = [
   {
-    num: '01',
-    tag: 'Deaf Artisans',
+    tag: '01 · Deaf Artisans',
     title: 'Shanga — Made by Deaf Hands',
-    copy: 'Visit the Arusha workshop where Deaf and disabled artisans turn recycled glass, beads and fabric into jewellery and homeware. Watch, sign and create together.',
+    copy: 'Visit the Arusha workshop where Deaf artisans craft jewellery and glassware from recycled materials. Watch, sign, and create together.',
     image: culturePhoto1,
     alt: 'Handmade beadwork and crafts created by local Tanzanian artisans.',
-    feature: true,
   },
   {
-    num: '02',
-    tag: 'Maasai Culture',
+    tag: '02 · Maasai Culture',
     title: 'Dress in Maasai Shuka',
-    copy: 'Step into a Maasai boma, wear the red shuka and beaded collars, and take home unforgettable culture photos.',
+    copy: 'Step into a welcoming Maasai boma near Arusha, wear traditional red shuka and beadwork, and capture unforgettable cultural portraits.',
     image: culturePhoto2,
     alt: 'Maasai cultural heritage and traditional dress in the Arusha region.',
   },
   {
-    num: '03',
-    tag: 'Arusha Artists',
+    tag: '03 · Arusha Artists',
     title: 'Studios & Galleries',
-    copy: 'Meet painters and Tingatinga artists, and see Tanzanian art created live in Arusha studios.',
+    copy: 'Meet Tanzanian painters and Tingatinga artists in Arusha studios and experience East African visual art created live.',
     image: culturePhoto3,
     alt: 'Colourful Tanzanian paintings and art at an Arusha gallery.',
   },
   {
-    num: '04',
-    tag: 'Vinyago & Tools',
-    title: 'Vinyago Carvings & Traditional Tools',
-    copy: 'Explore hand-carved vinyago sculptures, spears, gourds and everyday tools that tell Tanzania’s story.',
+    tag: '04 · Vinyago & Tools',
+    title: 'Vinyago Carvings & Tools',
+    copy: 'Discover hand-carved wooden vinyago sculptures, spears, gourds, and everyday heritage tools that tell Tanzania’s story.',
     image: marketPhoto,
     alt: 'Hand-carved vinyago sculptures and traditional tools at an Arusha market.',
   },
@@ -43,38 +38,41 @@ export function CulturalHeritage() {
   return `
     <section
       id="cultural-heritage"
-      class="culture-band"
+      class="lux-section"
       aria-labelledby="cultural-heritage-heading"
     >
-      <div class="culture-band__shuka" aria-hidden="true"></div>
-
-      <div class="culture-band__inner">
-        <header class="culture-band__head">
+      <div class="lux-container">
+        <header class="lux-head lux-head--split">
           <div>
-            <p class="culture-band__kicker">Living Heritage · Tanzania</p>
-            <h2 id="cultural-heritage-heading">
-              Safari Meets Culture — <em>Walk With the People of Arusha</em>
+            <p class="lux-script">Living Heritage · Arusha</p>
+            <h2 id="cultural-heritage-heading" class="lux-title">
+              Safari Meets Culture — Walk With the People of Tanzania
             </h2>
+            <p class="lux-lead">
+              Pair your Kilimanjaro climb or wildlife safari with authentic cultural encounters —
+              every visit shared directly in your sign language.
+            </p>
           </div>
-          <p class="culture-band__lead">
-            Add a day of culture to your safari. Meet Deaf artisans at Shanga, dress like a Maasai,
-            visit Arusha artists and discover vinyago carvings — every moment shared directly in
-            your sign language.
-          </p>
+          <a class="lux-btn lux-btn--outline" href="#place-culture">Explore Cultural Tours</a>
         </header>
 
-        <div class="culture-band__mosaic">
+        <div class="lux-culture__grid">
           ${stops
             .map(
               (stop) => `
-            <article class="culture-tile${stop.feature ? ' culture-tile--feature' : ''}">
-              <img src="${stop.image}" alt="${stop.alt}" width="720" height="720" loading="lazy" decoding="async" />
-              <span class="culture-tile__scrim" aria-hidden="true"></span>
-              <div class="culture-tile__body">
-                <div class="culture-tile__meta">
-                  <span class="culture-tile__num">${stop.num}</span>
-                  <span class="culture-tile__tag">${stop.tag}</span>
-                </div>
+            <article class="lux-culture-card">
+              <div class="lux-culture-card__media">
+                <img
+                  src="${stop.image}"
+                  alt="${stop.alt}"
+                  width="540"
+                  height="430"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="lux-culture-card__body">
+                <span class="lux-culture-card__tag">${stop.tag}</span>
                 <h3>${stop.title}</h3>
                 <p>${stop.copy}</p>
               </div>
@@ -82,13 +80,6 @@ export function CulturalHeritage() {
           `,
             )
             .join('')}
-        </div>
-
-        <div class="culture-band__actions">
-          <a class="culture-band__cta" href="#place-culture">Explore Cultural Tours</a>
-          <a class="culture-band__cta culture-band__cta--outline" href="#booking-request">
-            Add Culture to My Safari
-          </a>
         </div>
       </div>
     </section>

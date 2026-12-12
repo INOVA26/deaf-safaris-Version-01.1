@@ -7,9 +7,7 @@ import { FloatingWhatsApp } from './components/layout/FloatingWhatsApp.js';
 
 // Active homepage sections (in visual order)
 import { Hero, SafariPlanner, initHeroPlanner } from './components/home/Hero.js';
-import { TrustStrip } from './components/home/TrustStrip.js';
 import { About, WhyDeafSafaris } from './components/home/HomeStory.js';
-import { DiscoverTanzania } from './components/home/DiscoverTanzania.js';
 import {
   PopularPackages,
   initPopularPackages,
@@ -63,6 +61,7 @@ import { initTourDisclosure } from './utils/tourDisclosure.js';
 import { initScrollReveal } from './utils/scrollReveal.js';
 import './styles/global.css';
 import './styles/components.css';
+import './styles/luxury-editorial.css';
 
 const app = document.querySelector('#app');
 let visiblePage = null;
@@ -73,13 +72,11 @@ app.innerHTML = `
     <main id="main-content" tabindex="-1">
       <div id="page-banner" hidden></div>
       ${Hero()}
-      ${TrustStrip()}
       ${About()}
-      ${DiscoverTanzania()}
+      ${KilimanjaroFeatures()}
       ${PopularPackages()}
       ${WhyDeafSafaris()}
       ${CulturalHeritage()}
-      ${KilimanjaroFeatures()}
       ${WhatWeOfferDestinations()}
       ${SafariPlanner()}
       ${JourneyCta()}

@@ -1,63 +1,71 @@
 import serengetiPhoto from '../../assets/images/destinations/serengeti-1.jpg';
 import ngorongoroPhoto from '../../assets/images/destinations/ngorongoro-1.jpg';
-import kilimanjaroPhoto from '../../assets/images/destinations/kilimanjaro-1.jpg';
 import tarangirePhoto from '../../assets/images/destinations/tarangire-1.jpg';
 import chemkaPhoto from '../../assets/images/destinations/chemka-1.jpg';
+import safariSigningPhoto from '../../assets/images/hero/hero-real-safari-signing.jpg';
 
-const safariPackages = [
+const packages = [
   {
-    id: 'serengeti',
-    badge: 'Private Safari',
+    featured: true,
+    badge: 'Signature · 7 Days',
+    route: 'Tarangire · Serengeti · Ngorongoro · Zanzibar',
+    title: '7-Day Tanzania Wildlife Safari & Zanzibar Beach',
+    summary:
+      'Our flagship Northern Circuit & Spice Island itinerary from Arusha — blending baobab elephants, Serengeti big cats, Ngorongoro Crater, and turquoise Indian Ocean shores.',
+    days: [
+      ['Day 1:', 'Arusha → Tarangire National Park (baobabs & elephant herds)'],
+      ['Days 2–3:', 'Central Serengeti (Seronera big cats & optional sunrise balloon)'],
+      ['Day 4:', 'Serengeti → Ngorongoro Highlands / Crater Rim'],
+      ['Day 5:', 'Ngorongoro Crater game drive → Arusha flight to Zanzibar'],
+      ['Days 6–7:', 'Zanzibar Beach, Spice Farm / Stone Town & ZNZ departure'],
+    ],
+    price: 'Custom Quote',
+    image: safariSigningPhoto,
+    alt: 'Deaf Safaris guide and travellers signing together overlooking the Tanzanian savannah.',
+    href: '#booking-request',
+  },
+  {
+    badge: '5 Days · Private 4×4',
+    route: 'Arusha · Tarangire · Serengeti · Ngorongoro',
+    title: '5-Day Classic Northern Circuit Safari',
+    summary:
+      'Track the Big Five across Tanzania’s three most celebrated parks with unhurried visual wildlife briefings and handpicked tented camps.',
+    price: 'From $1,680',
     image: serengetiPhoto,
-    alt: 'Wildlife and acacia trees across the golden plains of Serengeti National Park.',
-    route: 'Arusha · Serengeti · Ngorongoro',
-    title: '4-Day Serengeti & Ngorongoro Deaf-Led Safari',
-    highlight: 'Big Five & Great Migration Plains',
-    price: '$1,450',
+    alt: 'Acacia trees and open golden plains in Serengeti National Park.',
     href: '#place-serengeti',
   },
   {
-    id: 'kilimanjaro',
-    badge: 'Summit Climb',
-    image: kilimanjaroPhoto,
-    alt: 'Snow-capped slopes of Mount Kilimanjaro rising above highland trails.',
-    route: 'Moshi · Marangu · Uhuru Peak',
-    title: '6-Day Kilimanjaro Marangu Route Climb',
-    highlight: 'Oxygen-Backed Sign Language Climb',
-    price: '$1,850',
-    href: '#place-kilimanjaro',
-  },
-  {
-    id: 'ngorongoro',
-    badge: 'Mid-Range',
+    badge: '3 Days · Short Escape',
+    route: 'Arusha · Tarangire · Ngorongoro Crater',
+    title: '3-Day Tarangire & Ngorongoro Crater',
+    summary:
+      'Ideal before or after a Kilimanjaro climb — giant baobabs, elephant herds, and a full descent onto the wildlife-rich Ngorongoro Crater floor.',
+    price: 'From $890',
     image: ngorongoroPhoto,
     alt: 'Panoramic wildlife view inside Tanzania’s Ngorongoro Crater.',
-    route: 'Arusha · Tarangire · Ngorongoro',
-    title: '3-Day Tarangire & Ngorongoro Crater Escape',
-    highlight: 'Elephants, Baobabs & Crater Views',
-    price: '$890',
     href: '#place-ngorongoro',
   },
   {
-    id: 'tarangire',
-    badge: 'Tailor-Made',
+    badge: '10–12 Days · Grand Odyssey',
+    route: 'Kilimanjaro · Serengeti · Ngorongoro · Zanzibar',
+    title: '10-Day Kilimanjaro + Serengeti Expedition',
+    summary:
+      'Combine your Uhuru Peak ascent with a private post-climb recovery safari across Tarangire, Serengeti, and Ngorongoro Crater.',
+    price: 'Tailor-Made',
     image: tarangirePhoto,
-    alt: 'Elephants walking beneath giant baobab trees in Tarangire National Park.',
-    route: 'Arusha · Serengeti · Maasai Boma',
-    title: '5-Day Northern Circuit Wildlife & Culture',
-    highlight: 'Wildlife Tracking & Local Culture',
-    price: '$1,680',
-    href: '#place-tarangire',
+    alt: 'African elephants walking beneath baobab trees in Tarangire National Park.',
+    href: '#booking-request',
   },
   {
-    id: 'chemka',
-    badge: 'Day Trip',
+    badge: '1 Day · Arusha Excursion',
+    route: 'Arusha · Arusha NP · Chemka Springs',
+    title: 'Day Trips, Cycling & Chemka Hot Springs',
+    summary:
+      'Forest giraffes, canoeing, walking safaris, or a crystal-clear swim at Chemka Geothermal Springs — perfect for arrival or rest days.',
+    price: 'From $240',
     image: chemkaPhoto,
-    alt: 'Crystal-clear turquoise water at Chemka Hot Springs near Arusha.',
-    route: 'Arusha · Arusha NP · Chemka',
-    title: '1-Day Arusha Park & Chemka Springs Retreat',
-    highlight: 'Forest Giraffes & Thermal Springs',
-    price: '$240',
+    alt: 'Turquoise thermal waters surrounded by fig trees at Chemka Hot Springs.',
     href: '#place-chemka',
   },
 ];
@@ -66,77 +74,58 @@ export function PopularPackages() {
   return `
     <section
       id="popular-packages"
-      class="popular-packages"
+      class="lux-section"
       aria-labelledby="popular-packages-heading"
     >
-      <div class="popular-packages__inner">
-        <header class="popular-packages__header">
-          <div class="popular-packages__titles">
-            <p class="popular-packages__kicker">Popular Tanzania Safari Packages</p>
-            <h2 id="popular-packages-heading">
-              Discover Tanzania’s Untamed Beauty With Our Expertly Crafted Safari Experiences.
+      <div class="lux-container">
+        <header class="lux-head lux-head--split">
+          <div>
+            <p class="lux-script">Tailor-Made Itineraries</p>
+            <h2 id="popular-packages-heading" class="lux-title">
+              Signature Tanzania Safari &amp; Zanzibar Journeys
             </h2>
+            <p class="lux-lead">
+              Every sample itinerary is 100% customizable around your dates, sign language, and
+              travel style — from 1-day Arusha escapes to 12-day Kilimanjaro &amp; Serengeti
+              expeditions.
+            </p>
           </div>
-
-          <div class="popular-packages__nav" aria-label="Safari package slider controls">
-            <button
-              type="button"
-              class="popular-packages__arrow popular-packages__arrow--prev"
-              data-packages-prev
-              aria-label="Previous safari packages"
-              disabled
-            >
-              <span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>
-            </button>
-            <button
-              type="button"
-              class="popular-packages__arrow popular-packages__arrow--next"
-              data-packages-next
-              aria-label="Next safari packages"
-            >
-              <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
-            </button>
-          </div>
+          <a class="lux-btn lux-btn--outline" href="#traveller-destinations">View All Destinations</a>
         </header>
 
-        <div class="popular-packages__track" data-packages-track tabindex="0" aria-label="Popular Tanzania safari packages">
-          ${safariPackages
+        <div class="lux-pkg-grid">
+          ${packages
             .map(
               (pkg) => `
-            <article class="popular-package-card">
-              <a class="popular-package-card__media" href="${pkg.href}" aria-label="${pkg.title}">
+            <article class="lux-pkg-card${pkg.featured ? ' lux-pkg-card--featured' : ''}">
+              <div class="lux-pkg-card__media">
                 <img
                   src="${pkg.image}"
                   alt="${pkg.alt}"
-                  width="640"
-                  height="400"
+                  width="720"
+                  height="480"
                   loading="lazy"
                   decoding="async"
                 />
-                <span class="popular-package-card__badge">${pkg.badge}</span>
-              </a>
-
-              <div class="popular-package-card__body">
-                <p class="popular-package-card__route">
-                  <span class="material-symbols-rounded" aria-hidden="true">location_on</span>
-                  <span>${pkg.route}</span>
-                </p>
-
-                <h3 class="popular-package-card__title">
-                  <a href="${pkg.href}">${pkg.title}</a>
-                </h3>
-
-                <p class="popular-package-card__quote">
-                  <span class="material-symbols-rounded" aria-hidden="true">format_quote</span>
-                  <span>${pkg.highlight}</span>
-                </p>
-
-                <div class="popular-package-card__footer">
-                  <p class="popular-package-card__price">
-                    <span>Starting From</span>
+                <span class="lux-route-card__badge">${pkg.badge}</span>
+              </div>
+              <div class="lux-pkg-card__body">
+                <p class="lux-pkg-card__route">${pkg.route}</p>
+                <h3>${pkg.title}</h3>
+                <p>${pkg.summary}</p>
+                ${
+                  pkg.days
+                    ? `<ul class="lux-pkg-card__days">${pkg.days
+                        .map(([d, desc]) => `<li><strong>${d}</strong> ${desc}</li>`)
+                        .join('')}</ul>`
+                    : ''
+                }
+                <div class="lux-pkg-card__foot">
+                  <div class="lux-pkg-card__price">
+                    <span>Guide Rate</span>
                     <strong>${pkg.price}</strong>
-                  </p>
-                  <a class="popular-package-card__link" href="${pkg.href}">View Details</a>
+                  </div>
+                  <a class="lux-text-link" href="${pkg.href}">Plan This Trip</a>
                 </div>
               </div>
             </article>
@@ -150,43 +139,5 @@ export function PopularPackages() {
 }
 
 export function initPopularPackages() {
-  const track = document.querySelector('[data-packages-track]');
-  const prevBtn = document.querySelector('[data-packages-prev]');
-  const nextBtn = document.querySelector('[data-packages-next]');
-  if (!track || !prevBtn || !nextBtn) return () => {};
-
-  const getStep = () => {
-    const firstCard = track.querySelector('.popular-package-card');
-    if (!firstCard) return 360;
-    const style = window.getComputedStyle(track);
-    const gap = parseFloat(style.columnGap || style.gap || '24') || 24;
-    return firstCard.getBoundingClientRect().width + gap;
-  };
-
-  const syncButtons = () => {
-    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth - 4);
-    prevBtn.disabled = track.scrollLeft <= 4;
-    nextBtn.disabled = track.scrollLeft >= maxScroll;
-  };
-
-  const onPrev = () => {
-    track.scrollBy({ left: -getStep(), behavior: 'smooth' });
-  };
-
-  const onNext = () => {
-    track.scrollBy({ left: getStep(), behavior: 'smooth' });
-  };
-
-  prevBtn.addEventListener('click', onPrev);
-  nextBtn.addEventListener('click', onNext);
-  track.addEventListener('scroll', syncButtons, { passive: true });
-  window.addEventListener('resize', syncButtons, { passive: true });
-  syncButtons();
-
-  return () => {
-    prevBtn.removeEventListener('click', onPrev);
-    nextBtn.removeEventListener('click', onNext);
-    track.removeEventListener('scroll', syncButtons);
-    window.removeEventListener('resize', syncButtons);
-  };
+  return () => {};
 }
