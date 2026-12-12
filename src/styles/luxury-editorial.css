@@ -37,11 +37,30 @@
 }
 
 .lux-section--sand {
-  background: var(--lux-sand);
+  background-color: var(--lux-sand);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%236c4229' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Cpath d='M32 16 L48 32 L32 48 L16 32 Z'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23b89158' fill-opacity='0.09' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+  border-top: 1px solid var(--lux-border);
+  border-bottom: 1px solid var(--lux-border);
+}
+
+.lux-section--sand::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='5' viewBox='0 0 40 5'%3E%3Crect width='40' height='5' fill='%23f1ede6'/%3E%3Cpolygon points='0,5 5,0 10,5' fill='%236c4229' fill-opacity='0.65'/%3E%3Cpolygon points='10,0 15,5 20,0' fill='%23b89158' fill-opacity='0.75'/%3E%3Cpolygon points='20,5 25,0 30,5' fill='%236c4229' fill-opacity='0.65'/%3E%3Cpolygon points='30,0 35,5 40,0' fill='%23b89158' fill-opacity='0.75'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 40px 5px;
+  pointer-events: none;
 }
 
 .lux-section--dark {
-  background: #171411;
+  background-color: #171411;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e4be84' stroke-opacity='0.075' stroke-width='1'%3E%3Cpath d='M36 6 L66 36 L36 66 L6 36 Z'/%3E%3Cpath d='M36 20 L52 36 L36 52 L20 36 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
   color: #ffffff;
 }
 
@@ -55,6 +74,17 @@
   max-width: 44rem;
   margin: 0 auto clamp(2.5rem, 5vw, 3.75rem);
   text-align: center;
+}
+
+.lux-head:not(.lux-head--split):not(.lux-head--left)::after {
+  content: '';
+  display: block;
+  width: 7.5rem;
+  height: 10px;
+  margin: 1.35rem auto 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10' viewBox='0 0 120 10'%3E%3Cline x1='0' y1='5' x2='46' y2='5' stroke='%23b89158' stroke-opacity='0.55' stroke-width='1'/%3E%3Cpolygon points='60,1 65,5 60,9 55,5' fill='%23b89158'/%3E%3Cpolygon points='50,5 52.5,3 55,5 52.5,7' fill='%236c4229' fill-opacity='0.6'/%3E%3Cpolygon points='65,5 67.5,3 70,5 67.5,7' fill='%236c4229' fill-opacity='0.6'/%3E%3Cline x1='74' y1='5' x2='120' y2='5' stroke='%23b89158' stroke-opacity='0.55' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
 .lux-head--left {
