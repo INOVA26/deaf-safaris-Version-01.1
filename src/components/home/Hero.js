@@ -34,14 +34,8 @@ export function Hero() {
             <p class="hero__subtitle hero__slide-text sr-only"><span data-hero-copy="0" class="is-active">Wildlife, Culture &amp; Mountain Adventure</span><span data-hero-copy="1" aria-hidden="true">Above the Clouds, Beyond Limits</span><span data-hero-copy="2" aria-hidden="true">Azure Plains and Golden Horizons</span></p>
             <p class="hero__description hero__slide-text"><span data-hero-copy="0" class="is-active">Deaf-led <strong>Mount Kilimanjaro climbs &amp; private Tanzania safaris</strong> — guided directly in ASL, BSL, TSL, and International Sign from Arusha to Uhuru Peak.</span><span data-hero-copy="1" aria-hidden="true">Climb Africa’s highest summit with <strong>WFR-certified signing guides &amp; oxygen on every trek</strong> — Lemosho, Machame, Marangu, Rongai, and Shira routes built at your pace.</span><span data-hero-copy="2" aria-hidden="true">Explore <strong>Serengeti, Ngorongoro, Tarangire &amp; Manyara</strong> through rich visual storytelling with our local Tanzanian Deaf-led safari team.</span></p>
             <div class="hero__actions">
-              <a class="hero__btn hero__btn--primary" href="#place-kilimanjaro" data-track="hero_book_kilimanjaro">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 19 6.5-12 4.5 7 2.5-3.5L21 19H3Z"/></svg>
-                <span>Book Kilimanjaro Climb</span>
-              </a>
-              <a class="hero__btn hero__btn--glass" href="#traveller-destinations" data-track="hero_explore_safaris">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/></svg>
-                <span>Explore Tanzania Safaris</span>
-              </a>
+              <a class="hero__btn hero__btn--primary" href="#place-kilimanjaro" data-track="hero_book_kilimanjaro">Book Kilimanjaro Climb</a>
+              <a class="hero__btn hero__btn--glass" href="#traveller-destinations" data-track="hero_explore_safaris">Explore Tanzania Safaris</a>
             </div>
           </div>
         </div>
