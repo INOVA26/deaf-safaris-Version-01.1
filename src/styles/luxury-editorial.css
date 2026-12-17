@@ -20,9 +20,9 @@
   --lux-gold: #b89158;
   --lux-gold-light: #e4be84;
   --lux-border: #e7e1d7;
-  --lux-font-script: 'Brittany Signature Script', 'Sacramento', cursive;
-  --lux-font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --lux-font-sans: 'Poppins', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --lux-font-script: 'Allura', 'Sacramento', cursive;
+  --lux-font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --lux-font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --lux-max: 76rem;
   --lux-space: clamp(4.25rem, 7.5vw, 6.5rem);
   --lux-radius: 0.625rem;
