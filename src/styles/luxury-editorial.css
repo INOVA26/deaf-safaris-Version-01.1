@@ -49,30 +49,55 @@
 }
 
 .site-header__inner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 1rem !important;
   min-height: 3.75rem !important;
   height: 3.75rem !important;
   max-width: var(--lux-max);
   margin-inline: auto;
   padding-block: 0 !important;
-  padding-inline: clamp(1rem, 3vw, 2.5rem) !important;
+  padding-inline: clamp(1rem, 2.5vw, 2rem) !important;
   border-radius: 0 !important;
+}
+
+.site-header .brand,
+.site-header__actions {
+  flex: 0 0 auto !important;
+}
+
+@media (min-width: 68rem) {
+  .site-header .site-navigation {
+    position: static !important;
+    transform: none !important;
+    inset: auto !important;
+    flex: 1 1 auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    width: auto !important;
+  }
 }
 
 .site-header .brand__mark,
 .site-header .brand img {
-  height: 2.15rem !important;
+  height: 2.05rem !important;
   width: auto !important;
 }
 
 .site-header .site-nav {
-  gap: clamp(1rem, 1.8vw, 1.65rem) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: clamp(0.65rem, 1.2vw, 1.35rem) !important;
 }
 
 .site-header .site-nav a:not(.button) {
   font-family: var(--lux-font-sans) !important;
-  font-size: 0.82rem !important;
+  font-size: clamp(0.75rem, 0.88vw, 0.82rem) !important;
   font-weight: 500 !important;
-  letter-spacing: 0.015em !important;
+  letter-spacing: 0.01em !important;
+  white-space: nowrap !important;
   color: var(--lux-ink) !important;
   padding-block: 0.35rem !important;
 }
@@ -83,17 +108,18 @@
 }
 
 .site-header .site-header__book {
-  min-height: 2.25rem !important;
-  height: 2.25rem !important;
-  padding: 0 1.25rem !important;
+  min-height: 2.2rem !important;
+  height: 2.2rem !important;
+  padding: 0 1.1rem !important;
   border-radius: 0 !important;
   background: var(--lux-brown) !important;
   border: 1px solid var(--lux-brown) !important;
   color: #ffffff !important;
   font-family: var(--lux-font-sans) !important;
-  font-size: 0.78rem !important;
+  font-size: 0.76rem !important;
   font-weight: 500 !important;
   letter-spacing: 0.05em !important;
+  white-space: nowrap !important;
   text-transform: uppercase;
 }
 
