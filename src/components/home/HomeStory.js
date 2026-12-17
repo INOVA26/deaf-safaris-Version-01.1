@@ -1,5 +1,3 @@
-import uhuruSummitPhoto from '../../assets/images/hero/hero-uhuru-summit.jpg';
-
 const pillars = [
   {
     num: '01',
@@ -25,59 +23,18 @@ const pillars = [
 
 export function About() {
   return `
-    <section class="lux-section" id="our-story" aria-labelledby="about-heading">
-      <div class="lux-container lux-story__grid">
-        <div class="lux-story__copy">
-          <p class="lux-script">Our Story</p>
-          <h2 id="about-heading" class="lux-title">
-            Bespoke Deaf-Led Kilimanjaro Climbs &amp; Tanzania Safaris
-          </h2>
-          <p class="lux-lead">
-            Founded in Kaloleni, Arusha by CEO <strong>Ernest Josephat</strong> and our Deaf-led
-            Tanzanian team, <strong>Deaf Safaris</strong> was built on a simple conviction:
-            every Deaf and Hard-of-Hearing traveller deserves to stand on Africa’s highest summit
-            and explore the Serengeti with zero communication barriers.
-          </p>
-          <p>
-            From your first WhatsApp message to your final summit celebration, we plan and lead
-            every expedition ourselves — combining deep Kilimanjaro mountain expertise with
-            natural sign-language storytelling across Tanzania.
-          </p>
-
-          <div class="lux-story__meta">
-            <div>
-              <strong>5,895 m</strong>
-              <span>Uhuru Peak Specialists</span>
-            </div>
-            <div>
-              <strong>4+ Languages</strong>
-              <span>ASL · BSL · TSL · IS</span>
-            </div>
-            <div>
-              <strong>Arusha, TZ</strong>
-              <span>100% Local Outfitter</span>
-            </div>
-          </div>
-
-          <div class="lux-story__actions">
-            <a class="lux-btn" href="#place-kilimanjaro">Explore Kilimanjaro Routes</a>
-            <a class="lux-text-link" href="#about">Read Our Full Story</a>
-          </div>
-        </div>
-
-        <figure class="lux-story__media">
-          <img
-            src="${uhuruSummitPhoto}"
-            alt="The Deaf Safaris team celebrating at the Mount Kilimanjaro Uhuru Peak summit sign holding the Deaf Safaris banner."
-            width="975"
-            height="1280"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption class="lux-story__caption">
-            Deaf Safaris climbers celebrating at Uhuru Peak — 5,895 m, Mount Kilimanjaro.
-          </figcaption>
-        </figure>
+    <section class="lux-section lux-story-minimal" id="our-story" aria-labelledby="about-heading">
+      <div class="lux-container lux-story-minimal__inner">
+        <p class="lux-story-minimal__script">Our Story</p>
+        <h2 id="about-heading" class="lux-story-minimal__title">
+          Deaf-Led Safaris &amp; Kilimanjaro Climbs
+        </h2>
+        <p class="lux-story-minimal__copy">
+          Founded in Arusha by CEO Ernest Josephat and our Deaf-led Tanzanian team, Deaf Safaris
+          brings you face-to-face with Africa’s wildlife, mountains, and cultures — with zero
+          communication barriers. Every briefing, game drive, and summit moment is guided directly
+          in ASL, BSL, TSL, or International Sign.
+        </p>
       </div>
     </section>
   `;

@@ -300,8 +300,47 @@
 }
 
 /* ============================================================================
-   1. OUR STORY (#our-story) — Amani Afrika Asymmetric Editorial Split
+   1. OUR STORY (#our-story) — Clean Centered Minimalist Editorial Band
    ============================================================================ */
+
+.lux-story-minimal {
+  background: var(--lux-white);
+  padding-block: clamp(4.5rem, 8.5vw, 7rem);
+}
+
+.lux-story-minimal__inner {
+  max-width: 47rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.lux-story-minimal__script {
+  margin: 0 0 0.75rem;
+  font-family: var(--lux-font-script);
+  font-size: clamp(1.9rem, 2.8vw, 2.55rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--lux-ink);
+}
+
+.lux-story-minimal__title {
+  margin: 0 0 1.25rem;
+  font-family: var(--lux-font-serif);
+  font-size: clamp(1.35rem, 2.15vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.025em;
+  color: #2b2622;
+}
+
+.lux-story-minimal__copy {
+  margin: 0;
+  font-family: var(--lux-font-sans);
+  font-size: clamp(0.88rem, 1.05vw, 0.96rem);
+  font-weight: 400;
+  line-height: 1.75;
+  color: #3d3731;
+}
 
 .lux-story__grid {
   display: grid;
