@@ -1,11 +1,9 @@
 import { createMobileMenu } from '../../utils/mobileMenu.js';
 import { Brand } from './Brand.js';
-import { UtilityBar, initUtilityBar } from './UtilityBar.js';
 
 export function Header() {
   return `
     <header class="site-header">
-      ${UtilityBar()}
       <div class="site-header__inner">
         ${Brand()}
         <button class="menu-toggle button button--quiet" type="button" aria-expanded="false" aria-controls="primary-navigation" hidden>
@@ -40,9 +38,6 @@ export function initHeader() {
   const label = toggle.querySelector('.menu-toggle__label');
   const links = [...navigation.querySelectorAll('a:not(.button)')];
   const desktopAction = header.querySelector('.site-header__desktop-action');
-  const utilityBar = header.querySelector('.utility-bar');
-  const utilityPopovers = [...utilityBar.querySelectorAll('[popover]')];
-  const disposeUtilityBar = initUtilityBar(utilityBar);
   const desktop = window.matchMedia('(min-width: 68rem)');
   const menu = createMobileMenu(navigation);
   const events = new AbortController();
@@ -122,15 +117,6 @@ export function initHeader() {
   const syncScroll = () => {
     const scrolled = window.scrollY > 32;
     header.classList.toggle('is-scrolled', scrolled);
-    if (scrolled && !utilityBar.hidden) {
-      utilityPopovers.forEach((popover) => {
-        if (popover.matches(':popover-open')) popover.hidePopover();
-      });
-      if (utilityBar.contains(document.activeElement)) {
-        header.querySelector('.brand').focus({ preventScroll: true });
-      }
-    }
-    utilityBar.hidden = scrolled;
   };
   listen(window, 'scroll', syncScroll, { passive: true });
   syncScroll();
@@ -139,6 +125,5 @@ export function initHeader() {
   return () => {
     menu.dispose();
     events.abort();
-    disposeUtilityBar();
   };
 }
