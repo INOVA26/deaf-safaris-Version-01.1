@@ -1,7 +1,7 @@
 import safariKilimanjaroPhoto from '../../assets/images/hero-tanzania-safari.jpg';
-import heroRealSafariSigning from '../../assets/images/hero/hero-real-safari-signing.jpg';
+import heroKiliSunrise from '../../assets/images/hero/hero-kili-sunrise.jpg';
 import heroRealKiliTeam from '../../assets/images/hero/hero-real-kili-team.jpg';
-import heroRealKiliCamp from '../../assets/images/hero/hero-real-kili-camp.jpg';
+import heroRealSafariSigning from '../../assets/images/hero/hero-real-safari-signing.jpg';
 
 function field(name, label, options, placeholder = '') {
   const translationKey = {
@@ -21,9 +21,9 @@ export function Hero() {
     <section id="home" class="hero is-entered" aria-labelledby="hero-heading" data-backdrop-motion="paused" data-hero-slideshow="true">
       <div class="hero__stage">
         <div class="hero__backdrop">
-          <img class="hero__background is-active" data-hero-photo src="${heroRealSafariSigning}" alt="A Deaf Safaris guide and travellers sharing stories in sign language over coffee overlooking the Tanzanian savannah." width="1280" height="719" fetchpriority="high" />
-          <img class="hero__background hero__background--mountain" data-hero-photo src="${heroRealKiliTeam}" alt="Deaf Safaris climbers celebrating on Mount Kilimanjaro holding the Deaf Safaris Tanzania banner." width="1280" height="960" aria-hidden="true" loading="lazy" decoding="async" />
-          <img class="hero__background hero__background--summit" data-hero-photo src="${heroRealKiliCamp}" alt="Snow-capped Mount Kilimanjaro towering above a high-altitude expedition tent on the Lemosho route." width="1536" height="1552" aria-hidden="true" loading="lazy" decoding="async" />
+          <img class="hero__background is-active" data-hero-photo src="${heroKiliSunrise}" alt="Climbers ascending snow-capped Mount Kilimanjaro under a golden-hour coral sunrise." width="638" height="441" fetchpriority="high" />
+          <img class="hero__background hero__background--mountain" data-hero-photo src="${heroRealKiliTeam}" alt="Deaf Safaris climbers celebrating above the clouds on Mount Kilimanjaro holding the Deaf Safaris Tanzania banner." width="1024" height="768" aria-hidden="true" loading="lazy" decoding="async" />
+          <img class="hero__background hero__background--safari" data-hero-photo src="${heroRealSafariSigning}" alt="A Deaf Safaris guide and travellers sharing stories in sign language over coffee overlooking the Tanzanian savannah." width="1280" height="719" aria-hidden="true" loading="lazy" decoding="async" />
         </div>
         <div class="hero__shade" aria-hidden="true"></div>
         <div class="hero__grain" aria-hidden="true"></div>
@@ -32,7 +32,17 @@ export function Hero() {
             <p class="hero__script-kicker">Tanzania Beyond Words</p>
             <h1 id="hero-heading" class="hero__slide-text"><span data-hero-copy="0" class="is-active">DEAF SAFARIS<br />TANZANIA</span><span data-hero-copy="1" aria-hidden="true">DEAF SAFARIS<br />TANZANIA</span><span data-hero-copy="2" aria-hidden="true">DEAF SAFARIS<br />TANZANIA</span></h1>
             <p class="hero__subtitle hero__slide-text sr-only"><span data-hero-copy="0" class="is-active">Wildlife, Culture &amp; Mountain Adventure</span><span data-hero-copy="1" aria-hidden="true">Above the Clouds, Beyond Limits</span><span data-hero-copy="2" aria-hidden="true">Azure Plains and Golden Horizons</span></p>
-            <p class="hero__description hero__slide-text"><span data-hero-copy="0" class="is-active">A Deaf-led Tanzania outfitter crafting <strong>barrier-free wildlife safaris &amp; Kilimanjaro climbs</strong> — signing guides, tailor-made routes, and deeply visual journeys built to carry you safely to the roof of Africa.</span><span data-hero-copy="1" aria-hidden="true">Climb Africa’s highest peak with <strong>sign-language guided support at every step</strong> — WFR-trained local teams, steady acclimatization, and visual briefings built to guide you safely above the clouds.</span><span data-hero-copy="2" aria-hidden="true">Experience <strong>wide-open Tanzanian savannahs through visual storytelling</strong> — expert Deaf and signing guides sharing wildlife tracking, culture, and unforgettable moments across Tanzania.</span></p>
+            <p class="hero__description hero__slide-text"><span data-hero-copy="0" class="is-active">Deaf-led <strong>Mount Kilimanjaro climbs &amp; private Tanzania safaris</strong> — guided directly in ASL, BSL, TSL, and International Sign from Arusha to Uhuru Peak.</span><span data-hero-copy="1" aria-hidden="true">Climb Africa’s highest summit with <strong>WFR-certified signing guides &amp; oxygen on every trek</strong> — Lemosho, Machame, Marangu, Rongai, and Shira routes built at your pace.</span><span data-hero-copy="2" aria-hidden="true">Explore <strong>Serengeti, Ngorongoro, Tarangire &amp; Manyara</strong> through rich visual storytelling with our local Tanzanian Deaf-led safari team.</span></p>
+            <div class="hero__actions">
+              <a class="hero__btn hero__btn--primary" href="#place-kilimanjaro" data-track="hero_book_kilimanjaro">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 19 6.5-12 4.5 7 2.5-3.5L21 19H3Z"/></svg>
+                <span>Book Kilimanjaro Climb</span>
+              </a>
+              <a class="hero__btn hero__btn--glass" href="#traveller-destinations" data-track="hero_explore_safaris">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/></svg>
+                <span>Explore Tanzania Safaris</span>
+              </a>
+            </div>
           </div>
         </div>
         <div class="hero__rail" aria-label="Hero slides">

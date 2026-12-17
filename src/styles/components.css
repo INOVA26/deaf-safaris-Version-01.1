@@ -17242,14 +17242,14 @@ body.photo-viewer-open {
   will-change: transform;
 }
 
-/* Silky cinematic cross-dissolve + gentle Ken Burns settle (no jarring sideways swipe) */
+/* Silky cinematic cross-dissolve + gentle Ken Burns drift */
 #home.hero[data-hero-slideshow] .hero__background {
   object-position: center 42%;
   opacity: 0;
-  transform: scale(1.05);
+  transform: scale(1.07);
   transition:
-    opacity 1100ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 6500ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 1200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 8200ms cubic-bezier(0.16, 1, 0.3, 1);
   animation: none !important;
 }
 
@@ -17266,24 +17266,35 @@ body.photo-viewer-open {
   animation: none !important;
 }
 
-#home.hero .hero__background--mountain {
-  object-position: center 38%;
+#home.hero .hero__background:first-child {
+  object-position: center 44%;
 }
 
-#home.hero .hero__background--summit {
-  object-position: center 52%;
+#home.hero .hero__background--mountain {
+  object-position: center 36%;
+}
+
+#home.hero .hero__background--safari {
+  object-position: center 40%;
 }
 
 #home.hero .hero__shade {
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: linear-gradient(
-    180deg,
-    rgb(12 10 8 / 36%) 0%,
-    rgb(12 10 8 / 28%) 48%,
-    rgb(12 10 8 / 46%) 100%
-  ) !important;
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      rgb(12 9 7 / 22%) 0%,
+      rgb(12 9 7 / 44%) 68%,
+      rgb(10 8 6 / 68%) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgb(12 10 8 / 34%) 0%,
+      rgb(12 10 8 / 24%) 45%,
+      rgb(10 8 6 / 58%) 100%
+    ) !important;
 }
 
 /* Static, velvety fine 35mm film-grain texture (no jitter or playing animation) */
@@ -17385,6 +17396,77 @@ body.photo-viewer-open {
 
 #home.hero.is-entered .hero__description {
   animation: heroTextReveal 950ms cubic-bezier(0.22, 1, 0.36, 1) 360ms forwards;
+}
+
+/* Dual flagship Hero CTAs: Kilimanjaro Climb & Tanzania Safaris */
+#home.hero .hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 0.85rem;
+  opacity: 0;
+}
+
+#home.hero.is-entered .hero__actions {
+  animation: heroTextReveal 950ms cubic-bezier(0.22, 1, 0.36, 1) 500ms forwards;
+}
+
+#home.hero .hero__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.85rem;
+  padding: 0.68rem 1.6rem;
+  border-radius: 100px;
+  font-family: 'Poppins', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: #ffffff;
+  overflow: hidden;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease,
+    background-color 240ms ease,
+    border-color 240ms ease;
+}
+
+#home.hero .hero__btn--primary {
+  background: linear-gradient(135deg, #7d4d30 0%, #59341d 100%);
+  border: 1px solid rgb(228 190 132 / 46%);
+  box-shadow: 0 10px 26px rgb(15 10 6 / 38%);
+}
+
+#home.hero .hero__btn--primary:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #8c5737 0%, #653b21 100%);
+  border-color: rgb(228 190 132 / 75%);
+  box-shadow: 0 14px 32px rgb(108 66 41 / 46%);
+}
+
+#home.hero .hero__btn--glass {
+  background: rgb(18 14 11 / 42%);
+  border: 1px solid rgb(255 255 255 / 40%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 26px rgb(0 0 0 / 26%);
+}
+
+#home.hero .hero__btn--glass:hover {
+  transform: translateY(-2px);
+  background: rgb(255 255 255 / 16%);
+  border-color: rgb(228 190 132 / 75%);
+  box-shadow: 0 14px 30px rgb(0 0 0 / 34%);
+}
+
+#home.hero .hero__btn svg {
+  flex-shrink: 0;
+  opacity: 0.92;
 }
 
 /* Keep headline rock-solid across slide changes; crisp fast fade for description copy */
@@ -17495,7 +17577,8 @@ body.photo-viewer-open {
 
   #home.hero .hero__script-kicker,
   #home.hero #hero-heading,
-  #home.hero .hero__description {
+  #home.hero .hero__description,
+  #home.hero .hero__actions {
     opacity: 1 !important;
     animation: none !important;
     filter: none !important;
