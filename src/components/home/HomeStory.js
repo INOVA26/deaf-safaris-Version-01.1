@@ -26,8 +26,9 @@ export function About() {
     <section class="lux-section lux-story-minimal" id="our-story" aria-labelledby="about-heading">
       <div class="lux-container lux-story-minimal__inner">
         <p class="lux-story-minimal__script">Our Story</p>
+        <p class="lux-story-minimal__sub">Deaf-Led Safaris &amp; Kilimanjaro Climbs</p>
         <h2 id="about-heading" class="lux-story-minimal__title">
-          Deaf-Led Safaris &amp; Kilimanjaro Climbs
+          Trusted Local Tour Operator in Tanzania
         </h2>
         <p class="lux-story-minimal__copy">
           Founded in Arusha by CEO Ernest Josephat and our Deaf-led Tanzanian team, Deaf Safaris
