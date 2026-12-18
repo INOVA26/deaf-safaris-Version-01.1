@@ -17,6 +17,7 @@ import {
   initCulturalHeritage,
 } from './components/home/CulturalHeritage.js';
 import { AdditionalServices } from './components/home/AdditionalServices.js';
+import { Testimonials, initTestimonials } from './components/home/Testimonials.js';
 import {
   KilimanjaroFeatures,
   initKilimanjaroFeatures,
@@ -83,6 +84,7 @@ app.innerHTML = `
       ${WhatWeOfferDestinations()}
       ${CulturalHeritage()}
       ${AdditionalServices()}
+      ${Testimonials()}
       ${SafariPlanner()}
       ${JourneyCta()}
       ${BookingRequest()}
@@ -124,6 +126,7 @@ const disposePhotoGallery = initPhotoGallery();
 const disposeReviews = initReviews();
 const disposePopularPackages = initPopularPackages();
 initCulturalHeritage();
+initTestimonials();
 const disposeWhatWeOfferDestinations = initWhatWeOfferDestinations();
 const disposeKilimanjaroFeatures = initKilimanjaroFeatures();
 const disposeTravelInsights = initTravelInsights();
