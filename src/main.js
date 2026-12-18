@@ -16,6 +16,7 @@ import {
   CulturalHeritage,
   initCulturalHeritage,
 } from './components/home/CulturalHeritage.js';
+import { AdditionalServices } from './components/home/AdditionalServices.js';
 import {
   KilimanjaroFeatures,
   initKilimanjaroFeatures,
@@ -81,6 +82,7 @@ app.innerHTML = `
       ${PopularPackages()}
       ${WhatWeOfferDestinations()}
       ${CulturalHeritage()}
+      ${AdditionalServices()}
       ${SafariPlanner()}
       ${JourneyCta()}
       ${BookingRequest()}
