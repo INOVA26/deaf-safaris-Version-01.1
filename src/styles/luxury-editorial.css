@@ -2536,3 +2536,345 @@ body.about-page-view #page-banner {
     display: none !important;
   }
 }
+
+/* ============================================================================
+   13. MODERN EDITORIAL DAY TRIPS CARDS & FULL-DETAIL MODAL
+   ============================================================================ */
+
+.fig-daytrips__head {
+  text-align: center !important;
+  margin: 0 auto clamp(2.25rem, 4.5vw, 3.25rem) !important;
+}
+
+.lux-dt-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--lux-white);
+  border: 1px solid #e7e2d9;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease,
+    border-color 260ms ease;
+}
+
+.lux-dt-card:hover {
+  transform: translateY(-4px);
+  border-color: #d6c5ae;
+  box-shadow: 0 20px 42px rgb(24 20 16 / 9%);
+}
+
+.lux-dt-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #1a1714;
+}
+
+.lux-dt-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lux-dt-card:hover .lux-dt-card__media img {
+  transform: scale(1.05);
+}
+
+.lux-dt-card__pill {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 100px;
+  background: rgb(22 19 16 / 74%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgb(255 255 255 / 16%);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.lux-dt-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.35rem 1.4rem 1.35rem;
+}
+
+.lux-dt-card__tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lux-brown);
+  margin-bottom: 0.35rem;
+}
+
+.lux-dt-card__body h3 {
+  margin: 0 0 0.55rem;
+  font-family: var(--lux-font-serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.28;
+  color: var(--lux-ink);
+}
+
+.lux-dt-card__body p {
+  margin: 0 0 1.25rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.84rem;
+  font-weight: 300;
+  line-height: 1.68;
+  color: var(--lux-muted);
+}
+
+.lux-dt-card__foot {
+  margin-top: auto;
+  padding-top: 0.95rem;
+  border-top: 1px solid #efeae1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.lux-dt-card__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--lux-brown);
+  font-family: var(--lux-font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: gap 200ms ease, color 200ms ease;
+}
+
+.lux-dt-card__btn .material-symbols-rounded {
+  font-size: 1.05rem;
+}
+
+.lux-dt-card__btn:hover {
+  gap: 0.65rem;
+  color: var(--lux-brown-dark);
+}
+
+/* Full-Detail Day Trip Modal */
+.lux-dt-modal[hidden] {
+  display: none !important;
+}
+
+.lux-dt-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vw, 2rem);
+}
+
+.lux-dt-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(14 11 9 / 72%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.lux-dt-modal__sheet {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 54rem);
+  max-height: min(90vh, 52rem);
+  overflow-y: auto;
+  background: var(--lux-ivory);
+  border-radius: 0.9rem;
+  box-shadow: 0 32px 80px rgb(0 0 0 / 42%);
+  animation: luxModalIn 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes luxModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.lux-dt-modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 5;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 26%);
+  background: rgb(22 19 16 / 74%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.lux-dt-modal__close:hover {
+  background: var(--lux-brown);
+}
+
+.lux-dt-modal__hero {
+  position: relative;
+  height: clamp(14rem, 30vh, 20rem);
+  overflow: hidden;
+  background: #161310;
+}
+
+.lux-dt-modal__hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lux-dt-modal__hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(12 10 8 / 12%) 0%, rgb(12 10 8 / 82%) 100%);
+}
+
+.lux-dt-modal__hero-text {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  color: #ffffff;
+}
+
+.lux-dt-modal__tag {
+  display: inline-block;
+  margin-bottom: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lux-gold-light);
+}
+
+.lux-dt-modal__hero-text h2 {
+  margin: 0;
+  font-family: var(--lux-font-serif);
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.lux-dt-modal__body {
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+}
+
+.lux-dt-modal__desc {
+  margin: 0 0 1.75rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.94rem;
+  font-weight: 300;
+  line-height: 1.82;
+  color: var(--lux-ink);
+}
+
+.lux-dt-modal__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.lux-dt-modal__box {
+  background: var(--lux-white);
+  border: 1px solid #e7e2d9;
+  border-radius: 0.65rem;
+  padding: 1.25rem 1.35rem;
+}
+
+.lux-dt-modal__box h3 {
+  margin: 0 0 0.85rem;
+  font-family: var(--lux-font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--lux-ink);
+}
+
+.lux-dt-modal__list,
+.lux-dt-modal__timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.lux-dt-modal__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--lux-muted);
+}
+
+.lux-dt-modal__list .material-symbols-rounded {
+  font-size: 1.05rem;
+  color: var(--lux-brown);
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
+
+.lux-dt-modal__timeline li {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  gap: 0.65rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--lux-muted);
+}
+
+.lux-dt-modal__timeline strong {
+  font-weight: 600;
+  color: var(--lux-brown);
+}
+
+.lux-dt-modal__inclusions {
+  padding: 0.95rem 1.2rem;
+  border-radius: 0.55rem;
+  background: #f4efe6;
+  border: 1px solid #e4d9c8;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--lux-ink);
+  margin-bottom: 1.5rem;
+}
+
+.lux-dt-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+@media (max-width: 48rem) {
+  .lux-dt-modal__cols {
+    grid-template-columns: 1fr;
+  }
+}

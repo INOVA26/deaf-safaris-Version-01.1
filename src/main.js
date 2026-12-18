@@ -12,7 +12,10 @@ import {
   PopularPackages,
   initPopularPackages,
 } from './components/home/PopularPackages.js';
-import { CulturalHeritage } from './components/home/CulturalHeritage.js';
+import {
+  CulturalHeritage,
+  initCulturalHeritage,
+} from './components/home/CulturalHeritage.js';
 import {
   KilimanjaroFeatures,
   initKilimanjaroFeatures,
@@ -111,6 +114,7 @@ const disposeDestinationPages = initDestinationPages();
 const disposePhotoGallery = initPhotoGallery();
 const disposeReviews = initReviews();
 const disposePopularPackages = initPopularPackages();
+initCulturalHeritage();
 const disposeWhatWeOfferDestinations = initWhatWeOfferDestinations();
 const disposeKilimanjaroFeatures = initKilimanjaroFeatures();
 const disposeTravelInsights = initTravelInsights();
