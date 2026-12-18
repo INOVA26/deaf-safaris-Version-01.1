@@ -111,6 +111,13 @@ const disposeScrollReveal = initScrollReveal();
 const disposeFooter = initFooter();
 const disposeChat = initChat();
 const disposeHeroBackdrop = initHeroBackdrop(document.querySelector('.hero'));
+const heroVideo = document.querySelector('#home .hero__video');
+if (heroVideo) {
+  heroVideo.muted = true;
+  heroVideo.defaultMuted = true;
+  heroVideo.playsInline = true;
+  heroVideo.play().catch(() => {});
+}
 const disposeAboutPage = initAboutPage();
 const disposeDestinationPages = initDestinationPages();
 const disposePhotoGallery = initPhotoGallery();

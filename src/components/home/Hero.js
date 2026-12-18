@@ -26,7 +26,7 @@ export function Hero() {
           <img class="hero__background is-active" data-hero-photo src="${heroKiliSunrise}" alt="Climbers ascending snow-capped Mount Kilimanjaro under a golden-hour coral sunrise." width="638" height="441" fetchpriority="high" />
           <img class="hero__background hero__background--mountain" data-hero-photo src="${heroRealKiliTeam}" alt="Deaf Safaris climbers celebrating above the clouds on Mount Kilimanjaro holding the Deaf Safaris Tanzania banner." width="1024" height="768" aria-hidden="true" loading="lazy" decoding="async" />
           <img class="hero__background hero__background--safari" data-hero-photo src="${heroRealSafariSigning}" alt="A Deaf Safaris guide and travellers sharing stories in sign language over coffee overlooking the Tanzanian savannah." width="1280" height="719" aria-hidden="true" loading="lazy" decoding="async" />
-          <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="${heroKiliSunrise}" aria-hidden="true">
+          <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="${heroKiliSunrise}" aria-hidden="true">
             <source src="${heroReelSrc}" type="video/mp4" />
           </video>
         </div>

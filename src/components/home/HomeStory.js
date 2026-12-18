@@ -1,26 +1,31 @@
 import storyPillarsPhoto from '../../assets/images/figma/story-pillars-photo.png';
 import hakunaMatataEmblem from '../../assets/images/figma/hakuna-matata-emblem.png';
 
-const whyItems = [
+const safariReasons = [
   {
-    title: 'Expert Signing Guides',
-    copy: 'Deaf-led Tanzanian guides fluent in ASL, BSL, TSL, and International Sign for zero communication barriers.',
-    icon: 'sign_language',
+    title: 'Experience',
+    copy: 'Go beyond the main streets to experience Tanzania’s wildlife, mountains, and living cultures directly in ASL, BSL, TSL, or International Sign.',
+    svg: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8l24 32M36 8L12 40"/><ellipse cx="24" cy="24" rx="8.5" ry="13" fill="#141210"/><path d="M24 11v26M16 20h16M16 28h16M19 15l10 18M29 15L19 33"/></svg>`,
   },
   {
-    title: 'Hand-Picked Lodges & Camps',
-    copy: 'Carefully vetted safari lodges, tented camps, and Arusha hotels chosen for comfort, warmth, and visual care.',
-    icon: 'camping',
+    title: 'Escape',
+    copy: 'Leave the bustle of big cities behind and step closer to untouched savannahs, volcanic craters, and alpine trails.',
+    svg: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 41c1.5-5 1.8-12 1-19m8 19c-1.5-5-1.8-12-1-19"/><path d="M14 41h20"/><path d="M20 22c-5-1-8-4-7-8 1-3 4-4 7-4 1-3 7-3 8 0 3 0 6 1 7 4 1 4-2 7-7 8"/><path d="M24 16v8m-3-5l3 3 3-3"/></svg>`,
   },
   {
-    title: 'Tailor-Made Safaris',
-    copy: 'Private itineraries crafted for families, honeymooners, solo travellers, and groups at your own pace.',
-    icon: 'explore',
+    title: 'See',
+    copy: 'Witness the Big Five, elephant herds, and Great Migration up close through unhurried, deeply visual storytelling.',
+    svg: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14c-3-2-6 1-5 5-3 3-2 9 1 12 1 5 6 9 14 9s13-4 14-9c3-3 4-9 1-12 1-4-2-7-5-5-3-4-17-4-20 0z"/><path d="M18 22h2m8 0h2"/><path d="M21 28l3 2 3-2m-3 2v4m-4-1c2 2 6 2 8 0"/></svg>`,
   },
   {
-    title: 'Affordable Quality',
-    copy: 'Transparent local Arusha pricing with WFR mountain safety, bottled oxygen, and uncompromising service.',
-    icon: 'workspace_premium',
+    title: 'Stay',
+    copy: 'Rest in hand-picked safari lodges, luxury tented camps, and Arusha hotels chosen for warmth, comfort, and attentive care.',
+    svg: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 39l10-25 10 25"/><path d="M8 39h32"/><path d="M19 39l5-12 5 12"/><path d="M24 14V9m-3 2h6"/></svg>`,
+  },
+  {
+    title: 'Travel',
+    copy: 'Explore with our own Deaf-led Tanzanian guides, private 4×4 Land Cruisers, and WFR-certified Kilimanjaro specialists.',
+    svg: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9h10l6 6 5 3-3 7-4 4-3 10-5 2-4-8-2-6-6-2-2-6 4-7 4-3z"/><path d="M35 31c1 2 1 5-1 6"/></svg>`,
   },
 ];
 
@@ -100,23 +105,21 @@ export function About() {
 
 export function WhyDeafSafaris() {
   return `
-    <section class="lux-section fig-why" id="why-deaf-safaris" aria-labelledby="why-deaf-safaris-heading">
+    <section class="lux-reasons" id="why-deaf-safaris" aria-labelledby="why-deaf-safaris-heading">
       <div class="lux-container">
-        <header class="fig-why__head">
-          <p class="fig-why__eyebrow">Why Choose Us</p>
-          <h2 id="why-deaf-safaris-heading" class="lux-title">
-            The Deaf Safaris Difference
-          </h2>
+        <header class="lux-reasons__head">
+          <h2 id="why-deaf-safaris-heading">Reasons to Go on Safari</h2>
+          <div class="lux-reasons__dots" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
         </header>
 
-        <ul class="fig-why__grid" role="list">
-          ${whyItems
+        <ul class="lux-reasons__grid" role="list">
+          ${safariReasons
             .map(
               (item) => `
-            <li class="fig-why__item">
-              <span class="fig-why__icon" aria-hidden="true">
-                <span class="material-symbols-rounded">${item.icon}</span>
-              </span>
+            <li class="lux-reasons__card">
+              <span class="lux-reasons__icon" aria-hidden="true">${item.svg}</span>
               <h3>${item.title}</h3>
               <p>${item.copy}</p>
             </li>
