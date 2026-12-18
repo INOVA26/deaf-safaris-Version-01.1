@@ -2526,9 +2526,12 @@ body.about-page-view #page-banner {
   z-index: 4 !important;
 }
 
-#home.hero .hero__body,
-#home.hero .hero__rail {
+#home.hero .hero__body {
   z-index: 5 !important;
+}
+
+#home.hero .hero__rail {
+  display: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
