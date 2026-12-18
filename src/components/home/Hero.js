@@ -3,6 +3,8 @@ import heroKiliSunrise from '../../assets/images/hero/hero-kili-sunrise.jpg';
 import heroRealKiliTeam from '../../assets/images/hero/hero-real-kili-team.jpg';
 import heroRealSafariSigning from '../../assets/images/hero/hero-real-safari-signing.jpg';
 
+const heroReelSrc = `${import.meta.env?.BASE_URL || '/'}videos/hero-reel.mp4`;
+
 function field(name, label, options, placeholder = '') {
   const translationKey = {
     destination: 'planner.destination',
@@ -24,6 +26,9 @@ export function Hero() {
           <img class="hero__background is-active" data-hero-photo src="${heroKiliSunrise}" alt="Climbers ascending snow-capped Mount Kilimanjaro under a golden-hour coral sunrise." width="638" height="441" fetchpriority="high" />
           <img class="hero__background hero__background--mountain" data-hero-photo src="${heroRealKiliTeam}" alt="Deaf Safaris climbers celebrating above the clouds on Mount Kilimanjaro holding the Deaf Safaris Tanzania banner." width="1024" height="768" aria-hidden="true" loading="lazy" decoding="async" />
           <img class="hero__background hero__background--safari" data-hero-photo src="${heroRealSafariSigning}" alt="A Deaf Safaris guide and travellers sharing stories in sign language over coffee overlooking the Tanzanian savannah." width="1280" height="719" aria-hidden="true" loading="lazy" decoding="async" />
+          <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="${heroKiliSunrise}" aria-hidden="true">
+            <source src="${heroReelSrc}" type="video/mp4" />
+          </video>
         </div>
         <div class="hero__shade" aria-hidden="true"></div>
         <div class="hero__grain" aria-hidden="true"></div>
