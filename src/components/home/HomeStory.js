@@ -1,5 +1,6 @@
 import storyPillarsPhoto from '../../assets/images/figma/story-pillars-photo.png';
 import hakunaMatataEmblem from '../../assets/images/figma/hakuna-matata-emblem.png';
+import zebraCutout from '../../assets/images/zebra-cutout.jpg';
 
 const safariReasons = [
   {
@@ -98,6 +99,35 @@ export function About() {
           loading="lazy"
           decoding="async"
         />
+      </div>
+    </section>
+
+    <section class="lux-zebra-band" aria-labelledby="visual-safaris-heading">
+      <div class="lux-zebra-band__grid">
+        <div class="lux-zebra-band__copy">
+          <h2 id="visual-safaris-heading">Visual, Barrier-Free Safaris</h2>
+          <div class="lux-zebra-band__dots" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <p>
+            Every journey with Deaf Safaris is crafted from the ground up for Deaf, Hard-of-Hearing,
+            and visual travellers. From your first message in Arusha to tracking wildlife across the
+            Serengeti and standing on Uhuru Peak, your private 4×4 Land Cruiser and mountain team
+            communicate directly in ASL, BSL, TSL, or International Sign — personal, unhurried, and
+            completely free of barriers.
+          </p>
+          <a class="lux-btn lux-zebra-band__cta" href="#about">Learn More</a>
+        </div>
+        <div class="lux-zebra-band__media">
+          <img
+            src="${zebraCutout}"
+            alt="High-contrast studio profile portrait of a Tanzanian Plains Zebra."
+            width="960"
+            height="720"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
       </div>
     </section>
   `;
