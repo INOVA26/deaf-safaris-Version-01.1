@@ -326,6 +326,142 @@
 }
 
 /* ============================================================================
+   0.5. MODERN HERO HIGHLIGHTS BAR (Directly below #home Hero)
+   ============================================================================ */
+
+.lux-highlights {
+  background: var(--lux-sand);
+  border-bottom: 1px solid var(--lux-border);
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.lux-highlights__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lux-highlights__item {
+  position: relative;
+  padding: 1.75rem 1.5rem;
+  border-right: 1px solid var(--lux-border);
+  transition: background-color 220ms ease;
+}
+
+.lux-highlights__item:first-child {
+  padding-left: 0;
+}
+
+.lux-highlights__item:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.lux-highlights__item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--lux-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lux-highlights__item:hover::before {
+  transform: scaleX(1);
+}
+
+.lux-highlights__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.lux-highlights__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--lux-white);
+  border: 1px solid var(--lux-border);
+  color: var(--lux-brown);
+}
+
+.lux-highlights__num {
+  font-family: var(--lux-font-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--lux-gold);
+}
+
+.lux-highlights__title {
+  margin: 0 0 0.35rem;
+  font-family: var(--lux-font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--lux-ink);
+}
+
+.lux-highlights__detail {
+  margin: 0;
+  font-family: var(--lux-font-sans);
+  font-size: 0.8rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--lux-muted);
+}
+
+@media (max-width: 64rem) {
+  .lux-highlights__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lux-highlights__item,
+  .lux-highlights__item:first-child,
+  .lux-highlights__item:last-child {
+    padding: 1.4rem 1.25rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--lux-border);
+  }
+
+  .lux-highlights__item:nth-child(odd) {
+    border-right: 1px solid var(--lux-border);
+  }
+
+  .lux-highlights__item:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 40rem) {
+  .lux-highlights__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lux-highlights__item:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .lux-highlights__item:nth-last-child(-n + 2) {
+    border-bottom: 1px solid var(--lux-border);
+  }
+
+  .lux-highlights__item:last-child {
+    border-bottom: 0;
+  }
+}
+
+/* ============================================================================
    1. OUR STORY (#our-story) — Clean Centered Minimalist Editorial Band
    ============================================================================ */
 
