@@ -1,5 +1,4 @@
 import storyPillarsPhoto from '../../assets/images/figma/story-pillars-photo.png';
-import storyPillarsMask from '../../assets/images/figma/story-pillars-mask.svg';
 import hakunaMatataEmblem from '../../assets/images/figma/hakuna-matata-emblem.png';
 
 const whyItems = [
@@ -46,15 +45,30 @@ export function About() {
 
     <section class="fig-story-split" aria-label="Who We Are">
       <div class="lux-container fig-story-split__grid">
-        <div class="fig-pillars-mask" style="--pillars-mask: url('${storyPillarsMask}')">
-          <img
-            src="${storyPillarsPhoto}"
-            alt="Deaf Safaris Land Cruiser spare wheel cover on the Tanzanian savannah."
-            width="530"
-            height="441"
-            loading="lazy"
-            decoding="async"
-          />
+        <div class="fig-pillars-mask">
+          <svg
+            class="fig-pillars-svg"
+            viewBox="0 0 530 442"
+            role="img"
+            aria-label="Deaf Safaris Land Cruiser spare wheel covers on the Tanzanian savannah."
+          >
+            <defs>
+              <clipPath id="story-pillars-clip">
+                <rect x="0" y="16.32" width="169.7" height="348.55" rx="14" />
+                <rect x="180.15" y="0" width="169.7" height="395.54" rx="14" />
+                <rect x="360.3" y="103.13" width="169.7" height="338.1" rx="14" />
+              </clipPath>
+            </defs>
+            <image
+              href="${storyPillarsPhoto}"
+              x="-24"
+              y="-36"
+              width="578"
+              height="510"
+              preserveAspectRatio="xMidYMax slice"
+              clip-path="url(#story-pillars-clip)"
+            />
+          </svg>
         </div>
         <div class="fig-story-split__copy">
           <p class="lux-story-minimal__script">Who We Are</p>
