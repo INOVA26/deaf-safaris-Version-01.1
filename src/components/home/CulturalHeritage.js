@@ -1,36 +1,85 @@
-import culturePhoto1 from '../../assets/images/destinations/culture-1.jpg';
-import culturePhoto2 from '../../assets/images/destinations/culture-2.jpg';
-import culturePhoto3 from '../../assets/images/destinations/culture-3.jpg';
-import marketPhoto from '../../assets/images/arusha-market.jpg';
+import arushaPhoto from '../../assets/images/destinations/arusha-1.jpg';
+import chemkaPhoto from '../../assets/images/destinations/chemka-1.jpg';
+import shangaPhoto from '../../assets/images/destinations/culture-1.jpg';
+import maasaiPhoto from '../../assets/images/destinations/culture-2.jpg';
+import tarangirePhoto from '../../assets/images/destinations/tarangire-1.jpg';
+import galleryPhoto from '../../assets/images/destinations/culture-3.jpg';
+import ernestPortrait from '../../assets/images/about-mountain-portrait.jpg';
+import mikePortrait from '../../assets/images/mike-profile.png';
+import kiliTeamPhoto from '../../assets/images/hero/hero-real-kili-team.jpg';
 
-const stops = [
+const dayTrips = [
   {
-    tag: '01 · Deaf Artisans',
+    tag: 'National Park',
+    title: 'Arusha National Park Safari',
+    copy: 'Forest giraffes, Momella Lakes, and guided walking safaris right near Arusha.',
+    image: arushaPhoto,
+    alt: 'Mount Meru and green savannah in Arusha National Park.',
+    href: '#place-arusha',
+  },
+  {
+    tag: 'Thermal Oasis',
+    title: 'Chemka Hot Springs Retreat',
+    copy: 'Swim in crystal-clear turquoise geothermal waters shaded by wild fig trees.',
+    image: chemkaPhoto,
+    alt: 'Turquoise geothermal pool at Chemka Hot Springs.',
+    href: '#place-chemka',
+  },
+  {
+    tag: 'Deaf Artisans',
     title: 'Shanga — Made by Deaf Hands',
-    copy: 'Visit the Arusha workshop where Deaf artisans craft jewellery and glassware from recycled materials. Watch, sign, and create together.',
-    image: culturePhoto1,
-    alt: 'Handmade beadwork and crafts created by local Tanzanian artisans.',
+    copy: 'Visit Arusha’s Deaf artisan workshop for glassblowing, beadwork, and signing together.',
+    image: shangaPhoto,
+    alt: 'Handmade beadwork and crafts by Tanzanian artisans.',
+    href: '#place-culture',
   },
   {
-    tag: '02 · Maasai Culture',
-    title: 'Dress in Maasai Shuka',
-    copy: 'Step into a welcoming Maasai boma near Arusha, wear traditional red shuka and beadwork, and capture unforgettable cultural portraits.',
-    image: culturePhoto2,
-    alt: 'Maasai cultural heritage and traditional dress in the Arusha region.',
+    tag: 'Living Culture',
+    title: 'Maasai Boma & Shuka Visit',
+    copy: 'Wear traditional red shuka, learn Maasai heritage, and capture unforgettable portraits.',
+    image: maasaiPhoto,
+    alt: 'Maasai cultural heritage and traditional shuka in Arusha.',
+    href: '#place-culture',
   },
   {
-    tag: '03 · Arusha Artists',
-    title: 'Studios & Galleries',
-    copy: 'Meet Tanzanian painters and Tingatinga artists in Arusha studios and experience East African visual art created live.',
-    image: culturePhoto3,
-    alt: 'Colourful Tanzanian paintings and art at an Arusha gallery.',
+    tag: 'Wildlife Day Trip',
+    title: 'Tarangire Elephants & Baobabs',
+    copy: 'Full-day game drive among ancient baobab trees and Tanzania’s largest elephant herds.',
+    image: tarangirePhoto,
+    alt: 'Wild elephants walking past baobab trees in Tarangire.',
+    href: '#place-tarangire',
   },
   {
-    tag: '04 · Vinyago & Tools',
-    title: 'Vinyago Carvings & Tools',
-    copy: 'Discover hand-carved wooden vinyago sculptures, spears, gourds, and everyday heritage tools that tell Tanzania’s story.',
-    image: marketPhoto,
-    alt: 'Hand-carved vinyago sculptures and traditional tools at an Arusha market.',
+    tag: 'Art & Craft',
+    title: 'Arusha Artists & Vinyago Tour',
+    copy: 'Explore Tingatinga painting studios, hand-carved vinyago sculptures, and local crafts.',
+    image: galleryPhoto,
+    alt: 'Colourful Tanzanian paintings and vinyago crafts in Arusha.',
+    href: '#place-culture',
+  },
+];
+
+const team = [
+  {
+    name: 'Ernest Josephat',
+    role: 'Founder & CEO · Arusha',
+    bio: 'Deaf-led pioneer crafting accessible Mount Kilimanjaro climbs and Tanzania safaris.',
+    image: ernestPortrait,
+    alt: 'Ernest Josephat smiling on snow near Kilimanjaro’s summit glaciers.',
+  },
+  {
+    name: 'Mike',
+    role: 'Senior Safari Guide',
+    bio: 'Veteran Northern Circuit wildlife tracker sharing visual briefings in sign language.',
+    image: mikePortrait,
+    alt: 'Portrait of Mike, Senior Safari Guide at Deaf Safaris Tanzania.',
+  },
+  {
+    name: 'Our Mountain Crew',
+    role: 'WFR Kilimanjaro Specialists',
+    bio: 'Certified Arusha guides, mountain cooks, and porters supporting every Uhuru Peak ascent.',
+    image: kiliTeamPhoto,
+    alt: 'Deaf Safaris mountain crew celebrating together on Mount Kilimanjaro.',
   },
 ];
 
@@ -38,43 +87,75 @@ export function CulturalHeritage() {
   return `
     <section
       id="cultural-heritage"
-      class="lux-section"
+      class="lux-section fig-daytrips"
       aria-labelledby="cultural-heritage-heading"
     >
       <div class="lux-container">
-        <header class="lux-head lux-head--split">
-          <div>
-            <p class="lux-script">Living Heritage · Arusha</p>
-            <h2 id="cultural-heritage-heading" class="lux-title">
-              Safari Meets Culture — Walk With the People of Tanzania
-            </h2>
-            <p class="lux-lead">
-              Pair your Kilimanjaro climb or wildlife safari with authentic cultural encounters —
-              every visit shared directly in your sign language.
-            </p>
-          </div>
-          <a class="lux-btn lux-btn--outline" href="#place-culture">Explore Cultural Tours</a>
+        <header class="fig-daytrips__head">
+          <p class="lux-script">Popular Tanzania Excursions</p>
+          <h2 id="cultural-heritage-heading" class="lux-title">Day Trips</h2>
         </header>
 
-        <div class="lux-culture__grid">
-          ${stops
+        <div class="fig-daytrips__grid">
+          ${dayTrips
             .map(
-              (stop) => `
-            <article class="lux-culture-card">
-              <div class="lux-culture-card__media">
+              (trip) => `
+            <a class="fig-daytrip-card" href="${trip.href}">
+              <img
+                src="${trip.image}"
+                alt="${trip.alt}"
+                width="540"
+                height="380"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="fig-daytrip-card__scrim" aria-hidden="true"></span>
+              <div class="fig-daytrip-card__body">
+                <span class="fig-daytrip-card__tag">${trip.tag}</span>
+                <h3>${trip.title}</h3>
+                <p>${trip.copy}</p>
+              </div>
+            </a>
+          `,
+            )
+            .join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="lux-section fig-team" aria-labelledby="home-team-heading">
+      <div class="lux-container">
+        <header class="lux-head">
+          <p class="lux-script">Meeting Our Team</p>
+          <h2 id="home-team-heading" class="lux-title">
+            Guided by Deaf &amp; Signing Local Experts
+          </h2>
+          <p class="lux-lead">
+            From your first conversation in Arusha to the summit of Uhuru Peak and the plains of
+            the Serengeti, every climb and safari is led directly by our own Tanzanian team in your
+            preferred sign language.
+          </p>
+        </header>
+
+        <div class="fig-team__grid">
+          ${team
+            .map(
+              (member) => `
+            <article class="fig-team__card">
+              <div class="fig-team__photo">
                 <img
-                  src="${stop.image}"
-                  alt="${stop.alt}"
-                  width="540"
-                  height="430"
+                  src="${member.image}"
+                  alt="${member.alt}"
+                  width="480"
+                  height="420"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
-              <div class="lux-culture-card__body">
-                <span class="lux-culture-card__tag">${stop.tag}</span>
-                <h3>${stop.title}</h3>
-                <p>${stop.copy}</p>
+              <div class="fig-team__body">
+                <h3>${member.name}</h3>
+                <p class="fig-team__role">${member.role}</p>
+                <p class="fig-team__bio">${member.bio}</p>
               </div>
             </article>
           `,

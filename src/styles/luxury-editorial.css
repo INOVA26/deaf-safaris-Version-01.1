@@ -1252,3 +1252,618 @@ body.about-page-view #page-banner {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+
+/* ============================================================================
+   8. FIGMA FULL-PAGE BLUEPRINT SECTIONS (Node 73:52 — Smooth Polished Proportions)
+   ============================================================================ */
+
+.fig-story-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--lux-brown);
+  text-decoration: none;
+  border-bottom: 1.5px solid rgb(108 66 41 / 45%);
+  padding-bottom: 0.25rem;
+  transition:
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.fig-story-link:hover {
+  color: var(--lux-brown-dark);
+  border-bottom-color: var(--lux-brown-dark);
+}
+
+/* Section 2: Split 3-Pillar Masked Photo + Who We Are */
+.fig-story-split {
+  background: #f4f2ee;
+  padding: clamp(3.75rem, 6.5vw, 5.5rem) clamp(1.25rem, 4vw, 3rem);
+  border-block: 1px solid var(--lux-border);
+}
+
+.fig-story-split__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.fig-pillars-mask {
+  width: 100%;
+  max-width: 31rem;
+  aspect-ratio: 530 / 441;
+  margin-inline: auto;
+  -webkit-mask-image: var(--pillars-mask);
+  mask-image: var(--pillars-mask);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  overflow: hidden;
+  background: #1b1815;
+}
+
+.fig-pillars-mask img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 75%;
+  display: block;
+}
+
+.fig-story-split__copy {
+  text-align: center;
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+.fig-story-split__heading {
+  margin: 0 0 1rem;
+  font-family: var(--lux-font-serif);
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--lux-ink);
+}
+
+.fig-story-split__copy p:last-child {
+  margin: 0;
+  font-family: var(--lux-font-sans);
+  font-size: clamp(0.86rem, 0.98vw, 0.94rem);
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--lux-muted);
+}
+
+/* Section 3: Centered Hakuna Matata Emblem */
+.fig-hakuna {
+  background: var(--lux-white);
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3rem);
+}
+
+.fig-hakuna__inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.fig-hakuna__inner img {
+  width: min(100%, 23rem);
+  height: auto;
+  display: block;
+}
+
+/* Section 4: Full-Bleed Kilimanjaro & Mount Meru Expeditions Banner */
+.fig-kili-banner {
+  position: relative;
+  min-height: clamp(24rem, 54vh, 34rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(4rem, 7vw, 5.5rem) clamp(1.25rem, 4vw, 3rem);
+  overflow: hidden;
+  background: #161310;
+}
+
+.fig-kili-banner__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.fig-kili-banner__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(14 11 9 / 44%) 0%,
+    rgb(14 11 9 / 56%) 100%
+  );
+}
+
+.fig-kili-banner__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 44rem;
+  color: #ffffff;
+}
+
+.fig-kili-banner__script {
+  margin: 0 0 0.35rem;
+  font-family: var(--lux-font-script);
+  font-size: clamp(1.65rem, 2.5vw, 2.3rem);
+  font-weight: 400;
+  color: #f6ead6;
+}
+
+.fig-kili-banner__title {
+  margin: 0 0 0.9rem;
+  font-family: var(--lux-font-serif);
+  font-size: clamp(1.75rem, 3.1vw, 2.65rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.fig-kili-banner__lead {
+  margin: 0 auto 1.75rem;
+  max-width: 38rem;
+  font-family: var(--lux-font-sans);
+  font-size: clamp(0.86rem, 1.02vw, 0.96rem);
+  font-weight: 300;
+  line-height: 1.72;
+  color: rgb(255 255 255 / 90%);
+}
+
+.fig-kili-banner__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0.7rem 1.9rem;
+  border-radius: 100px;
+  background: #673f27;
+  border: 1px solid rgb(228 190 132 / 45%);
+  color: #ffffff;
+  font-family: var(--lux-font-sans);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgb(0 0 0 / 32%);
+  transition:
+    transform 220ms ease,
+    background-color 220ms ease;
+}
+
+.fig-kili-banner__cta:hover {
+  background: var(--lux-brown-dark);
+  transform: translateY(-2px);
+}
+
+/* Section 5: Why Choose Us — 4 Clean Centered Columns */
+.fig-why__head {
+  text-align: center;
+  max-width: 38rem;
+  margin: 0 auto clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.fig-why__eyebrow {
+  margin: 0 0 0.45rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lux-brown);
+}
+
+.fig-why__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fig-why__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.fig-why__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lux-brown);
+  margin-bottom: 0.9rem;
+}
+
+.fig-why__item h3 {
+  margin: 0 0 0.55rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lux-ink);
+}
+
+.fig-why__item p {
+  margin: 0;
+  font-family: var(--lux-font-sans);
+  font-size: 0.84rem;
+  font-weight: 300;
+  line-height: 1.68;
+  color: var(--lux-muted);
+}
+
+/* Section 6: Popular Tanzania Safari Packages (Soft Sage Band) */
+.fig-packages {
+  background: #f1f2ee !important;
+  border-block: 1px solid #e4e6e0;
+}
+
+.fig-pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.fig-pkg-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--lux-white);
+  border: 1px solid #e5e3dd;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition:
+    transform 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.fig-pkg-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgb(24 20 16 / 8%);
+}
+
+.fig-pkg-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #1a1714;
+}
+
+.fig-pkg-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fig-pkg-card:hover .fig-pkg-card__media img {
+  transform: scale(1.04);
+}
+
+.fig-pkg-card__badge {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 95%);
+  color: var(--lux-ink);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.fig-pkg-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.35rem 1.4rem 1.4rem;
+}
+
+.fig-pkg-card__route {
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--lux-gold);
+}
+
+.fig-pkg-card__body h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--lux-font-serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--lux-ink);
+}
+
+.fig-pkg-card__highlight {
+  margin: 0 0 1.15rem;
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--lux-muted);
+}
+
+.fig-pkg-card__foot {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--lux-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.fig-pkg-card__price {
+  font-size: 0.78rem;
+  color: var(--lux-soft);
+}
+
+.fig-pkg-card__price strong {
+  color: var(--lux-ink);
+  font-weight: 600;
+}
+
+/* Section 7: Full-Bleed Edge-to-Edge 4-Column Iconic Destinations Strip */
+.fig-dest {
+  background: var(--lux-white);
+  padding-top: var(--lux-space);
+}
+
+.fig-dest .lux-container {
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.fig-dest__strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+}
+
+.fig-dest__tile {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: clamp(21rem, 32vw, 27rem);
+  overflow: hidden;
+  text-decoration: none;
+  background: #171411;
+}
+
+.fig-dest__tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fig-dest__tile:hover img {
+  transform: scale(1.06);
+}
+
+.fig-dest__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(12 10 8 / 8%) 0%,
+    rgb(12 10 8 / 28%) 52%,
+    rgb(10 8 6 / 84%) 100%
+  );
+}
+
+.fig-dest__body {
+  position: relative;
+  z-index: 2;
+  padding: 1.35rem 1.25rem;
+  color: #ffffff;
+}
+
+.fig-dest__body h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.fig-dest__body p {
+  margin: 0;
+  font-family: var(--lux-font-sans);
+  font-size: 0.8rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: rgb(255 255 255 / 88%);
+}
+
+/* Section 8: Day Trips 3x2 Grid */
+.fig-daytrips__head {
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+.fig-daytrips__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.fig-daytrip-card {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 16 / 11;
+  border-radius: 0.625rem;
+  overflow: hidden;
+  text-decoration: none;
+  background: #1a1714;
+}
+
+.fig-daytrip-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fig-daytrip-card:hover img {
+  transform: scale(1.05);
+}
+
+.fig-daytrip-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(12 10 8 / 6%) 0%,
+    rgb(12 10 8 / 32%) 55%,
+    rgb(10 8 6 / 84%) 100%
+  );
+}
+
+.fig-daytrip-card__body {
+  position: relative;
+  z-index: 2;
+  padding: 1.25rem;
+  color: #ffffff;
+}
+
+.fig-daytrip-card__tag {
+  display: inline-block;
+  margin-bottom: 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lux-gold-light);
+}
+
+.fig-daytrip-card__body h3 {
+  margin: 0 0 0.3rem;
+  font-family: var(--lux-font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.fig-daytrip-card__body p {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 86%);
+}
+
+/* Section 9: Meeting Our Team */
+.fig-team {
+  background: var(--lux-sand);
+  border-top: 1px solid var(--lux-border);
+}
+
+.fig-team__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.fig-team__card {
+  background: var(--lux-white);
+  border: 1px solid var(--lux-border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  text-align: center;
+}
+
+.fig-team__photo {
+  aspect-ratio: 4 / 3.4;
+  overflow: hidden;
+  background: #181512;
+}
+
+.fig-team__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.fig-team__body {
+  padding: 1.35rem 1.4rem 1.55rem;
+}
+
+.fig-team__body h3 {
+  margin: 0 0 0.25rem;
+  font-family: var(--lux-font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--lux-ink);
+}
+
+.fig-team__role {
+  margin: 0 0 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lux-brown);
+}
+
+.fig-team__bio {
+  margin: 0;
+  font-size: 0.83rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--lux-muted);
+}
+
+@media (max-width: 64rem) {
+  .fig-story-split__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fig-why__grid,
+  .fig-dest__strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fig-pkg-grid,
+  .fig-daytrips__grid,
+  .fig-team__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .fig-why__grid,
+  .fig-pkg-grid,
+  .fig-dest__strip,
+  .fig-daytrips__grid,
+  .fig-team__grid {
+    grid-template-columns: 1fr;
+  }
+}
