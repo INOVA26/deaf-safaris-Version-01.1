@@ -4,6 +4,29 @@ import zebraCutout from '../../assets/images/zebra-cutout.jpg';
 import reasonsBlackSand from '../../assets/images/reasons-black-sand.jpg';
 import readyBeachAerial from '../../assets/images/ready-beach-aerial.jpg';
 
+const whyItems = [
+  {
+    title: 'Expert Signing Guides',
+    copy: 'Deaf-led Tanzanian guides fluent in ASL, BSL, TSL, and International Sign for zero communication barriers.',
+    icon: 'sign_language',
+  },
+  {
+    title: 'Hand-Picked Lodges & Camps',
+    copy: 'Carefully vetted safari lodges, tented camps, and Arusha hotels chosen for comfort, warmth, and visual care.',
+    icon: 'camping',
+  },
+  {
+    title: 'Tailor-Made Safaris',
+    copy: 'Private itineraries crafted for families, honeymooners, solo travellers, and groups at your own pace.',
+    icon: 'explore',
+  },
+  {
+    title: 'Affordable Quality',
+    copy: 'Transparent local Arusha pricing with WFR mountain safety, bottled oxygen, and uncompromising service.',
+    icon: 'workspace_premium',
+  },
+];
+
 const safariReasons = [
   {
     title: 'Experience',
@@ -137,11 +160,42 @@ export function About() {
 
 export function WhyDeafSafaris() {
   return `
-    <section class="lux-reasons" id="why-deaf-safaris" aria-labelledby="why-deaf-safaris-heading">
+    <section class="lux-section fig-why" id="why-deaf-safaris" aria-labelledby="why-deaf-safaris-heading">
+      <div class="lux-container">
+        <header class="fig-why__head">
+          <p class="fig-why__eyebrow">Why Choose Us</p>
+          <h2 id="why-deaf-safaris-heading" class="lux-title">
+            The Deaf Safaris Difference
+          </h2>
+        </header>
+
+        <ul class="fig-why__grid" role="list">
+          ${whyItems
+            .map(
+              (item) => `
+            <li class="fig-why__item">
+              <span class="fig-why__icon" aria-hidden="true">
+                <span class="material-symbols-rounded">${item.icon}</span>
+              </span>
+              <h3>${item.title}</h3>
+              <p>${item.copy}</p>
+            </li>
+          `,
+            )
+            .join('')}
+        </ul>
+      </div>
+    </section>
+  `;
+}
+
+export function ReasonsAndReady() {
+  return `
+    <section class="lux-reasons" id="reasons-to-safari" aria-labelledby="reasons-safari-heading">
       <img class="lux-reasons__bg" src="${reasonsBlackSand}" alt="" aria-hidden="true" width="1600" height="1067" loading="lazy" decoding="async" />
       <div class="lux-container lux-reasons__inner">
         <header class="lux-reasons__head">
-          <h2 id="why-deaf-safaris-heading">Reasons to Go on Safari</h2>
+          <h2 id="reasons-safari-heading">Reasons to Go on Safari</h2>
           <div class="lux-reasons__dots" aria-hidden="true">
             <span></span><span></span><span></span><span></span>
           </div>

@@ -6,6 +6,7 @@ import chemkaPhoto from '../../assets/images/destinations/chemka-1.jpg';
 import shangaPhoto from '../../assets/images/destinations/culture-1.jpg';
 import ernestPortrait from '../../assets/images/about-mountain-portrait.jpg';
 import mikePortrait from '../../assets/images/mike-profile.png';
+import hyunePhoto from '../../assets/images/hero/hero-real-safari-signing.jpg';
 import kiliTeamPhoto from '../../assets/images/hero/hero-real-kili-team.jpg';
 
 const WHATSAPP_NUMBER = '255693442933';
@@ -160,22 +161,29 @@ const dayTrips = [
 const team = [
   {
     name: 'Ernest Josephat',
-    role: 'Founder & CEO · Arusha',
-    bio: 'Deaf-led pioneer crafting accessible Mount Kilimanjaro climbs and Tanzania safaris.',
+    role: 'Founder & CEO',
+    bio: 'Deaf-led pioneer in Arusha crafting accessible Kilimanjaro climbs and private Tanzania safaris.',
     image: ernestPortrait,
     alt: 'Ernest Josephat smiling on snow near Kilimanjaro’s summit glaciers.',
   },
   {
     name: 'Mike',
     role: 'Senior Safari Guide',
-    bio: 'Veteran Northern Circuit wildlife tracker sharing visual briefings in sign language.',
+    bio: 'Veteran Northern Circuit wildlife tracker sharing rich visual briefings directly in sign language.',
     image: mikePortrait,
     alt: 'Portrait of Mike, Senior Safari Guide at Deaf Safaris Tanzania.',
   },
   {
+    name: 'Hyune',
+    role: 'Digital & Media',
+    bio: 'Visual storyteller capturing barrier-free Tanzania journeys and guiding international guests online.',
+    image: hyunePhoto,
+    alt: 'Deaf Safaris team and guests sharing stories in sign language on safari.',
+  },
+  {
     name: 'Our Mountain Crew',
-    role: 'WFR Kilimanjaro Specialists',
-    bio: 'Certified Arusha guides, mountain cooks, and porters supporting every Uhuru Peak ascent.',
+    role: 'WFR Kilimanjaro Guides',
+    bio: 'Certified Arusha guides, mountain cooks, and porters supporting every safe Uhuru Peak summit.',
     image: kiliTeamPhoto,
     alt: 'Deaf Safaris mountain crew celebrating together on Mount Kilimanjaro.',
   },
