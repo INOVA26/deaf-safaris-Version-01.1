@@ -81,7 +81,7 @@ export function UtilityBar() {
         <div class="utility-bar__contacts">
           <a href="tel:+255693442933">+255 693 442 933</a>
           <span class="utility-bar__divider" aria-hidden="true"></span>
-          <a href="mailto:info@deafsafaris.co.tz">info@deafsafaris.co.tz</a>
+          <a href="mailto:info@deafsafaris.com">info@deafsafaris.com</a>
           <span class="utility-bar__divider utility-bar__divider--badge" aria-hidden="true"></span>
           <span class="utility-bar__trust-badge">Travelers’ Choice</span>
         </div>

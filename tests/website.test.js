@@ -1402,7 +1402,7 @@ test('floating WhatsApp and booking request validate visibly and open WhatsApp',
     const waHtml = FloatingWhatsApp();
     assert.ok(
       waHtml.includes(
-        "https://wa.me/255782828036?text=Hello%20Deaf%20Safaris!%20I%20visited%20your%20website%20and%20I'm%20interested%20in%20a%20safari.",
+        "https://wa.me/255693442933?text=Hello%20Deaf%20Safaris!%20I%20visited%20your%20website%20and%20I'm%20interested%20in%20a%20safari.",
       ) ||
         waHtml.includes(
           encodeURIComponent(

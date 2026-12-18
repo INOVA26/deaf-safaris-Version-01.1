@@ -1175,18 +1175,6 @@ body.about-page-view #page-banner {
   color: var(--lux-muted) !important;
 }
 
-#about .about-page__guide-card {
-  background: var(--lux-sand) !important;
-  border: 1px solid var(--lux-border) !important;
-  border-radius: var(--lux-radius) !important;
-  box-shadow: none !important;
-}
-
-#about .about-page__guide-card h3 {
-  font-family: var(--lux-font-serif) !important;
-  color: var(--lux-ink) !important;
-}
-
 .lux-about-gallery {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1875,5 +1863,600 @@ body.about-page-view #page-banner {
   .fig-daytrips__grid,
   .fig-team__grid {
     grid-template-columns: 1fr;
+  }
+}
+
+
+/* ============================================================================
+   9. OFFICIAL KILIMANJARO & SAFARI TIERED PRICING TABLES
+   ============================================================================ */
+
+.fig-rates-band {
+  background: var(--lux-sand);
+  border-bottom: 1px solid var(--lux-border);
+  padding: clamp(2.75rem, 5vw, 4rem) clamp(1.25rem, 4vw, 3rem);
+}
+
+.fig-rates-band__head {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.fig-rates-band__head h3 {
+  margin: 0;
+  font-family: var(--lux-font-serif);
+  font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+  font-weight: 500;
+  color: var(--lux-ink);
+}
+
+.fig-rates-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fig-rate-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.15rem;
+  background: var(--lux-white);
+  border: 1px solid var(--lux-border);
+  border-radius: 0.625rem;
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.fig-rate-card:hover {
+  transform: translateY(-3px);
+  border-color: rgb(184 145 88 / 65%);
+  box-shadow: 0 14px 30px rgb(24 20 16 / 7%);
+}
+
+.fig-rate-card__days {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lux-gold);
+  margin-bottom: 0.35rem;
+}
+
+.fig-rate-card h4 {
+  margin: 0 0 0.35rem;
+  font-family: var(--lux-font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--lux-ink);
+}
+
+.fig-rate-card__note {
+  margin: 0 0 1rem;
+  font-size: 0.76rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--lux-muted);
+  flex: 1;
+}
+
+.fig-rate-card__foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--lux-border);
+}
+
+.fig-rate-card__price {
+  font-size: 0.72rem;
+  color: var(--lux-soft);
+}
+
+.fig-rate-card__price strong {
+  font-family: var(--lux-font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--lux-brown);
+}
+
+/* Safari Group Tiers & What's Included Box */
+.fig-safari-rates {
+  margin-top: 2.5rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--lux-white);
+  border: 1px solid #e5e3dd;
+  border-radius: 0.75rem;
+}
+
+.fig-safari-rates__tiers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2.5rem;
+}
+
+.fig-tier-box h3 {
+  margin: 0 0 0.85rem;
+  font-family: var(--lux-font-serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--lux-ink);
+}
+
+.fig-tier-box dl {
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.fig-tier-box dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px dashed var(--lux-border);
+  font-size: 0.84rem;
+}
+
+.fig-tier-box dt {
+  color: var(--lux-muted);
+  font-weight: 400;
+}
+
+.fig-tier-box dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--lux-brown);
+}
+
+.fig-included {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--lux-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.25rem;
+}
+
+.fig-included__label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lux-ink);
+}
+
+.fig-included__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.65rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fig-included__list li {
+  padding: 0.25rem 0.75rem;
+  border-radius: 100px;
+  background: var(--lux-sand);
+  border: 1px solid var(--lux-border);
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: var(--lux-ink);
+}
+
+/* ============================================================================
+   10. AMANI AFRIKA EDITORIAL TEAM PROFILES (Inside #about / Guides.js)
+   ============================================================================ */
+
+.amani-team {
+  display: grid;
+  gap: clamp(3rem, 6vw, 4.75rem);
+}
+
+.amani-team .about-page__guide-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr) !important;
+  gap: clamp(2rem, 4.5vw, 4rem) !important;
+  align-items: center !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.amani-team .about-page__guide-card[data-amani-profile='alt'] .amani-profile__visual {
+  order: 2;
+}
+
+.amani-profile__visual {
+  position: relative;
+  padding-top: 2.25rem;
+}
+
+.amani-profile__stamp {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.55rem 1.35rem 2.2rem;
+  background: #ede7db;
+  border: 1px solid #e0d7c7;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: clamp(0.95rem, 1.35vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #4b433a;
+  z-index: 1;
+}
+
+.amani-profile__card {
+  position: relative;
+  z-index: 2;
+  margin-left: 1.75rem;
+  background: #ffffff;
+  border: 1px solid var(--lux-border);
+  border-radius: 0.35rem;
+  box-shadow: 0 16px 38px rgb(24 20 16 / 12%);
+  overflow: hidden;
+}
+
+.amani-profile__card-head {
+  padding: 1rem 1.25rem 0.75rem;
+  background: #f9f7f3;
+}
+
+.amani-profile__card-head h3 {
+  margin: 0 !important;
+  font-family: var(--lux-font-sans) !important;
+  font-size: 1.22rem !important;
+  font-weight: 500 !important;
+  color: var(--lux-ink) !important;
+}
+
+.amani-profile__card-head p {
+  margin: 0.15rem 0 0 !important;
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+  color: var(--lux-brown) !important;
+}
+
+.amani-profile__card-scene {
+  position: relative;
+  height: 11.5rem;
+  overflow: hidden;
+  background: #1a1714;
+}
+
+.amani-profile__backdrop {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.amani-profile__avatar {
+  position: absolute;
+  top: -1.75rem;
+  right: 1.25rem;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  overflow: hidden;
+  background: #1c1917;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 24%);
+}
+
+.amani-profile__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.amani-profile__avatar--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lux-brown);
+  color: #ffffff;
+}
+
+.amani-profile__initials {
+  font-family: var(--lux-font-serif);
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.amani-profile__quote {
+  margin: 1rem 0 0 1.5rem !important;
+  font-family: var(--lux-font-script) !important;
+  font-size: clamp(1.35rem, 2vw, 1.75rem) !important;
+  line-height: 1.3 !important;
+  color: var(--lux-ink) !important;
+}
+
+.amani-profile__bio p {
+  margin: 0 0 1rem !important;
+  font-family: var(--lux-font-sans) !important;
+  font-size: 0.92rem !important;
+  font-weight: 300 !important;
+  line-height: 1.85 !important;
+  color: var(--lux-muted) !important;
+}
+
+.amani-profile__bio p:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* ============================================================================
+   11. POLISHED DARK LUXURY FOOTER (Matching User Layout in Espresso & Brown)
+   ============================================================================ */
+
+.site-footer.lux-footer {
+  background: #161310 !important;
+  color: rgb(255 255 255 / 80%) !important;
+  padding: clamp(3rem, 6vw, 4.5rem) 0 0 !important;
+  border-top: 0 !important;
+  font-family: var(--lux-font-sans) !important;
+}
+
+.site-footer.lux-footer .lux-container {
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.lux-footer__subscribe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  padding: 1.5rem clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid rgb(228 190 132 / 18%);
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 3%);
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.lux-footer__brand img {
+  height: 2.85rem;
+  width: auto;
+  display: block;
+  filter: brightness(0) invert(1);
+}
+
+.lux-footer__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
+}
+
+.lux-footer__form-label {
+  font-family: var(--lux-font-serif);
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.lux-footer__form-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.lux-footer__form-row input {
+  min-width: min(16rem, 60vw);
+  height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 4px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  background: rgb(255 255 255 / 7%);
+  color: #ffffff;
+  font-size: 0.84rem;
+}
+
+.lux-footer__form-row input::placeholder {
+  color: rgb(255 255 255 / 50%);
+}
+
+.lux-footer__form-row button {
+  height: 2.75rem;
+  padding: 0 1.4rem;
+  border-radius: 4px;
+  border: 0;
+  background: var(--lux-brown);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.lux-footer__form-row button:hover {
+  background: #845335;
+}
+
+.lux-footer__grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr 1fr 1.15fr;
+  gap: clamp(2rem, 4vw, 3rem);
+  padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.site-footer.lux-footer .lux-footer__col h2 {
+  margin: 0 0 1rem !important;
+  font-family: var(--lux-font-serif) !important;
+  font-size: 1.15rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: #ffffff !important;
+}
+
+.lux-footer__col p {
+  margin: 0 0 0.85rem;
+  font-size: 0.83rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgb(255 255 255 / 72%);
+}
+
+.lux-footer__hours {
+  color: rgb(255 255 255 / 86%) !important;
+}
+
+.lux-footer__links,
+.lux-footer__contact {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.lux-footer__links a,
+.lux-footer__contact a {
+  font-size: 0.84rem;
+  font-weight: 300;
+  color: rgb(255 255 255 / 76%);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.lux-footer__links a:hover,
+.lux-footer__contact a:hover {
+  color: var(--lux-gold-light);
+}
+
+.lux-footer__contact li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.84rem;
+  font-weight: 300;
+  color: rgb(255 255 255 / 78%);
+}
+
+.lux-footer__contact .material-symbols-rounded {
+  font-size: 1.1rem;
+  color: var(--lux-gold-light);
+}
+
+.lux-footer__socials {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.lux-footer__socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 8%);
+  border: 1px solid rgb(255 255 255 / 12%);
+  color: #ffffff;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.lux-footer__socials a:hover {
+  background: var(--lux-brown);
+  border-color: var(--lux-gold);
+}
+
+.lux-footer__bottom {
+  border-top: 1px solid rgb(255 255 255 / 10%);
+  padding-block: 1.25rem;
+}
+
+.lux-footer__bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.lux-footer__bottom p {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 300;
+  color: rgb(255 255 255 / 62%);
+}
+
+.lux-footer__bottom a {
+  color: var(--lux-gold-light);
+  text-decoration: none;
+}
+
+.lux-footer__top-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  background: var(--lux-brown);
+  color: #ffffff !important;
+  text-decoration: none;
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+
+.lux-footer__top-btn:hover {
+  background: #845335;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 72rem) {
+  .fig-rates-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 60rem) {
+  .amani-team .about-page__guide-card {
+    grid-template-columns: 1fr !important;
+  }
+
+  .amani-team .about-page__guide-card[data-amani-profile='alt'] .amani-profile__visual {
+    order: 0;
+  }
+
+  .lux-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fig-safari-rates__tiers {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .fig-rates-grid,
+  .lux-footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lux-footer__form-row {
+    width: 100%;
+  }
+
+  .lux-footer__form-row input {
+    flex: 1;
+    min-width: 0;
   }
 }

@@ -29,7 +29,7 @@ export function JourneyCta() {
 
           <a
             class="journey-cta__btn journey-cta__btn--outline"
-            href="mailto:info@deafsafaris.co.tz?subject=Plan%20My%20Tanzania%20Safari"
+            href="mailto:info@deafsafaris.com?subject=Plan%20My%20Tanzania%20Safari"
             data-track="journey_email_click"
           >
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>

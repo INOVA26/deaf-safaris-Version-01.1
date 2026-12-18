@@ -1,6 +1,6 @@
 import { destinations } from '../../data/destinations.js';
 
-const WHATSAPP_NUMBER = '255782828036';
+const WHATSAPP_NUMBER = '255693442933';
 
 const SIGN_LANGUAGES = [
   'ASL (American Sign Language)',
