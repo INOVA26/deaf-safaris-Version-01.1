@@ -3609,3 +3609,143 @@ body.about-page-view #page-banner {
     padding-top: 0;
   }
 }
+
+/* ============================================================================
+   18. DARK CONTACTS SHOWCASE (Pitch Black + Charcoal Gold Card + B&W Wildlife)
+   ============================================================================ */
+
+.lux-contacts {
+  position: relative;
+  background: #050505;
+  color: #ffffff;
+  overflow: hidden;
+  padding: clamp(3.5rem, 6.5vw, 5.5rem) clamp(1.25rem, 4vw, 3rem);
+}
+
+.lux-contacts__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.lux-contacts__card {
+  position: relative;
+  z-index: 2;
+  background: #141414;
+  border: 1px solid rgb(255 255 255 / 6%);
+  padding: clamp(2.25rem, 4.5vw, 3.75rem);
+  max-width: 36rem;
+}
+
+.lux-contacts__card h2 {
+  margin: 0;
+  font-family: var(--lux-font-serif);
+  font-size: clamp(2rem, 3.2vw, 2.7rem);
+  font-weight: 600;
+  line-height: 1.12;
+  color: #e5b654;
+}
+
+.lux-contacts__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.9rem 0 1.4rem;
+}
+
+.lux-contacts__dots span {
+  width: 0.28rem;
+  height: 0.28rem;
+  border-radius: 1px;
+  background: #ffffff;
+}
+
+.lux-contacts__lead {
+  margin: 0 0 2rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.72;
+  color: rgb(255 255 255 / 88%);
+}
+
+.lux-contacts__rows {
+  margin: 0;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.lux-contacts__row {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.lux-contacts__row dt {
+  font-family: var(--lux-font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #e5b654;
+}
+
+.lux-contacts__row dd {
+  margin: 0;
+  font-family: var(--lux-font-sans);
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgb(255 255 255 / 60%);
+}
+
+.lux-contacts__row a {
+  color: rgb(255 255 255 / 72%);
+  text-decoration: underline;
+  text-underline-offset: 0.22rem;
+  text-decoration-color: rgb(255 255 255 / 28%);
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+
+.lux-contacts__row a:hover {
+  color: #e5b654;
+  text-decoration-color: #e5b654;
+}
+
+.lux-contacts__media {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.lux-contacts__media img {
+  display: block;
+  width: min(100%, 31rem);
+  height: auto;
+  transform: scaleX(-1);
+  filter: grayscale(100%) contrast(1.24) brightness(0.9);
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 22%, #000 100%);
+  mask-image: linear-gradient(to top, transparent 0%, #000 22%, #000 100%);
+}
+
+@media (max-width: 56rem) {
+  .lux-contacts__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lux-contacts__card {
+    max-width: none;
+  }
+
+  .lux-contacts__media {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 30rem) {
+  .lux-contacts__row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}
