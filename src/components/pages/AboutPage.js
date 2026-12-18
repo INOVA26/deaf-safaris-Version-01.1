@@ -77,15 +77,15 @@ export function AboutPage() {
   <div id="about-story" tabindex="-1" class="lux-section">
     <div class="lux-container lux-story__grid">
       <div class="lux-story__copy">
-        <p class="lux-script" ${text('aboutPage.story.eyebrow', 'Our purpose')}</p>
-        <h2 class="lux-title" ${html('aboutPage.story.heading', 'Connection is part<br />of the journey.')}</h2>
+        <p class="lux-script" ${text('aboutPage.story.eyebrow', 'Who We Are')}</p>
+        <h2 class="lux-title" ${html('aboutPage.story.heading', 'Not just the destination,<br />but the journey itself.')}</h2>
         <p class="lux-lead" ${text(
           'aboutPage.story.lead',
-          "A Kilimanjaro climb or safari is more than places on a map. It's a shared glance when wildlife appears, clear visual briefings at every camp, and never missing the story unfolding before your eyes.",
+          'Deaf Safaris is your gateway to immersive, unforgettable travel experiences across Tanzania. Founded with a passion for exploration and a commitment to exceptional service, we have built a trusted name in Deaf-led adventure travel.',
         )}</p>
         <p ${text(
           'aboutPage.story.body',
-          'From our base in Kaloleni, Arusha, CEO Ernest Josephat and our Deaf-led Tanzanian team design private climbs on Lemosho, Machame, Marangu, Rongai, Shira, and Mount Meru alongside tailor-made Serengeti, Ngorongoro, Tarangire, and Zanzibar journeys.',
+          'At Deaf Safaris, we believe travel is never just about reaching a destination — it is about every shared moment along the way. From our base in Kaloleni, Arusha, CEO Ernest Josephat and our local signing team lead private Mount Kilimanjaro climbs and tailor-made Serengeti, Ngorongoro, Tarangire, and Zanzibar safaris with zero communication barriers.',
         )}</p>
         <div class="lux-story__actions">
           <a class="lux-text-link" href="#enquiries">

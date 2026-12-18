@@ -25,16 +25,17 @@ export function About() {
   return `
     <section class="lux-section lux-story-minimal" id="our-story" aria-labelledby="about-heading">
       <div class="lux-container lux-story-minimal__inner">
-        <p class="lux-story-minimal__script">Our Story</p>
-        <p class="lux-story-minimal__sub">Deaf-Led Safaris &amp; Kilimanjaro Climbs</p>
+        <p class="lux-story-minimal__script">About Us</p>
+        <p class="lux-story-minimal__sub">Who We Are</p>
         <h2 id="about-heading" class="lux-story-minimal__title">
-          Trusted Local Tour Operator in Tanzania
+          Your Gateway to Unforgettable Tanzania Journeys
         </h2>
         <p class="lux-story-minimal__copy">
-          Founded in Arusha by CEO Ernest Josephat and our Deaf-led Tanzanian team, Deaf Safaris
-          brings you face-to-face with Africa’s wildlife, mountains, and cultures — with zero
-          communication barriers. Every briefing, game drive, and summit moment is guided directly
-          in ASL, BSL, TSL, or International Sign.
+          Founded in Arusha by CEO Ernest Josephat with a passion for exploration and a commitment
+          to exceptional service, Deaf Safaris is a trusted name in accessible Tanzania travel. We
+          believe a Kilimanjaro climb or wildlife safari is never just about reaching a destination
+          — it is about the journey itself, shared seamlessly in ASL, BSL, TSL, or International
+          Sign.
         </p>
       </div>
     </section>
