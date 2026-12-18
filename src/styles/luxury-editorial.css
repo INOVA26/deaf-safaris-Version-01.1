@@ -4154,3 +4154,435 @@ body.about-page-view #page-banner {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* ============================================================================
+   22. FIGMA NODE 90:23 — DARK OUR TOURS, BLUSH HAKUNA, INDIVIDUAL TOUR,
+       ANIMALS YOU'LL MEET & DARK SPLIT TESTIMONIALS
+   ============================================================================ */
+
+/* Warm Blush Band for Hakuna Matata (Figma 90:192) */
+.fig-hakuna {
+  background: #fdf2ef !important;
+  padding: clamp(3rem, 6vw, 4.75rem) clamp(1.25rem, 4vw, 3rem) !important;
+}
+
+.fig-hakuna__inner img {
+  mix-blend-mode: multiply;
+}
+
+/* Dark Pitch-Black "Our Tours" Section (Figma 90:161) */
+.fig-packages.fig-packages--dark {
+  background: #050505 !important;
+  border-block: 0 !important;
+}
+
+.fig-packages--dark .lux-script {
+  color: #ffc600 !important;
+}
+
+.fig-packages--dark .lux-title {
+  color: #ffffff !important;
+}
+
+.fig-packages--dark .fig-pkg-tab {
+  background: rgb(255 255 255 / 7%);
+  border-color: rgb(255 255 255 / 16%);
+  color: rgb(255 255 255 / 86%);
+}
+
+.fig-packages--dark .fig-pkg-tab:hover {
+  border-color: #e5b654;
+  color: #e5b654;
+}
+
+.fig-packages--dark .fig-pkg-tab.is-active {
+  background: var(--lux-brown);
+  border-color: var(--lux-brown);
+  color: #ffffff;
+}
+
+.fig-packages--dark .fig-pkg-card {
+  border-color: rgb(255 255 255 / 12%);
+  box-shadow: 0 20px 44px rgb(0 0 0 / 45%);
+}
+
+.fig-packages--dark .fig-pkg-more {
+  border-color: rgb(229 182 84 / 65%) !important;
+  color: #f6ead6 !important;
+}
+
+.fig-packages--dark .fig-pkg-more:hover {
+  background: var(--lux-brown) !important;
+  border-color: var(--lux-brown) !important;
+  color: #ffffff !important;
+}
+
+.fig-packages--dark .fig-pkg-inclusions {
+  border-top-color: rgb(255 255 255 / 12%);
+}
+
+.fig-packages--dark .fig-pkg-inclusions__label {
+  color: #e5b654;
+}
+
+.fig-packages--dark .fig-pkg-inclusions__list li {
+  color: rgb(255 255 255 / 70%);
+}
+
+/* Create Your Individual Tour (Dark #141414 + Leopard & Africa Map) */
+.lux-custom-tour {
+  background: #141414;
+  color: #ffffff;
+  padding: clamp(4.25rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3rem);
+  overflow: hidden;
+}
+
+.lux-custom-tour__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.lux-custom-tour__visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(19rem, 34vw, 27rem);
+}
+
+.lux-custom-tour__africa {
+  position: absolute;
+  width: min(76%, 22rem);
+  height: auto;
+  opacity: 0.95;
+  transform: translate(-10%, 4%);
+}
+
+.lux-custom-tour__leopard {
+  position: relative;
+  z-index: 2;
+  width: min(86%, 25rem);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 24px 40px rgb(0 0 0 / 55%));
+}
+
+.lux-custom-tour__body h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--lux-font-serif);
+  font-size: clamp(1.85rem, 3.1vw, 2.55rem);
+  font-weight: 600;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.lux-custom-tour__lead {
+  margin: 0 0 2rem;
+  max-width: 34rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.72;
+  color: rgb(255 255 255 / 72%);
+}
+
+.lux-custom-tour__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.35rem;
+}
+
+.lux-custom-tour__step {
+  display: grid;
+  grid-template-columns: 3.1rem minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: flex-start;
+}
+
+.lux-custom-tour__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 6%);
+  border: 1px solid rgb(229 182 84 / 35%);
+  color: #ffc600;
+}
+
+.lux-custom-tour__icon .material-symbols-rounded {
+  font-size: 1.35rem;
+}
+
+.lux-custom-tour__step h3 {
+  margin: 0 0 0.25rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.lux-custom-tour__step p {
+  margin: 0;
+  font-family: var(--lux-font-sans);
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgb(255 255 255 / 60%);
+}
+
+/* Animals You'll Meet (Dark #121212 + 2x2 Crisp White Split Cards) */
+.lux-animals {
+  background: #121212;
+  color: #ffffff;
+  padding: clamp(4.25rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3rem);
+}
+
+.lux-animals__head {
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.lux-animals__head h2 {
+  margin: 0 0 0.65rem;
+  font-family: var(--lux-font-serif);
+  font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+
+.lux-animals__head p {
+  margin: 0;
+  font-family: var(--lux-font-sans);
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: rgb(255 255 255 / 68%);
+}
+
+.lux-animals__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.2vw, 1.85rem);
+}
+
+.lux-animal-card {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  background: #ffffff;
+  color: var(--lux-ink);
+  overflow: hidden;
+  border-radius: 0.2rem;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 32%);
+}
+
+.lux-animal-card__media {
+  position: relative;
+  min-height: 17.5rem;
+  overflow: hidden;
+  background: #1a1714;
+}
+
+.lux-animal-card__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lux-animal-card:hover .lux-animal-card__media img {
+  transform: scale(1.05);
+}
+
+.lux-animal-card__body {
+  padding: clamp(1.35rem, 2.4vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.lux-animal-card__body h3 {
+  margin: 0 0 0.6rem;
+  font-family: var(--lux-font-sans);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #161412;
+}
+
+.lux-animal-card__fact {
+  margin: 0 0 1.05rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: #6b655d;
+}
+
+.lux-animal-card__where {
+  margin: 0 0 0.45rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #b93829;
+}
+
+.lux-animal-card__parks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.lux-animal-card__parks li {
+  position: relative;
+  padding-left: 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #2f2a25;
+}
+
+.lux-animal-card__parks li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.42rem;
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 1px;
+  background: #e5b654;
+}
+
+/* Dark Split "Our Customers Say" Carousel (Figma 91:419) */
+.lux-testimonials.lux-testimonials--dark {
+  background: #050505 !important;
+  color: #ffffff;
+  border-top: 1px solid rgb(255 255 255 / 6%);
+}
+
+.lux-testimonials--dark .lux-testimonials__inner {
+  max-width: 72rem;
+}
+
+.lux-testimonials--dark .lux-testimonials__head h2 {
+  color: #e5b654;
+}
+
+.lux-testimonials--dark .lux-testimonials__dots span {
+  background: #ffffff;
+}
+
+.lux-testimonials--dark .lux-testimonials__nav {
+  background: transparent;
+  border-color: rgb(255 255 255 / 18%);
+  color: rgb(255 255 255 / 80%);
+}
+
+.lux-testimonials--dark .lux-testimonials__nav:hover {
+  background: #e5b654;
+  border-color: #e5b654;
+  color: #141210;
+}
+
+.lux-testimonial-split[hidden] {
+  display: none !important;
+}
+
+.lux-testimonial-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #141414;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 7%);
+  animation: luxFadeQuote 320ms ease;
+}
+
+.lux-testimonial-split__media {
+  position: relative;
+  min-height: clamp(18rem, 30vw, 24rem);
+  overflow: hidden;
+  background: #1a1714;
+}
+
+.lux-testimonial-split__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lux-testimonial-split__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(2rem, 4vw, 3.25rem) clamp(1.5rem, 3.5vw, 2.75rem);
+}
+
+.lux-testimonial-split__mark {
+  font-family: var(--lux-font-serif);
+  font-size: 2.75rem;
+  line-height: 0.8;
+  font-weight: 700;
+  color: #ffc600;
+  margin-bottom: 1rem;
+}
+
+.lux-testimonials--dark .lux-testimonial__quote {
+  color: rgb(255 255 255 / 86%);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.lux-testimonials--dark .lux-testimonial__author {
+  color: #ffc600;
+  font-family: var(--lux-font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.lux-testimonials--dark .lux-testimonial__meta {
+  color: rgb(255 255 255 / 52%);
+  margin-top: 0.2rem;
+}
+
+.lux-testimonials--dark .lux-testimonials__dot {
+  background: rgb(255 255 255 / 26%);
+}
+
+.lux-testimonials--dark .lux-testimonials__dot.is-active {
+  background: #ffffff;
+}
+
+@media (max-width: 64rem) {
+  .lux-custom-tour__grid,
+  .lux-animals__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 48rem) {
+  .lux-animal-card,
+  .lux-testimonial-split {
+    grid-template-columns: 1fr;
+  }
+
+  .lux-animal-card__media {
+    min-height: 14rem;
+  }
+}

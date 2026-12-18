@@ -7,7 +7,11 @@ import { FloatingWhatsApp } from './components/layout/FloatingWhatsApp.js';
 
 // Active homepage sections (in visual order)
 import { Hero, SafariPlanner, initHeroPlanner } from './components/home/Hero.js';
-import { About, WhyDeafSafaris, ReasonsAndReady } from './components/home/HomeStory.js';
+import { About, ReasonsAndReady } from './components/home/HomeStory.js';
+import {
+  IndividualTour,
+  AnimalsYouMeet,
+} from './components/home/IndividualTourAndWildlife.js';
 import {
   PopularPackages,
   initPopularPackages,
@@ -78,14 +82,15 @@ app.innerHTML = `
       <div id="page-banner" hidden></div>
       ${Hero()}
       ${About()}
-      ${KilimanjaroFeatures()}
-      ${WhyDeafSafaris()}
       ${PopularPackages()}
+      ${KilimanjaroFeatures()}
+      ${IndividualTour()}
+      ${AdditionalServices()}
       ${ReasonsAndReady()}
+      ${AnimalsYouMeet()}
+      ${Testimonials()}
       ${WhatWeOfferDestinations()}
       ${CulturalHeritage()}
-      ${AdditionalServices()}
-      ${Testimonials()}
       ${SafariPlanner()}
       ${JourneyCta()}
       ${BookingRequest()}

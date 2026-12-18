@@ -176,14 +176,14 @@ export function PopularPackages() {
   return `
     <section
       id="popular-packages"
-      class="lux-section fig-packages"
+      class="lux-section fig-packages fig-packages--dark"
       aria-labelledby="popular-packages-heading"
     >
       <div class="lux-container">
         <header class="lux-head">
-          <p class="lux-script">Popular Tanzania Safari Packages</p>
+          <p class="lux-script">Our Tours</p>
           <h2 id="popular-packages-heading" class="lux-title">
-            Discover Tanzania’s Untamed Beauty With Our Expertly Crafted Safari Experiences.
+            Deaf-Led Safaris &amp; Kilimanjaro Climbs
           </h2>
         </header>
 

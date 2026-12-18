@@ -1,4 +1,3 @@
-import storyPillarsPhoto from '../../assets/images/figma/story-pillars-photo.png';
 import hakunaMatataEmblem from '../../assets/images/figma/hakuna-matata-emblem.png';
 import zebraCutout from '../../assets/images/zebra-cutout.jpg';
 import reasonsBlackSand from '../../assets/images/reasons-black-sand.jpg';
@@ -71,46 +70,6 @@ export function About() {
           and summit moment is guided directly in ASL, BSL, TSL, or International Sign.
         </p>
         <a class="fig-story-link" href="#about">Deaf Safaris Story</a>
-      </div>
-    </section>
-
-    <section class="fig-story-split" aria-label="Who We Are">
-      <div class="lux-container fig-story-split__grid">
-        <div class="fig-pillars-mask">
-          <svg
-            class="fig-pillars-svg"
-            viewBox="0 0 530 442"
-            role="img"
-            aria-label="Deaf Safaris Land Cruiser spare wheel covers on the Tanzanian savannah."
-          >
-            <defs>
-              <clipPath id="story-pillars-clip">
-                <rect x="0" y="16.32" width="169.7" height="348.55" rx="14" />
-                <rect x="180.15" y="0" width="169.7" height="395.54" rx="14" />
-                <rect x="360.3" y="103.13" width="169.7" height="338.1" rx="14" />
-              </clipPath>
-            </defs>
-            <image
-              href="${storyPillarsPhoto}"
-              x="-24"
-              y="-36"
-              width="578"
-              height="510"
-              preserveAspectRatio="xMidYMax slice"
-              clip-path="url(#story-pillars-clip)"
-            />
-          </svg>
-        </div>
-        <div class="fig-story-split__copy">
-          <p class="lux-story-minimal__script">Who We Are</p>
-          <h3 class="fig-story-split__heading">Not Just the Destination, But the Journey Itself</h3>
-          <p>
-            At Deaf Safaris, we believe travel is never just about reaching a destination — it is
-            about every shared moment along the way. Based in Kaloleni, Arusha, our local Deaf and
-            signing team plans and leads every Kilimanjaro ascent and Northern Circuit safari
-            personally.
-          </p>
-        </div>
       </div>
     </section>
 

@@ -1,22 +1,29 @@
+import kiliReviewPhoto from '../../assets/images/hero/hero-real-kili-team.jpg';
+import safariReviewPhoto from '../../assets/images/hero/hero-real-safari-signing.jpg';
+import cultureReviewPhoto from '../../assets/images/destinations/culture-1.jpg';
+
 const testimonials = [
   {
-    initials: 'SD',
     name: 'Sarah & Daniel K.',
     origin: 'United Kingdom · 8-Day Lemosho Kilimanjaro',
+    image: kiliReviewPhoto,
+    alt: 'Deaf Safaris climbers celebrating together on Mount Kilimanjaro.',
     quote:
-      'Climbing Mount Kilimanjaro with a Deaf-led team changed everything for us. Every morning safety check, summit briefing, and celebration at Uhuru Peak happened directly in sign language — we never missed a single moment.',
+      'Climbing Mount Kilimanjaro with a Deaf-led team changed everything for us. Every morning safety check, summit briefing, and celebration at Uhuru Peak happened directly in sign language — we felt completely safe and never missed a single moment.',
   },
   {
-    initials: 'MT',
     name: 'Marcus T.',
     origin: 'United States · 5-Day Serengeti & Ngorongoro Safari',
+    image: safariReviewPhoto,
+    alt: 'Deaf Safaris guide and travellers signing together on the Tanzanian savannah.',
     quote:
-      'Having our guide sign wildlife behavior right from the Land Cruiser roof while watching lions and elephants in Tarangire and Serengeti was unforgettable. Clear, unhurried, and completely barrier-free from Arusha pickup to drop-off.',
+      'Having our guide sign wildlife behavior right from the Land Cruiser roof while watching lions and elephants in Tarangire and Serengeti was unforgettable. Well thought-out stops, wonderful lodges, and completely barrier-free from start to finish.',
   },
   {
-    initials: 'EV',
     name: 'Elena V.',
     origin: 'Germany · Arusha, Shanga & Chemka Day Trips',
+    image: cultureReviewPhoto,
+    alt: 'Handmade beadwork and cultural visit at Shanga in Arusha, Tanzania.',
     quote:
       'Visiting Shanga to sign directly with Tanzanian Deaf artisans, sharing portraits with our Maasai hosts, and swimming in the turquoise waters of Chemka felt deeply personal. Ernest and his Arusha team treat every guest like family.',
   },
@@ -26,7 +33,7 @@ export function Testimonials() {
   return `
     <section
       id="testimonials"
-      class="lux-testimonials"
+      class="lux-testimonials lux-testimonials--dark"
       aria-labelledby="testimonials-heading"
     >
       <div class="lux-container lux-testimonials__inner">
@@ -52,15 +59,26 @@ export function Testimonials() {
               .map(
                 (item, idx) => `
               <article
-                class="lux-testimonial${idx === 0 ? ' is-active' : ''}"
+                class="lux-testimonial-split${idx === 0 ? ' is-active' : ''}"
                 data-testimonial-slide="${idx}"
                 ${idx === 0 ? '' : 'hidden'}
               >
-                <div class="lux-testimonial__avatar" aria-hidden="true">${item.initials}</div>
-                <div class="lux-testimonial__stars" aria-label="5 out of 5 stars">★★★★★</div>
-                <blockquote class="lux-testimonial__quote">“${item.quote}”</blockquote>
-                <p class="lux-testimonial__author">${item.name}</p>
-                <p class="lux-testimonial__meta">${item.origin}</p>
+                <div class="lux-testimonial-split__media">
+                  <img
+                    src="${item.image}"
+                    alt="${item.alt}"
+                    width="640"
+                    height="460"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="lux-testimonial-split__panel">
+                  <span class="lux-testimonial-split__mark" aria-hidden="true">“”</span>
+                  <blockquote class="lux-testimonial__quote">${item.quote}</blockquote>
+                  <p class="lux-testimonial__author">${item.name}</p>
+                  <p class="lux-testimonial__meta">${item.origin}</p>
+                </div>
               </article>
             `,
               )
@@ -92,10 +110,6 @@ export function Testimonials() {
           `,
             )
             .join('')}
-        </div>
-
-        <div class="lux-testimonials__foot">
-          <a class="lux-text-link" href="#reviews">Read &amp; Share Traveller Stories</a>
         </div>
       </div>
     </section>
