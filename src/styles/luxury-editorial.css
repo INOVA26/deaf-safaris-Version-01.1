@@ -2878,3 +2878,407 @@ body.about-page-view #page-banner {
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================================
+   14. UNIFIED LUXURY EDITORIAL SYSTEM FOR ALL INNER PAGES & BANNERS
+   (PageBanner, Planning, Booking, Destinations, Place Pages, Mission & Vision,
+    Certificates, Photo Gallery, Reviews, Enquiries, Safari Results, Insights)
+   ============================================================================ */
+
+/* 14A. Cinematic Inner Page Banner (.page-banner) */
+#page-banner .page-banner {
+  position: relative !important;
+  min-height: clamp(19rem, 38vh, 26rem) !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  padding: 6.5rem clamp(1.25rem, 4vw, 3rem) clamp(2.5rem, 5vw, 3.75rem) !important;
+  background: #161310 !important;
+  overflow: hidden !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+}
+
+#page-banner .page-banner::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 60%, rgb(14 11 9 / 34%) 0%, rgb(14 11 9 / 76%) 100%),
+    linear-gradient(180deg, rgb(14 11 9 / 46%) 0%, rgb(14 11 9 / 28%) 40%, rgb(14 11 9 / 84%) 100%) !important;
+}
+
+#page-banner .page-banner > img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 42% !important;
+  z-index: 0 !important;
+}
+
+#page-banner .page-banner__content {
+  position: relative !important;
+  z-index: 2 !important;
+  width: min(100%, 72rem) !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+  color: #ffffff !important;
+}
+
+#page-banner .page-banner__content nav {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+  margin-bottom: 0.75rem !important;
+  font-family: var(--lux-font-sans) !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: rgb(255 255 255 / 72%) !important;
+}
+
+#page-banner .page-banner__content nav a {
+  color: var(--lux-gold-light) !important;
+  text-decoration: none !important;
+}
+
+#page-banner .page-banner__content > p {
+  margin: 0 0 0.35rem !important;
+  font-family: var(--lux-font-script) !important;
+  font-size: clamp(1.5rem, 2.4vw, 2.15rem) !important;
+  font-weight: 400 !important;
+  color: #f6ead6 !important;
+}
+
+#page-banner .page-banner__content h1 {
+  margin: 0 !important;
+  font-family: var(--lux-font-serif) !important;
+  font-size: clamp(2rem, 4.2vw, 3.25rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.01em !important;
+  color: #ffffff !important;
+  text-shadow: 0 4px 20px rgb(0 0 0 / 32%) !important;
+}
+
+/* 14B. Shared Luxury Surface, Typography & Pill Buttons for All Inner Pages */
+#booking-request,
+#certificates,
+#traveller-destinations,
+.destination-page.destination-tour,
+#enquiries,
+#mission-vision,
+#photo-gallery,
+#planning,
+#reviews,
+#safaris,
+#travel-insights {
+  background: var(--lux-ivory) !important;
+  color: var(--lux-ink) !important;
+  font-family: var(--lux-font-sans) !important;
+  padding-block: clamp(3.5rem, 6vw, 5.25rem) !important;
+}
+
+#booking-request h2,
+#certificates h2,
+#traveller-destinations h2,
+.destination-page.destination-tour h2,
+#enquiries h2,
+#mission-vision h2,
+#photo-gallery h2,
+#planning h2,
+#reviews h2,
+#safaris h2,
+#travel-insights h2,
+#booking-request h3,
+#certificates h3,
+#traveller-destinations h3,
+.destination-page.destination-tour h3,
+#enquiries h3,
+#mission-vision h3,
+#photo-gallery h3,
+#planning h3,
+#reviews h3,
+#safaris h3,
+#travel-insights h3 {
+  font-family: var(--lux-font-serif) !important;
+  color: var(--lux-ink) !important;
+  letter-spacing: -0.01em !important;
+}
+
+#booking-request .eyebrow,
+#certificates .eyebrow,
+#traveller-destinations .eyebrow,
+.destination-page.destination-tour .reference-eyebrow,
+#enquiries .eyebrow,
+#mission-vision .eyebrow,
+#photo-gallery .eyebrow,
+#planning .eyebrow,
+#reviews .eyebrow,
+#safaris .eyebrow,
+#travel-insights .eyebrow {
+  font-family: var(--lux-font-sans) !important;
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: var(--lux-brown) !important;
+}
+
+/* Unified Safari Earth Brown Primary Buttons across All Inner Pages */
+#booking-request .button,
+#booking-request button[type='submit'],
+#enquiries .button,
+#enquiries button[type='submit'],
+#planning .button,
+#reviews .button,
+#reviews button[type='submit'],
+#safaris .button,
+#traveller-destinations .button,
+.destination-page.destination-tour .button,
+#travel-insights .button {
+  border-radius: 100px !important;
+  background: var(--lux-brown) !important;
+  border: 1px solid var(--lux-brown) !important;
+  color: #ffffff !important;
+  font-family: var(--lux-font-sans) !important;
+  font-size: 0.82rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.04em !important;
+  padding: 0.72rem 1.7rem !important;
+  min-height: 2.75rem !important;
+  box-shadow: 0 8px 20px rgb(108 66 41 / 18%) !important;
+  transition:
+    background-color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease !important;
+}
+
+#booking-request .button:hover,
+#booking-request button[type='submit']:hover,
+#enquiries .button:hover,
+#enquiries button[type='submit']:hover,
+#planning .button:hover,
+#reviews .button:hover,
+#reviews button[type='submit']:hover,
+#safaris .button:hover,
+#traveller-destinations .button:hover,
+.destination-page.destination-tour .button:hover,
+#travel-insights .button:hover {
+  background: var(--lux-brown-dark) !important;
+  border-color: var(--lux-brown-dark) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Unified Form Inputs & Textareas across Booking, Planning, Enquiries, Reviews */
+#booking-request input,
+#booking-request select,
+#booking-request textarea,
+#enquiries input,
+#enquiries select,
+#enquiries textarea,
+#planning input,
+#planning select,
+#planning textarea,
+#reviews input,
+#reviews select,
+#reviews textarea,
+#safaris input,
+#safaris select {
+  background: var(--lux-white) !important;
+  border: 1px solid #dfd8cc !important;
+  border-radius: 0.55rem !important;
+  color: var(--lux-ink) !important;
+  font-family: var(--lux-font-sans) !important;
+  font-size: 0.88rem !important;
+  transition: border-color 180ms ease, box-shadow 180ms ease !important;
+}
+
+#booking-request input:focus,
+#booking-request select:focus,
+#booking-request textarea:focus,
+#enquiries input:focus,
+#enquiries select:focus,
+#enquiries textarea:focus,
+#planning input:focus,
+#planning select:focus,
+#planning textarea:focus,
+#reviews input:focus,
+#reviews select:focus,
+#reviews textarea:focus {
+  outline: none !important;
+  border-color: var(--lux-brown) !important;
+  box-shadow: 0 0 0 3px rgb(108 66 41 / 12%) !important;
+}
+
+/* 14C. Mission & Vision Page (#mission-vision) */
+#mission-vision .mission-vision-page__header {
+  text-align: center !important;
+  max-width: 44rem !important;
+  margin: 0 auto clamp(2.5rem, 5vw, 3.5rem) !important;
+}
+
+#mission-vision .mission-vision-page__card {
+  background: var(--lux-white) !important;
+  border: 1px solid #e7e2d9 !important;
+  border-radius: 0.85rem !important;
+  padding: clamp(1.75rem, 3.5vw, 2.5rem) !important;
+  box-shadow: 0 12px 32px rgb(24 20 16 / 5%) !important;
+}
+
+#mission-vision .mission-vision-page__card--featured {
+  background: #1a1613 !important;
+  border-color: #2f2822 !important;
+  color: #ffffff !important;
+}
+
+#mission-vision .mission-vision-page__card--featured h3 {
+  color: #ffffff !important;
+}
+
+#mission-vision .mission-vision-page__card--featured p,
+#mission-vision .mission-vision-page__card--featured li {
+  color: rgb(255 255 255 / 78%) !important;
+}
+
+#mission-vision .mission-vision-page__tag {
+  display: inline-block !important;
+  padding: 0.25rem 0.85rem !important;
+  border-radius: 100px !important;
+  background: rgb(108 66 41 / 12%) !important;
+  color: var(--lux-brown) !important;
+  font-size: 0.7rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 1rem !important;
+}
+
+#mission-vision .mission-vision-page__card--featured .mission-vision-page__tag {
+  background: rgb(228 190 132 / 16%) !important;
+  color: var(--lux-gold-light) !important;
+}
+
+#mission-vision .mission-vision-page__value {
+  background: var(--lux-sand) !important;
+  border: 1px solid #e6dfd4 !important;
+  border-radius: 0.75rem !important;
+  padding: 1.5rem !important;
+}
+
+#mission-vision .mission-vision-page__value span {
+  font-family: var(--lux-font-serif) !important;
+  font-size: 1.65rem !important;
+  font-weight: 600 !important;
+  color: var(--lux-brown) !important;
+}
+
+/* 14D. Certificates Page (#certificates) */
+#certificates .certificates-page__header {
+  text-align: center !important;
+  max-width: 44rem !important;
+  margin: 0 auto clamp(2.5rem, 5vw, 3.5rem) !important;
+}
+
+#certificates .certificates-page__card {
+  background: var(--lux-white) !important;
+  border: 1px solid #e7e2d9 !important;
+  border-radius: 0.85rem !important;
+  padding: 1.85rem !important;
+  box-shadow: 0 10px 28px rgb(24 20 16 / 4%) !important;
+  transition: transform 220ms ease, box-shadow 220ms ease !important;
+}
+
+#certificates .certificates-page__card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 18px 36px rgb(24 20 16 / 8%) !important;
+}
+
+#certificates .certificates-page__icon {
+  width: 2.85rem !important;
+  height: 2.85rem !important;
+  border-radius: 50% !important;
+  background: #f4efe6 !important;
+  color: var(--lux-brown) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1.15rem !important;
+  margin-bottom: 1rem !important;
+}
+
+#certificates .certificates-page__label {
+  display: block !important;
+  font-size: 0.7rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--lux-brown) !important;
+  margin-bottom: 0.35rem !important;
+}
+
+/* 14E. Booking Request & Planning Cards (#booking-request, #planning, #enquiries) */
+#booking-request .booking-section__script {
+  font-family: var(--lux-font-script) !important;
+  font-size: clamp(1.65rem, 2.4vw, 2.2rem) !important;
+  color: var(--lux-brown) !important;
+}
+
+#booking-request .booking-card,
+#planning .planning__card,
+#enquiries .enquiry__panel,
+#reviews .review-studio__card {
+  background: var(--lux-white) !important;
+  border: 1px solid #e7e2d9 !important;
+  border-radius: 0.9rem !important;
+  box-shadow: 0 16px 42px rgb(24 20 16 / 6%) !important;
+}
+
+#booking-request .booking-group__num {
+  background: var(--lux-brown) !important;
+  color: #ffffff !important;
+}
+
+#booking-request .booking-check {
+  background: #f4efe6 !important;
+  color: var(--lux-brown) !important;
+}
+
+/* 14F. Destination Listings, Place Detail Pages & Photo Gallery */
+#traveller-destinations .explore-card,
+.destination-page.destination-tour .destination-tour__fact,
+.destination-page.destination-tour .destination-page__related-card,
+#safaris .safari-card,
+#travel-insights .insight-card {
+  background: var(--lux-white) !important;
+  border: 1px solid #e7e2d9 !important;
+  border-radius: 0.8rem !important;
+  overflow: hidden !important;
+  box-shadow: 0 10px 28px rgb(24 20 16 / 5%) !important;
+  transition: transform 240ms ease, box-shadow 240ms ease !important;
+}
+
+#traveller-destinations .explore-card:hover,
+.destination-page.destination-tour .destination-page__related-card:hover,
+#safaris .safari-card:hover,
+#travel-insights .insight-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 18px 38px rgb(24 20 16 / 9%) !important;
+}
+
+#photo-gallery .photo-gallery__item,
+#photo-gallery figure {
+  border-radius: 0.75rem !important;
+  overflow: hidden !important;
+  border: 1px solid #e7e2d9 !important;
+}
+
+.destination-page.destination-tour .destination-tour__band--soft {
+  background: var(--lux-sand) !important;
+  border-top: 1px solid #e6dfd4 !important;
+}
