@@ -6,22 +6,22 @@ const whyItems = [
   {
     title: 'Expert Signing Guides',
     copy: 'Deaf-led Tanzanian guides fluent in ASL, BSL, TSL, and International Sign for zero communication barriers.',
-    icon: `<path d="M12 2.5 4.5 6v5.5c0 4.8 3.2 9.1 7.5 10 4.3-.9 7.5-5.2 7.5-10V6L12 2.5Z"/><path d="m9.2 12.2 2 2 3.8-4.2"/>`,
+    icon: 'sign_language',
   },
   {
     title: 'Hand-Picked Lodges & Camps',
     copy: 'Carefully vetted safari lodges, tented camps, and Arusha hotels chosen for comfort, warmth, and visual care.',
-    icon: `<path d="M2.5 19.5h19"/><path d="M4 19.5 12 6l8 13.5"/><path d="M9.5 19.5 12 14.5l2.5 5"/>`,
+    icon: 'camping',
   },
   {
     title: 'Tailor-Made Safaris',
     copy: 'Private itineraries crafted for families, honeymooners, solo travellers, and groups at your own pace.',
-    icon: `<circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4 5.4-2.2Z"/>`,
+    icon: 'explore',
   },
   {
     title: 'Affordable Quality',
     copy: 'Transparent local Arusha pricing with WFR mountain safety, bottled oxygen, and uncompromising service.',
-    icon: `<path d="M6.5 4h11l3.5 5.5L12 20 3 9.5 6.5 4Z"/><path d="M3 9.5h18"/>`,
+    icon: 'workspace_premium',
   },
 ];
 
@@ -101,7 +101,7 @@ export function WhyDeafSafaris() {
               (item) => `
             <li class="fig-why__item">
               <span class="fig-why__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">${item.icon}</svg>
+                <span class="material-symbols-rounded">${item.icon}</span>
               </span>
               <h3>${item.title}</h3>
               <p>${item.copy}</p>
