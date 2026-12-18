@@ -1,6 +1,8 @@
 import storyPillarsPhoto from '../../assets/images/figma/story-pillars-photo.png';
 import hakunaMatataEmblem from '../../assets/images/figma/hakuna-matata-emblem.png';
 import zebraCutout from '../../assets/images/zebra-cutout.jpg';
+import reasonsBlackSand from '../../assets/images/reasons-black-sand.jpg';
+import readyBeachAerial from '../../assets/images/ready-beach-aerial.jpg';
 
 const safariReasons = [
   {
@@ -136,7 +138,8 @@ export function About() {
 export function WhyDeafSafaris() {
   return `
     <section class="lux-reasons" id="why-deaf-safaris" aria-labelledby="why-deaf-safaris-heading">
-      <div class="lux-container">
+      <img class="lux-reasons__bg" src="${reasonsBlackSand}" alt="" aria-hidden="true" width="1600" height="1067" loading="lazy" decoding="async" />
+      <div class="lux-container lux-reasons__inner">
         <header class="lux-reasons__head">
           <h2 id="why-deaf-safaris-heading">Reasons to Go on Safari</h2>
           <div class="lux-reasons__dots" aria-hidden="true">
@@ -157,6 +160,24 @@ export function WhyDeafSafaris() {
             )
             .join('')}
         </ul>
+      </div>
+    </section>
+
+    <section class="lux-ready-banner" aria-labelledby="ready-safari-heading">
+      <img class="lux-ready-banner__bg" src="${readyBeachAerial}" alt="" aria-hidden="true" width="1600" height="1200" loading="lazy" decoding="async" />
+      <div class="lux-ready-banner__veil" aria-hidden="true"></div>
+      <div class="lux-container lux-ready-banner__inner">
+        <div class="lux-ready-banner__content">
+          <h2 id="ready-safari-heading">Ready to Go on a Safari?</h2>
+          <div class="lux-ready-banner__dots" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <p>
+            Press the button and get a tailored offer with the best local Arusha pricing on your
+            selected safari or Kilimanjaro climb!
+          </p>
+          <a class="lux-btn lux-ready-banner__cta" href="#booking-request">Request a Quote</a>
+        </div>
       </div>
     </section>
   `;
