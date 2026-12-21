@@ -75,14 +75,24 @@ export function About() {
 
     <section class="fig-hakuna" aria-label="Hakuna Matata — Tanzania">
       <div class="lux-container fig-hakuna__inner">
+        <span class="fig-hakuna__kicker">Swahili Spirit of Tanzania</span>
         <img
           src="${hakunaMatataEmblem}"
           alt="Hakuna Matata — no worries, enjoy your Tanzania safari journey."
-          width="380"
-          height="232"
+          width="340"
+          height="208"
           loading="lazy"
           decoding="async"
         />
+        <p class="fig-hakuna__quote">
+          “No worries — every trail, game drive, and summit moment is shared directly in your sign
+          language.”
+        </p>
+        <ul class="fig-hakuna__pillars" role="list">
+          <li><strong>100% Deaf-Led</strong><span>Local Arusha Team</span></li>
+          <li><strong>4 Sign Languages</strong><span>ASL · BSL · TSL · Int’l</span></li>
+          <li><strong>Private 4×4 &amp; WFR Crew</strong><span>Barrier-Free Care</span></li>
+        </ul>
       </div>
     </section>
 

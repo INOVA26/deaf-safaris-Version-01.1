@@ -11,84 +11,119 @@ const packages = [
     id: 'safari-5d',
     category: 'safari',
     featured: true,
-    duration: '5 Days · 4 Nights',
+    kicker: '5 Days · 4 Nights · Private Safari',
     price: 'From $1,550',
     image: safariGiraffesPhoto,
     alt: 'Giraffes walking across the golden plains of Serengeti National Park.',
     title: '5-Day Northern Circuit Safari',
-    detail: 'Tarangire, Serengeti & Ngorongoro · 1p $2,300 · 4p $1,650 · 6p $1,550',
+    perks: [
+      { icon: 'directions_car', label: 'Private 4×4' },
+      { icon: 'sign_language', label: 'Signing Guide' },
+      { icon: 'pets', label: 'Big Five Parks' },
+    ],
+    rateNote: '1p $2,300 · 4p $1,650 · 6p $1,550',
     href: '#booking-request',
   },
   {
     id: 'kili-machame',
     category: 'mountain',
     featured: true,
-    duration: '7 Days · 6 Nights',
+    kicker: '7 Days · 6 Nights · Machame Route',
     price: '$2,250 / pp',
     image: kiliSunrisePhoto,
     alt: 'Climbers ascending snow-capped Mount Kilimanjaro under a golden sunrise.',
     title: 'Kilimanjaro Machame Summit',
-    detail: '5,895 m Uhuru Peak · WFR Signing Guides, Meals & Bottled Oxygen',
+    perks: [
+      { icon: 'terrain', label: '5,895 m Peak' },
+      { icon: 'health_and_safety', label: 'WFR + Oxygen' },
+      { icon: 'camping', label: 'Full Camp' },
+    ],
+    rateNote: 'All-inclusive · Park fees & meals',
     href: '#booking-request',
   },
   {
     id: 'safari-3d',
     category: 'safari',
     featured: true,
-    duration: '3 Days · 2 Nights',
+    kicker: '3 Days · 2 Nights · Classic Escape',
     price: 'From $600',
     image: ngorongoroElephantsPhoto,
     alt: 'Wild elephants beside safari Land Cruisers in northern Tanzania.',
     title: '3-Day Classic Tanzania Safari',
-    detail: 'Tarangire & Ngorongoro Crater · 1p $1,300 · 4p $860 · 6p $600',
+    perks: [
+      { icon: 'directions_car', label: 'Private 4×4' },
+      { icon: 'sign_language', label: 'Signing Guide' },
+      { icon: 'landscape', label: 'Crater & Tarangire' },
+    ],
+    rateNote: '1p $1,300 · 4p $860 · 6p $600',
     href: '#booking-request',
   },
   {
     id: 'kili-lemosho',
     category: 'mountain',
     featured: false,
-    duration: '8 Days · 7 Nights',
+    kicker: '8 Days · 7 Nights · Lemosho Route',
     price: '$2,380 / pp',
     image: kiliTeamPhoto,
     alt: 'Deaf Safaris climbers celebrating above the clouds on Mount Kilimanjaro.',
     title: 'Kilimanjaro Lemosho Expedition',
-    detail: 'Best Acclimatisation Route · WFR Signing Guides & Full Camp',
+    perks: [
+      { icon: 'terrain', label: 'Best Acclimatisation' },
+      { icon: 'health_and_safety', label: 'WFR + Oxygen' },
+      { icon: 'camping', label: 'Full Camp' },
+    ],
+    rateNote: 'All-inclusive · High summit success',
     href: '#booking-request',
   },
   {
     id: 'kili-marangu',
     category: 'mountain',
     featured: false,
-    duration: '6 Days · 5 Nights',
+    kicker: '6 Days · 5 Nights · Marangu Route',
     price: '$1,850 / pp',
     image: kiliPeakPhoto,
     alt: 'Snow-capped Mount Kilimanjaro rising above the Tanzanian clouds.',
     title: 'Kilimanjaro Marangu Trail',
-    detail: 'Mountain Sleeping Huts · WFR Signing Guides & All Meals',
+    perks: [
+      { icon: 'cabin', label: 'Mountain Huts' },
+      { icon: 'health_and_safety', label: 'WFR + Oxygen' },
+      { icon: 'sign_language', label: 'Signing Guides' },
+    ],
+    rateNote: 'All-inclusive · Comfortable hut stays',
     href: '#booking-request',
   },
   {
     id: 'kili-rongai',
     category: 'mountain',
     featured: false,
-    duration: '7 Days · 6 Nights',
+    kicker: '7 Days · 6 Nights · Rongai Route',
     price: '$2,000 / pp',
     image: kiliTrailPhoto,
     alt: 'Climbers trekking the quiet northern wilderness trail of Kilimanjaro.',
     title: 'Kilimanjaro Rongai Wilderness',
-    detail: 'Quiet Northern Trail · WFR Signing Guides & Tented Camp',
+    perks: [
+      { icon: 'landscape', label: 'Quiet North Trail' },
+      { icon: 'health_and_safety', label: 'WFR + Oxygen' },
+      { icon: 'camping', label: 'Tented Camp' },
+    ],
+    rateNote: 'All-inclusive · Scenic dry approach',
     href: '#booking-request',
   },
   {
     id: 'mount-meru',
     category: 'mountain',
     featured: false,
-    duration: '4 Days · 3 Nights',
+    kicker: '4 Days · 3 Nights · Arusha N.P.',
     price: '$1,000 / pp',
     image: meruGiraffePhoto,
     alt: 'Giraffe and lush montane forest beneath Mount Meru in Arusha National Park.',
     title: 'Mount Meru Summit Trek',
-    detail: 'Arusha National Park · 4,566 m Peak · Signing Guide & Ranger',
+    perks: [
+      { icon: 'terrain', label: '4,566 m Peak' },
+      { icon: 'cabin', label: 'Mountain Huts' },
+      { icon: 'sign_language', label: 'Signing + Ranger' },
+    ],
+    rateNote: 'All-inclusive · Ideal Kili warm-up',
     href: '#booking-request',
   },
 ];
@@ -103,13 +138,13 @@ const includedItems = [
 function renderCard(pkg) {
   return `
     <article
-      class="fig-pkg-card lux-mag-card"
+      class="fig-pkg-card lux-exp-card"
       data-pkg-category="${pkg.category}"
       data-pkg-featured="${pkg.featured ? 'true' : 'false'}"
       ${pkg.featured ? '' : 'hidden'}
     >
-      <a class="lux-mag-card__link" href="${pkg.href}">
-        <div class="lux-mag-card__media">
+      <a class="lux-exp-card__link" href="${pkg.href}">
+        <div class="lux-exp-card__media">
           <img
             src="${pkg.image}"
             alt="${pkg.alt}"
@@ -118,17 +153,30 @@ function renderCard(pkg) {
             loading="lazy"
             decoding="async"
           />
+          <span class="lux-exp-card__price">${pkg.price}</span>
         </div>
-        <div class="lux-mag-card__meta">
-          <span class="lux-mag-card__duration">${pkg.duration}</span>
-          <span class="lux-mag-card__price">${pkg.price}</span>
+
+        <div class="lux-exp-card__body">
+          <p class="lux-exp-card__kicker">${pkg.kicker}</p>
+          <h3 class="lux-exp-card__title">${pkg.title}</h3>
+
+          <ul class="lux-exp-card__perks" role="list">
+            ${pkg.perks
+              .map(
+                (perk) =>
+                  `<li><span class="material-symbols-rounded" aria-hidden="true">${perk.icon}</span><span>${perk.label}</span></li>`,
+              )
+              .join('')}
+          </ul>
+
+          <div class="lux-exp-card__foot">
+            <span class="lux-exp-card__note">${pkg.rateNote}</span>
+            <span class="lux-exp-card__btn">
+              <span>Book</span>
+              <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
         </div>
-        <h3 class="lux-mag-card__title">${pkg.title}</h3>
-        <p class="lux-mag-card__detail">${pkg.detail}</p>
-        <span class="lux-mag-card__cta">
-          <span>Book Now</span>
-          <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
-        </span>
       </a>
     </article>
   `;
