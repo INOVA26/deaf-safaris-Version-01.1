@@ -1,5 +1,5 @@
 import portrait from '../../assets/images/about-mountain-portrait.jpg';
-import kiliTeamPhoto from '../../assets/images/hero/hero-real-kili-team.jpg';
+import aboutHeroBg from '../../assets/images/savannah-sunset.jpg';
 import safariSigningPhoto from '../../assets/images/hero/hero-real-safari-signing.jpg';
 import uhuruSummitPhoto from '../../assets/images/hero/hero-uhuru-summit.jpg';
 import kiliCampPhoto from '../../assets/images/hero/hero-real-kili-camp.jpg';
@@ -39,11 +39,11 @@ export function AboutPage() {
   <header class="lux-about-hero">
     <img
       class="lux-about-hero__bg"
-      src="${kiliTeamPhoto}"
+      src="${aboutHeroBg}"
       alt=""
       aria-hidden="true"
       width="1280"
-      height="960"
+      height="720"
       loading="lazy"
       decoding="async"
     />

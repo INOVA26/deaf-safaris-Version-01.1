@@ -5061,3 +5061,47 @@ body.about-page-view #page-banner {
   color: #ffffff;
   font-weight: 500;
 }
+
+/* Remove programmatic focus outline box on page headings & refine #about hero */
+#about-page-heading:focus,
+#page-banner h1:focus,
+main[tabindex='-1']:focus,
+section[tabindex='-1']:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+#about .lux-about-hero {
+  min-height: clamp(23rem, 50vh, 32rem) !important;
+  padding: 6.5rem clamp(1.25rem, 4vw, 3rem) 4rem !important;
+}
+
+#about .lux-about-hero__shade {
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 50%, rgb(14 11 9 / 42%) 0%, rgb(14 11 9 / 76%) 100%),
+    linear-gradient(180deg, rgb(14 11 9 / 46%) 0%, rgb(14 11 9 / 36%) 50%, rgb(14 11 9 / 78%) 100%) !important;
+}
+
+#about .lux-about-hero h2 {
+  font-size: clamp(2rem, 3.8vw, 3.1rem) !important;
+  line-height: 1.14 !important;
+  margin-bottom: 1rem !important;
+}
+
+#about .lux-about-hero__lead {
+  max-width: 38rem !important;
+  font-size: 0.94rem !important;
+  line-height: 1.75 !important;
+  color: rgb(255 255 255 / 88%) !important;
+}
+
+#about .lux-btn--ghost-light {
+  background: rgb(16 14 12 / 42%) !important;
+  border-color: rgb(255 255 255 / 55%) !important;
+  color: #ffffff !important;
+}
+
+#about .lux-btn--ghost-light:hover {
+  background: #ffffff !important;
+  color: #161412 !important;
+}
