@@ -74,41 +74,58 @@ export function AboutPage() {
     </div>
   </header>
 
-  <div id="about-story" tabindex="-1" class="lux-section">
-    <div class="lux-container lux-story__grid">
-      <div class="lux-story__copy">
+  <div id="about-story" tabindex="-1" class="lux-section lux-who">
+    <div class="lux-container lux-who__grid">
+      <div class="lux-who__copy">
+        <p class="lux-who__kicker">Kaloleni, Arusha · Tanzania</p>
         <p class="lux-script" ${text('aboutPage.story.eyebrow', 'Who We Are')}</p>
-        <h2 class="lux-title" ${html('aboutPage.story.heading', 'Not just the destination,<br />but the journey itself.')}</h2>
+        <h2 class="lux-title lux-who__title" ${html('aboutPage.story.heading', 'Not just the destination,<br /><em>but the journey itself.</em>')}</h2>
         <p class="lux-lead" ${text(
           'aboutPage.story.lead',
           'Deaf Safaris is your gateway to immersive, unforgettable travel experiences across Tanzania. Founded with a passion for exploration and a commitment to exceptional service, we have built a trusted name in Deaf-led adventure travel.',
         )}</p>
-        <p ${text(
+        <blockquote class="lux-who__manifesto">
+          Every briefing, wildlife sighting, and summit celebration is shared directly in ASL, BSL,
+          TSL, or International Sign — personal, unhurried, and completely barrier-free.
+        </blockquote>
+        <p class="lux-who__body" ${text(
           'aboutPage.story.body',
-          'At Deaf Safaris, we believe travel is never just about reaching a destination — it is about every shared moment along the way. From our base in Kaloleni, Arusha, CEO Ernest Josephat and our local signing team lead private Mount Kilimanjaro climbs and tailor-made Serengeti, Ngorongoro, Tarangire, and Zanzibar safaris with zero communication barriers.',
+          'From our home base in Kaloleni, Arusha, CEO Ernest Josephat and our local signing team craft private Mount Kilimanjaro climbs and Northern Circuit safaris across Serengeti, Ngorongoro, Tarangire, and Zanzibar.',
         )}</p>
-        <div class="lux-story__actions">
-          <a class="lux-text-link" href="#enquiries">
+        <div class="lux-who__actions">
+          <a class="lux-btn" href="#enquiries">
             <span ${text('aboutPage.story.cta', 'Tell us what matters to you')}</span>
           </a>
         </div>
       </div>
 
-      <figure class="lux-story__media" data-i18n-aria-label="aboutPage.float.aria" aria-label="Founder at Kilimanjaro summit">
-        <img
-          src="${portrait}"
-          data-i18n-alt="aboutPage.float.alt"
-          alt="A smiling traveller in a blue jacket and red hat standing on snow near Kilimanjaro's glaciers."
-          width="581"
-          height="839"
-          loading="lazy"
-          decoding="async"
-        />
-        <figcaption class="lux-story__caption">
-          <span ${text('aboutPage.float.label', 'Spirit of adventure')}</span> —
-          <strong ${html('aboutPage.float.caption', "The view is better when it's shared.")}</strong>
-        </figcaption>
-      </figure>
+      <div class="lux-who__collage">
+        <div class="lux-who__main-photo">
+          <img
+            src="${safariSigningPhoto}"
+            alt="A Deaf Safaris guide and travellers sharing stories in sign language overlooking the Tanzanian savannah."
+            width="1280"
+            height="719"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figure class="lux-who__inset" data-i18n-aria-label="aboutPage.float.aria" aria-label="Founder at Kilimanjaro summit">
+          <img
+            src="${portrait}"
+            data-i18n-alt="aboutPage.float.alt"
+            alt="A smiling traveller in a blue jacket and red hat standing on snow near Kilimanjaro's glaciers."
+            width="581"
+            height="839"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption class="lux-who__inset-cap">
+            <span ${text('aboutPage.float.label', 'Ernest Josephat')}</span>
+            <strong ${html('aboutPage.float.caption', 'Founder &amp; CEO · Arusha')}</strong>
+          </figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 
