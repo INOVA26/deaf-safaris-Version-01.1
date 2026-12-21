@@ -6,12 +6,12 @@ import { Chat, initChat } from './components/layout/Chat.js';
 import { FloatingWhatsApp } from './components/layout/FloatingWhatsApp.js';
 
 // Active homepage sections (in visual order)
-import { Hero, SafariPlanner, initHeroPlanner } from './components/home/Hero.js';
-import { About, ReasonsAndReady } from './components/home/HomeStory.js';
+import { Hero, initHeroPlanner } from './components/home/Hero.js';
+import { About } from './components/home/HomeStory.js';
 import {
-  IndividualTour,
-  AnimalsYouMeet,
-} from './components/home/IndividualTourAndWildlife.js';
+  ParallaxQuoteBand,
+  ParallaxAdventureBand,
+} from './components/home/ParallaxScrollBands.js';
 import {
   PopularPackages,
   initPopularPackages,
@@ -20,16 +20,11 @@ import {
   CulturalHeritage,
   initCulturalHeritage,
 } from './components/home/CulturalHeritage.js';
-import { AdditionalServices } from './components/home/AdditionalServices.js';
 import { Testimonials, initTestimonials } from './components/home/Testimonials.js';
 import {
   KilimanjaroFeatures,
   initKilimanjaroFeatures,
 } from './components/home/KilimanjaroFeatures.js';
-import {
-  WhatWeOfferDestinations,
-  initWhatWeOfferDestinations,
-} from './components/home/WhatWeOfferDestinations.js';
 import { JourneyCta } from './components/home/JourneyCta.js';
 
 // Dedicated inner pages (routed by hash in syncPageView)
@@ -82,16 +77,12 @@ app.innerHTML = `
       <div id="page-banner" hidden></div>
       ${Hero()}
       ${About()}
+      ${ParallaxQuoteBand()}
       ${PopularPackages()}
       ${KilimanjaroFeatures()}
-      ${IndividualTour()}
-      ${AdditionalServices()}
-      ${ReasonsAndReady()}
-      ${AnimalsYouMeet()}
-      ${Testimonials()}
-      ${WhatWeOfferDestinations()}
+      ${ParallaxAdventureBand()}
       ${CulturalHeritage()}
-      ${SafariPlanner()}
+      ${Testimonials()}
       ${JourneyCta()}
       ${BookingRequest()}
       ${TravelInsights()}
@@ -133,7 +124,6 @@ const disposeReviews = initReviews();
 const disposePopularPackages = initPopularPackages();
 initCulturalHeritage();
 initTestimonials();
-const disposeWhatWeOfferDestinations = initWhatWeOfferDestinations();
 const disposeKilimanjaroFeatures = initKilimanjaroFeatures();
 const disposeTravelInsights = initTravelInsights();
 const disposeBookingRequest = initBookingRequest();
@@ -201,7 +191,6 @@ if (import.meta.hot) {
     disposePhotoGallery();
     disposeReviews();
     disposePopularPackages();
-    disposeWhatWeOfferDestinations();
     disposeKilimanjaroFeatures();
     disposeTravelInsights();
     disposeBookingRequest();

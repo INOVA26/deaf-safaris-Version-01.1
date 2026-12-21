@@ -4,6 +4,7 @@ import safariSigningPhoto from '../../assets/images/hero/hero-real-safari-signin
 import uhuruSummitPhoto from '../../assets/images/hero/hero-uhuru-summit.jpg';
 import kiliCampPhoto from '../../assets/images/hero/hero-real-kili-camp.jpg';
 import gallery1 from '../../assets/images/safari-elephants.jpg';
+import aboutParallaxBg from '../../assets/images/savannah-sunset.jpg';
 import { Guides } from '../home/Guides.js';
 
 const text = (key, fallback) => `data-i18n="${key}">${fallback}`;
@@ -155,6 +156,21 @@ export function AboutPage() {
           <span class="lux-about-stat__label" ${text('aboutPage.stat.deafLed', 'Deaf-led local Arusha outfitter')}</span>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div
+    class="amani-parallax amani-parallax--quote"
+    style="--amani-bg: url('${aboutParallaxBg}')"
+    aria-label="Deaf Safaris spirit"
+  >
+    <div class="amani-parallax__scrim" aria-hidden="true"></div>
+    <div class="lux-container amani-parallax__inner">
+      <blockquote class="amani-parallax__blockquote">
+        “Every safari is personal, every climb is shared in sign, and every guest leaves Arusha as
+        part of our family.”
+      </blockquote>
+      <p class="amani-parallax__cite">— Ernest Josephat, Founder &amp; CEO</p>
     </div>
   </div>
 

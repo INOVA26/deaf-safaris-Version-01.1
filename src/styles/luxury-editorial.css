@@ -4059,77 +4059,89 @@ body.about-page-view #page-banner {
 }
 
 /* ============================================================================
-   21. MEETING OUR TEAM — 4-COLUMN CIRCULAR PROFILE AVATARS
+   21. MEETING OUR TEAM — TALL EDITORIAL PORTRAIT CARDS (Amani Afrika Polish)
    ============================================================================ */
 
 .fig-team {
-  background: #ffffff !important;
-  border-top: 1px solid #efece6;
+  background: #faf8f4 !important;
+  border-top: 1px solid #ece7de;
 }
 
 .fig-team__grid {
   display: grid !important;
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  gap: clamp(1.5rem, 3vw, 2.5rem) !important;
+  gap: clamp(1.25rem, 2vw, 1.75rem) !important;
 }
 
 .fig-team__card {
   display: flex !important;
   flex-direction: column !important;
-  align-items: center !important;
-  text-align: center !important;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  padding: 0.5rem 0.25rem !important;
+  align-items: stretch !important;
+  text-align: left !important;
+  background: #ffffff !important;
+  border: 1px solid #e8e2d7 !important;
+  border-radius: 0.75rem !important;
+  overflow: hidden !important;
+  box-shadow: 0 12px 28px rgb(24 20 16 / 5%) !important;
+  padding: 0 !important;
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms ease,
+    border-color 260ms ease !important;
+}
+
+.fig-team__card:hover {
+  transform: translateY(-5px) !important;
+  border-color: #d7c3a3 !important;
+  box-shadow: 0 22px 44px rgb(24 20 16 / 10%) !important;
 }
 
 .fig-team__photo {
-  width: 7.75rem !important;
-  height: 7.75rem !important;
-  aspect-ratio: 1 / 1 !important;
-  border-radius: 50% !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 4 / 4.3 !important;
+  border-radius: 0 !important;
   overflow: hidden !important;
-  border: 3px solid #f4efe6 !important;
-  outline: 1.5px solid var(--lux-gold) !important;
-  box-shadow: 0 12px 26px rgb(24 20 16 / 10%) !important;
-  margin: 0 auto 1.25rem !important;
-  transition: transform 240ms ease, box-shadow 240ms ease !important;
-}
-
-.fig-team__card:hover .fig-team__photo {
-  transform: translateY(-4px) !important;
-  box-shadow: 0 18px 34px rgb(108 66 41 / 18%) !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  background: #1a1714 !important;
 }
 
 .fig-team__photo img {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
-  object-position: center 22% !important;
+  object-position: center 20% !important;
   display: block !important;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.fig-team__card:hover .fig-team__photo img {
+  transform: scale(1.05) !important;
 }
 
 .fig-team__info {
-  padding: 0 !important;
+  padding: 1.25rem 1.3rem 1.4rem !important;
 }
 
 .fig-team__info h3 {
-  margin: 0 0 0.25rem !important;
-  font-family: var(--lux-font-sans) !important;
-  font-size: 0.96rem !important;
+  margin: 0 0 0.22rem !important;
+  font-family: var(--lux-font-serif) !important;
+  font-size: 1.2rem !important;
   font-weight: 600 !important;
-  letter-spacing: 0.04em !important;
-  text-transform: uppercase !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
   color: var(--lux-ink) !important;
 }
 
 .fig-team__role {
-  margin: 0 0 0.65rem !important;
+  margin: 0 0 0.7rem !important;
   font-family: var(--lux-font-sans) !important;
-  font-size: 0.74rem !important;
+  font-size: 0.68rem !important;
   font-weight: 600 !important;
-  letter-spacing: 0.1em !important;
+  letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
   color: var(--lux-brown) !important;
 }
@@ -4137,13 +4149,13 @@ body.about-page-view #page-banner {
 .fig-team__bio {
   margin: 0 !important;
   font-family: var(--lux-font-sans) !important;
-  font-size: 0.82rem !important;
+  font-size: 0.8rem !important;
   font-weight: 300 !important;
   line-height: 1.68 !important;
   color: var(--lux-muted) !important;
 }
 
-@media (max-width: 60rem) {
+@media (max-width: 64rem) {
   .fig-team__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
@@ -4852,4 +4864,152 @@ body.about-page-view #page-banner {
   border-color: #e5b654;
   color: #141210;
   gap: 0.45rem;
+}
+
+/* ============================================================================
+   24. AMANI AFRIKA FIXED-PARALLAX SCROLL WINDOWS & HORIZONS BAND
+   ============================================================================ */
+
+.amani-parallax {
+  position: relative;
+  min-height: clamp(21rem, 48vh, 30rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(4rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3rem);
+  background-color: #12100e;
+  background-image: var(--amani-bg);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.amani-parallax--cta {
+  min-height: clamp(19rem, 42vh, 26rem);
+}
+
+.amani-parallax__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(10 8 6 / 52%) 0%,
+    rgb(10 8 6 / 44%) 50%,
+    rgb(10 8 6 / 62%) 100%
+  );
+  pointer-events: none;
+}
+
+.amani-parallax__scrim--soft {
+  background: linear-gradient(
+    180deg,
+    rgb(10 8 6 / 26%) 0%,
+    rgb(10 8 6 / 22%) 50%,
+    rgb(10 8 6 / 46%) 100%
+  );
+}
+
+.amani-parallax__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.amani-parallax__blockquote {
+  margin: 0 0 1.25rem;
+  font-family: var(--lux-font-serif);
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: #ffffff;
+  text-shadow: 0 3px 18px rgb(0 0 0 / 48%);
+}
+
+.amani-parallax__cite {
+  margin: 0;
+  font-family: var(--lux-font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f3d185;
+}
+
+.amani-horizons__intro {
+  background: #ffffff;
+  padding: clamp(4rem, 7vw, 5.75rem) clamp(1.25rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.amani-horizons__intro-inner {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.amani-horizons__kicker {
+  margin: 0 0 0.2rem;
+  font-family: var(--lux-font-sans);
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--lux-brown);
+}
+
+.amani-horizons__script {
+  margin: 0 0 1.35rem;
+  font-family: var(--lux-font-script);
+  font-size: clamp(2.5rem, 4.8vw, 3.85rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--lux-ink);
+}
+
+.amani-horizons__copy {
+  margin: 0 auto;
+  max-width: 39rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.88rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--lux-muted);
+}
+
+.amani-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.78rem 2.25rem;
+  border: 1.5px solid #ffffff;
+  border-radius: 2px;
+  background: rgb(16 14 12 / 26%);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-family: var(--lux-font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease;
+}
+
+.amani-outline-btn:hover {
+  background: #ffffff;
+  color: #161412;
+}
+
+@media (hover: none), (max-width: 60rem) {
+  .amani-parallax {
+    background-attachment: scroll;
+  }
 }
