@@ -11,17 +11,18 @@ const packages = [
     id: 'safari-5d',
     category: 'safari',
     featured: true,
+    tag: 'Most Popular',
     badge: '5 Days · 4 Nights',
     image: serengetiPhoto,
     alt: 'Golden plains and distant mountains in Serengeti National Park at dusk.',
-    route: 'Arusha · Tarangire · Serengeti · Ngorongoro',
-    title: '5-Day / 4-Night Tanzania Safari',
-    tiers: [
-      { label: '1 Guest', rate: '$2,300' },
-      { label: '4 Guests', rate: '$1,650/pp' },
-      { label: '6 Guests', rate: '$1,550/pp' },
+    route: 'Tarangire · Serengeti · Ngorongoro',
+    title: '5-Day Northern Circuit Safari',
+    specs: [
+      { label: '1 Guest', value: '$2,300' },
+      { label: '4 Guests', value: '$1,650/pp' },
+      { label: '6 Guests', value: '$1,550/pp' },
     ],
-    priceLabel: 'From',
+    priceLabel: 'Starting from',
     price: '$1,550',
     unit: '/ person',
     href: '#booking-request',
@@ -30,32 +31,38 @@ const packages = [
     id: 'kili-machame',
     category: 'mountain',
     featured: true,
+    tag: 'Signature Climb',
     badge: '7 Days · 6 Nights',
     image: kilimanjaro1Photo,
     alt: 'Snow-capped Mount Kilimanjaro rising above highland plains.',
-    route: 'Kilimanjaro N.P. · Scenic "Whiskey" Route',
-    title: 'Kilimanjaro — Machame Route',
-    highlight: 'WFR Signing Guides · Meals · Bottled Oxygen',
-    priceLabel: 'Per person',
+    route: 'Mount Kilimanjaro · Machame Route',
+    title: 'Kilimanjaro Machame Summit',
+    specs: [
+      { label: 'Summit', value: '5,895 m' },
+      { label: 'Safety', value: 'WFR + O₂' },
+      { label: 'Style', value: 'Tented Camp' },
+    ],
+    priceLabel: 'All-inclusive',
     price: '$2,250',
-    unit: '',
+    unit: '/ person',
     href: '#booking-request',
   },
   {
     id: 'safari-3d',
     category: 'safari',
     featured: true,
+    tag: 'Short Escape',
     badge: '3 Days · 2 Nights',
     image: ngorongoroPhoto,
     alt: 'Wild elephants and safari vehicles crossing the savannah in Tanzania.',
-    route: 'Arusha · Tarangire · Ngorongoro Crater',
-    title: '3-Day / 2-Night Classic Safari',
-    tiers: [
-      { label: '1 Guest', rate: '$1,300' },
-      { label: '4 Guests', rate: '$860/pp' },
-      { label: '6 Guests', rate: '$600/pp' },
+    route: 'Tarangire · Ngorongoro Crater',
+    title: '3-Day Classic Tanzania Safari',
+    specs: [
+      { label: '1 Guest', value: '$1,300' },
+      { label: '4 Guests', value: '$860/pp' },
+      { label: '6 Guests', value: '$600/pp' },
     ],
-    priceLabel: 'From',
+    priceLabel: 'Starting from',
     price: '$600',
     unit: '/ person',
     href: '#booking-request',
@@ -64,60 +71,80 @@ const packages = [
     id: 'kili-lemosho',
     category: 'mountain',
     featured: false,
+    tag: 'Best Acclimatisation',
     badge: '8 Days · 7 Nights',
     image: kilimanjaro2Photo,
     alt: 'Climbers ascending the scenic western slopes of Mount Kilimanjaro.',
-    route: 'Kilimanjaro N.P. · Best Acclimatisation',
-    title: 'Kilimanjaro — Lemosho Route',
-    highlight: 'WFR Signing Guides · Full Camp & Meals',
-    priceLabel: 'Per person',
+    route: 'Mount Kilimanjaro · Lemosho Route',
+    title: 'Kilimanjaro Lemosho Expedition',
+    specs: [
+      { label: 'Summit', value: '5,895 m' },
+      { label: 'Safety', value: 'WFR + O₂' },
+      { label: 'Style', value: 'Full Camp' },
+    ],
+    priceLabel: 'All-inclusive',
     price: '$2,380',
-    unit: '',
+    unit: '/ person',
     href: '#booking-request',
   },
   {
     id: 'kili-marangu',
     category: 'mountain',
     featured: false,
+    tag: 'Hut Route',
     badge: '6 Days · 5 Nights',
     image: kilimanjaro3Photo,
     alt: 'High-altitude alpine trail leading toward Uhuru Peak on Kilimanjaro.',
-    route: 'Kilimanjaro N.P. · Mountain Hut Trail',
-    title: 'Kilimanjaro — Marangu Route',
-    highlight: 'WFR Signing Guides · Sleeping Huts & Meals',
-    priceLabel: 'Per person',
+    route: 'Mount Kilimanjaro · Marangu Route',
+    title: 'Kilimanjaro Marangu Trail',
+    specs: [
+      { label: 'Summit', value: '5,895 m' },
+      { label: 'Safety', value: 'WFR + O₂' },
+      { label: 'Style', value: 'Mountain Huts' },
+    ],
+    priceLabel: 'All-inclusive',
     price: '$1,850',
-    unit: '',
+    unit: '/ person',
     href: '#booking-request',
   },
   {
     id: 'kili-rongai',
     category: 'mountain',
     featured: false,
+    tag: 'Quiet North',
     badge: '7 Days · 6 Nights',
     image: kilimanjaroMainPhoto,
     alt: 'Quiet northern approach toward the snow-capped summit of Mount Kilimanjaro.',
-    route: 'Kilimanjaro N.P. · Quiet Northern Trail',
-    title: 'Kilimanjaro — Rongai Route',
-    highlight: 'WFR Signing Guides · Dry Scenic Wilderness',
-    priceLabel: 'Per person',
+    route: 'Mount Kilimanjaro · Rongai Route',
+    title: 'Kilimanjaro Rongai Wilderness',
+    specs: [
+      { label: 'Summit', value: '5,895 m' },
+      { label: 'Safety', value: 'WFR + O₂' },
+      { label: 'Style', value: 'Tented Camp' },
+    ],
+    priceLabel: 'All-inclusive',
     price: '$2,000',
-    unit: '',
+    unit: '/ person',
     href: '#booking-request',
   },
   {
     id: 'mount-meru',
     category: 'mountain',
     featured: false,
+    tag: 'Acclimatisation Trek',
     badge: '4 Days · 3 Nights',
     image: arushaPhoto,
     alt: 'Mount Meru rising above the lush forest of Arusha National Park.',
-    route: 'Arusha National Park · 4,566 m Peak',
+    route: 'Arusha National Park · 4,566 m',
     title: 'Mount Meru Summit Trek',
-    highlight: 'WFR Signing Guides · Armed Ranger & Huts',
-    priceLabel: 'Per person',
+    specs: [
+      { label: 'Summit', value: '4,566 m' },
+      { label: 'Guide', value: 'Signing + Ranger' },
+      { label: 'Style', value: 'Mountain Huts' },
+    ],
+    priceLabel: 'All-inclusive',
     price: '$1,000',
-    unit: '',
+    unit: '/ person',
     href: '#booking-request',
   },
 ];
@@ -130,42 +157,49 @@ const includedItems = [
 ];
 
 function renderCard(pkg) {
-  const detailsMarkup = pkg.tiers
-    ? `<div class="fig-pkg-tiers" aria-label="Group rates per person">
-        ${pkg.tiers
-          .map(
-            (t) =>
-              `<div class="fig-pkg-tier"><span>${t.label}</span><strong>${t.rate}</strong></div>`,
-          )
-          .join('')}
-      </div>`
-    : `<p class="fig-pkg-card__highlight">${pkg.highlight}</p>`;
-
   return `
     <article
-      class="fig-pkg-card"
+      class="fig-pkg-card lux-tour-card"
       data-pkg-category="${pkg.category}"
       data-pkg-featured="${pkg.featured ? 'true' : 'false'}"
       ${pkg.featured ? '' : 'hidden'}
     >
-      <div class="fig-pkg-card__media">
+      <div class="lux-tour-card__media">
         <img
           src="${pkg.image}"
           alt="${pkg.alt}"
           width="640"
-          height="400"
+          height="460"
           loading="lazy"
           decoding="async"
         />
-        <span class="fig-pkg-card__badge">${pkg.badge}</span>
+        <div class="lux-tour-card__scrim" aria-hidden="true"></div>
+        <span class="lux-tour-card__duration">${pkg.badge}</span>
+        <span class="lux-tour-card__tag">${pkg.tag}</span>
       </div>
-      <div class="fig-pkg-card__body">
-        <p class="fig-pkg-card__route">${pkg.route}</p>
+      <div class="lux-tour-card__body">
+        <p class="lux-tour-card__route">
+          <span class="material-symbols-rounded" aria-hidden="true">location_on</span>
+          <span>${pkg.route}</span>
+        </p>
         <h3>${pkg.title}</h3>
-        ${detailsMarkup}
-        <div class="fig-pkg-card__foot">
-          <span class="fig-pkg-card__price">${pkg.priceLabel} <strong>${pkg.price}</strong>${pkg.unit ? ` ${pkg.unit}` : ''}</span>
-          <a class="lux-text-link" href="${pkg.href}">Book Now</a>
+        <div class="lux-tour-card__specs" aria-label="Package highlights and rates">
+          ${pkg.specs
+            .map(
+              (spec) =>
+                `<div class="lux-tour-card__spec"><span>${spec.label}</span><strong>${spec.value}</strong></div>`,
+            )
+            .join('')}
+        </div>
+        <div class="lux-tour-card__foot">
+          <div class="lux-tour-card__price-wrap">
+            <span class="lux-tour-card__price-label">${pkg.priceLabel}</span>
+            <p class="lux-tour-card__price"><strong>${pkg.price}</strong> <span>${pkg.unit}</span></p>
+          </div>
+          <a class="lux-tour-card__cta" href="${pkg.href}">
+            <span>Book Now</span>
+            <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+          </a>
         </div>
       </div>
     </article>
