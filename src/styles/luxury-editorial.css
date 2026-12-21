@@ -5391,3 +5391,274 @@ section[tabindex='-1']:focus {
     display: none !important;
   }
 }
+
+/* ============================================================================
+   27. DIRECT EMAIL ERNEST MODAL (.lux-email-modal)
+   ============================================================================ */
+
+body.lux-modal-open {
+  overflow: hidden;
+}
+
+.lux-email-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.lux-email-modal[hidden] {
+  display: none !important;
+}
+
+.lux-email-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(12 10 8 / 72%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.lux-email-modal__card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 34rem);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: clamp(1.5rem, 3.2vw, 2.25rem);
+  border-radius: 1.15rem;
+  background: #fbfaf8;
+  border: 1px solid rgb(108 66 41 / 18%);
+  box-shadow: 0 32px 80px rgb(0 0 0 / 38%);
+  color: var(--lux-ink);
+}
+
+.lux-email-modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgb(24 20 16 / 12%);
+  background: #ffffff;
+  color: var(--lux-ink);
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.lux-email-modal__close:hover {
+  background: #f1ebe2;
+  transform: scale(1.05);
+}
+
+.lux-email-modal__head {
+  margin-bottom: 1.35rem;
+  padding-right: 2rem;
+}
+
+.lux-email-modal__kicker {
+  display: inline-block;
+  margin-bottom: 0.3rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lux-brown);
+}
+
+.lux-email-modal__head h2 {
+  margin: 0 0 0.45rem;
+  font-family: var(--lux-font-serif);
+  font-size: clamp(1.55rem, 2.8vw, 1.95rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--lux-ink);
+}
+
+.lux-email-modal__to {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.84rem;
+  color: var(--lux-muted);
+}
+
+.lux-email-modal__to strong {
+  color: var(--lux-ink);
+  font-weight: 600;
+}
+
+.lux-email-modal__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgb(108 66 41 / 25%);
+  background: #f4eee4;
+  color: var(--lux-brown);
+  font-family: var(--lux-font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.lux-email-modal__copy .material-symbols-rounded {
+  font-size: 0.92rem;
+}
+
+.lux-email-modal__copy:hover {
+  background: #eadfce;
+}
+
+.lux-email-modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.lux-email-modal__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.lux-email-modal__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.lux-email-modal__field span {
+  font-family: var(--lux-font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #4b4137;
+}
+
+.lux-email-modal__field input,
+.lux-email-modal__field textarea {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border-radius: 0.6rem;
+  border: 1px solid #d9cfc2;
+  background: #ffffff;
+  font-family: var(--lux-font-sans);
+  font-size: 0.9rem;
+  color: var(--lux-ink);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.lux-email-modal__field input:focus,
+.lux-email-modal__field textarea:focus {
+  outline: none;
+  border-color: var(--lux-brown);
+  box-shadow: 0 0 0 3px rgb(108 66 41 / 14%);
+}
+
+.lux-email-modal__status {
+  margin: 0;
+  padding: 0.75rem 0.95rem;
+  border-radius: 0.6rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.lux-email-modal__status.is-success {
+  background: #ebf7ee;
+  border: 1px solid #b8e0c2;
+  color: #175c2c;
+}
+
+.lux-email-modal__status.is-error {
+  background: #fdf2ee;
+  border: 1px solid #f2c4b3;
+  color: #8c2d19;
+}
+
+.lux-email-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.lux-email-modal__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.78rem 1.4rem;
+  border-radius: 999px;
+  border: 0;
+  background: var(--lux-brown);
+  color: #ffffff;
+  font-family: var(--lux-font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.lux-email-modal__submit:hover:not(:disabled) {
+  background: #53311d;
+  transform: translateY(-1px);
+}
+
+.lux-email-modal__submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.lux-email-modal__gmail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.74rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid rgb(108 66 41 / 32%);
+  background: transparent;
+  color: var(--lux-brown);
+  font-family: var(--lux-font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 200ms ease;
+}
+
+.lux-email-modal__gmail:hover {
+  background: #f4eee4;
+}
+
+.lux-email-modal__submit .material-symbols-rounded,
+.lux-email-modal__gmail .material-symbols-rounded {
+  font-size: 1.05rem;
+}
+
+@media (max-width: 34rem) {
+  .lux-email-modal__row {
+    grid-template-columns: 1fr;
+  }
+
+  .lux-email-modal__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

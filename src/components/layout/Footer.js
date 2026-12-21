@@ -115,14 +115,53 @@ export function Footer() {
 export function initFooter() {
   const form = document.querySelector('[data-footer-updates]');
   if (!form) return () => {};
-  const onSubmit = (event) => {
+  const button = form.querySelector('button[type="submit"]');
+  const onSubmit = async (event) => {
     event.preventDefault();
     const data = new FormData(form);
     const email = String(data.get('email') || '').trim();
-    const body = encodeURIComponent(
-      `Please send me Deaf Safaris travel updates at ${email}.`,
-    );
-    window.location.href = `mailto:info@deafsafaris.com?subject=Travel%20updates&body=${body}`;
+    if (!email) return;
+
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'Sending...';
+    }
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/info@deafsafaris.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          email,
+          _replyto: email,
+          _subject: '[Deaf Safaris Website] Newsletter Subscription',
+          message: `Please send Deaf Safaris travel updates to ${email}.`,
+        }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      form.reset();
+      if (button) button.textContent = 'Subscribed!';
+    } catch {
+      const body = encodeURIComponent(
+        `Please send me Deaf Safaris travel updates at ${email}.`,
+      );
+      window.open(
+        `https://mail.google.com/mail/?view=cm&fs=1&to=info@deafsafaris.com&su=Travel%20updates&body=${body}`,
+        '_blank',
+        'noopener,noreferrer',
+      );
+      if (button) button.textContent = 'Subscribe';
+    } finally {
+      if (button) {
+        button.disabled = false;
+        window.setTimeout(() => {
+          button.textContent = 'Subscribe';
+        }, 3000);
+      }
+    }
   };
   form.addEventListener('submit', onSubmit);
   return () => form.removeEventListener('submit', onSubmit);

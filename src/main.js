@@ -4,6 +4,7 @@ import { PageBanner } from './components/layout/PageBanner.js';
 import { Footer, initFooter } from './components/layout/Footer.js';
 import { Chat, initChat } from './components/layout/Chat.js';
 import { FloatingWhatsApp } from './components/layout/FloatingWhatsApp.js';
+import { EmailModal, initEmailModal } from './components/layout/EmailModal.js';
 
 // Active homepage sections (in visual order)
 import { Hero, SafariPlanner, initHeroPlanner } from './components/home/Hero.js';
@@ -110,6 +111,7 @@ app.innerHTML = `
   ${Footer()}
   ${Chat()}
   ${FloatingWhatsApp()}
+  ${EmailModal()}
 `;
 
 const disposeResponsiveRows = initResponsiveRows();
@@ -118,6 +120,7 @@ const disposeTourDisclosure = initTourDisclosure();
 const disposeScrollReveal = initScrollReveal();
 const disposeFooter = initFooter();
 const disposeChat = initChat();
+const disposeEmailModal = initEmailModal();
 const disposeHeroBackdrop = initHeroBackdrop(document.querySelector('.hero'));
 const heroVideo = document.querySelector('#home .hero__video');
 if (heroVideo) {
@@ -195,6 +198,7 @@ if (import.meta.hot) {
     disposeHeader();
     disposeFooter();
     disposeChat();
+    disposeEmailModal();
     disposeHeroBackdrop();
     disposeAboutPage();
     disposeDestinationPages();
