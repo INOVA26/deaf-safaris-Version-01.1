@@ -11,91 +11,84 @@ const packages = [
     id: 'safari-5d',
     category: 'safari',
     featured: true,
-    badge: '5 Days · 4 Nights',
-    priceBadge: 'From $1,550',
+    duration: '5 Days · 4 Nights',
+    price: 'From $1,550',
     image: safariGiraffesPhoto,
     alt: 'Giraffes walking across the golden plains of Serengeti National Park.',
-    route: 'Tarangire · Serengeti · Ngorongoro',
     title: '5-Day Northern Circuit Safari',
-    meta: '1 Guest $2,300 · 4 Guests $1,650 · 6 Guests $1,550 / pp',
+    detail: 'Tarangire, Serengeti & Ngorongoro · 1p $2,300 · 4p $1,650 · 6p $1,550',
     href: '#booking-request',
   },
   {
     id: 'kili-machame',
     category: 'mountain',
     featured: true,
-    badge: '7 Days · 6 Nights',
-    priceBadge: '$2,250 / pp',
+    duration: '7 Days · 6 Nights',
+    price: '$2,250 / pp',
     image: kiliSunrisePhoto,
     alt: 'Climbers ascending snow-capped Mount Kilimanjaro under a golden sunrise.',
-    route: 'Mount Kilimanjaro · Machame Route',
     title: 'Kilimanjaro Machame Summit',
-    meta: '5,895 m Uhuru Peak · WFR Signing Guides · Bottled Oxygen',
+    detail: '5,895 m Uhuru Peak · WFR Signing Guides, Meals & Bottled Oxygen',
     href: '#booking-request',
   },
   {
     id: 'safari-3d',
     category: 'safari',
     featured: true,
-    badge: '3 Days · 2 Nights',
-    priceBadge: 'From $600',
+    duration: '3 Days · 2 Nights',
+    price: 'From $600',
     image: ngorongoroElephantsPhoto,
     alt: 'Wild elephants beside safari Land Cruisers in northern Tanzania.',
-    route: 'Tarangire · Ngorongoro Crater',
     title: '3-Day Classic Tanzania Safari',
-    meta: '1 Guest $1,300 · 4 Guests $860 · 6 Guests $600 / pp',
+    detail: 'Tarangire & Ngorongoro Crater · 1p $1,300 · 4p $860 · 6p $600',
     href: '#booking-request',
   },
   {
     id: 'kili-lemosho',
     category: 'mountain',
     featured: false,
-    badge: '8 Days · 7 Nights',
-    priceBadge: '$2,380 / pp',
+    duration: '8 Days · 7 Nights',
+    price: '$2,380 / pp',
     image: kiliTeamPhoto,
     alt: 'Deaf Safaris climbers celebrating above the clouds on Mount Kilimanjaro.',
-    route: 'Mount Kilimanjaro · Lemosho Route',
     title: 'Kilimanjaro Lemosho Expedition',
-    meta: 'Best Acclimatisation · WFR Signing Guides · Full Camp',
+    detail: 'Best Acclimatisation Route · WFR Signing Guides & Full Camp',
     href: '#booking-request',
   },
   {
     id: 'kili-marangu',
     category: 'mountain',
     featured: false,
-    badge: '6 Days · 5 Nights',
-    priceBadge: '$1,850 / pp',
+    duration: '6 Days · 5 Nights',
+    price: '$1,850 / pp',
     image: kiliPeakPhoto,
     alt: 'Snow-capped Mount Kilimanjaro rising above the Tanzanian clouds.',
-    route: 'Mount Kilimanjaro · Marangu Route',
     title: 'Kilimanjaro Marangu Trail',
-    meta: 'Mountain Sleeping Huts · WFR Signing Guides · All Meals',
+    detail: 'Mountain Sleeping Huts · WFR Signing Guides & All Meals',
     href: '#booking-request',
   },
   {
     id: 'kili-rongai',
     category: 'mountain',
     featured: false,
-    badge: '7 Days · 6 Nights',
-    priceBadge: '$2,000 / pp',
+    duration: '7 Days · 6 Nights',
+    price: '$2,000 / pp',
     image: kiliTrailPhoto,
     alt: 'Climbers trekking the quiet northern wilderness trail of Kilimanjaro.',
-    route: 'Mount Kilimanjaro · Rongai Route',
     title: 'Kilimanjaro Rongai Wilderness',
-    meta: 'Quiet Northern Trail · WFR Signing Guides · Tented Camp',
+    detail: 'Quiet Northern Trail · WFR Signing Guides & Tented Camp',
     href: '#booking-request',
   },
   {
     id: 'mount-meru',
     category: 'mountain',
     featured: false,
-    badge: '4 Days · 3 Nights',
-    priceBadge: '$1,000 / pp',
+    duration: '4 Days · 3 Nights',
+    price: '$1,000 / pp',
     image: meruGiraffePhoto,
     alt: 'Giraffe and lush montane forest beneath Mount Meru in Arusha National Park.',
-    route: 'Arusha National Park · 4,566 m',
     title: 'Mount Meru Summit Trek',
-    meta: '4,566 m Peak · Signing Guide & Armed Ranger · Huts',
+    detail: 'Arusha National Park · 4,566 m Peak · Signing Guide & Ranger',
     href: '#booking-request',
   },
 ];
@@ -110,36 +103,33 @@ const includedItems = [
 function renderCard(pkg) {
   return `
     <article
-      class="fig-pkg-card lux-poster-card"
+      class="fig-pkg-card lux-mag-card"
       data-pkg-category="${pkg.category}"
       data-pkg-featured="${pkg.featured ? 'true' : 'false'}"
       ${pkg.featured ? '' : 'hidden'}
     >
-      <img
-        class="lux-poster-card__img"
-        src="${pkg.image}"
-        alt="${pkg.alt}"
-        width="640"
-        height="680"
-        loading="lazy"
-        decoding="async"
-      />
-      <div class="lux-poster-card__scrim" aria-hidden="true"></div>
-
-      <div class="lux-poster-card__top">
-        <span class="lux-poster-card__pill">${pkg.badge}</span>
-        <span class="lux-poster-card__price">${pkg.priceBadge}</span>
-      </div>
-
-      <div class="lux-poster-card__bottom">
-        <p class="lux-poster-card__route">${pkg.route}</p>
-        <h3>${pkg.title}</h3>
-        <p class="lux-poster-card__meta">${pkg.meta}</p>
-        <a class="lux-poster-card__cta" href="${pkg.href}">
+      <a class="lux-mag-card__link" href="${pkg.href}">
+        <div class="lux-mag-card__media">
+          <img
+            src="${pkg.image}"
+            alt="${pkg.alt}"
+            width="640"
+            height="400"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="lux-mag-card__meta">
+          <span class="lux-mag-card__duration">${pkg.duration}</span>
+          <span class="lux-mag-card__price">${pkg.price}</span>
+        </div>
+        <h3 class="lux-mag-card__title">${pkg.title}</h3>
+        <p class="lux-mag-card__detail">${pkg.detail}</p>
+        <span class="lux-mag-card__cta">
           <span>Book Now</span>
           <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
-        </a>
-      </div>
+        </span>
+      </a>
     </article>
   `;
 }

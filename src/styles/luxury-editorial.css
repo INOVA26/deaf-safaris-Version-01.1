@@ -4588,168 +4588,126 @@ body.about-page-view #page-banner {
 }
 
 /* ============================================================================
-   23. COMPACT FULL-BLEED CINEMATIC LUXURY POSTER CARDS (.lux-poster-card)
+   23. BORDERLESS EDITORIAL MAGAZINE CARDS ON BLACK (.lux-mag-card)
    ============================================================================ */
 
 .fig-packages--dark .fig-pkg-grid {
-  gap: clamp(1.25rem, 2vw, 1.75rem);
+  gap: clamp(2rem, 3vw, 2.75rem) clamp(1.5rem, 2.5vw, 2.25rem);
 }
 
-.fig-pkg-card.lux-poster-card {
-  position: relative;
+.fig-pkg-card.lux-mag-card {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  transform: none !important;
+}
+
+.fig-pkg-card.lux-mag-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.lux-mag-card__link {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  aspect-ratio: 4 / 4.35;
-  min-height: 24.5rem;
-  border-radius: 1rem !important;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.lux-mag-card__media {
+  aspect-ratio: 16 / 10;
+  border-radius: 0.45rem;
   overflow: hidden;
-  background: #141210 !important;
-  border: 1px solid rgb(229 182 84 / 18%) !important;
-  box-shadow: 0 22px 48px rgb(0 0 0 / 52%) !important;
-  transition:
-    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 280ms ease,
-    box-shadow 340ms ease !important;
+  background: #141210;
+  margin-bottom: 1.05rem;
 }
 
-.fig-pkg-card.lux-poster-card:hover {
-  transform: translateY(-6px) !important;
-  border-color: rgb(229 182 84 / 58%) !important;
-  box-shadow: 0 32px 68px rgb(0 0 0 / 72%) !important;
-}
-
-.lux-poster-card__img {
-  position: absolute;
-  inset: 0;
+.lux-mag-card__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 38%;
+  object-position: center 42%;
   display: block;
-  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1), filter 400ms ease;
 }
 
-.lux-poster-card:hover .lux-poster-card__img {
-  transform: scale(1.07);
+.lux-mag-card__link:hover .lux-mag-card__media img {
+  transform: scale(1.05);
+  filter: brightness(1.04);
 }
 
-.lux-poster-card__scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgb(10 8 6 / 38%) 0%,
-    rgb(10 8 6 / 6%) 32%,
-    rgb(10 8 6 / 58%) 62%,
-    rgb(8 6 5 / 94%) 100%
-  );
-  pointer-events: none;
-}
-
-.lux-poster-card__top {
-  position: relative;
-  z-index: 2;
+.lux-mag-card__meta {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem;
-  padding: 1.05rem 1.15rem 0;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
 }
 
-.lux-poster-card__pill {
-  padding: 0.32rem 0.78rem;
-  border-radius: 100px;
-  background: rgb(14 12 10 / 62%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgb(255 255 255 / 18%);
-  color: #ffffff;
+.lux-mag-card__duration {
   font-family: var(--lux-font-sans);
   font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.05em;
-}
-
-.lux-poster-card__price {
-  padding: 0.32rem 0.82rem;
-  border-radius: 100px;
-  background: #e5b654;
-  color: #141210;
-  font-family: var(--lux-font-sans);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  box-shadow: 0 6px 18px rgb(0 0 0 / 30%);
-}
-
-.lux-poster-card__bottom {
-  position: relative;
-  z-index: 2;
-  padding: 1.35rem 1.35rem 1.4rem;
-}
-
-.lux-poster-card__route {
-  margin: 0 0 0.38rem;
-  font-family: var(--lux-font-sans);
-  font-size: 0.67rem;
-  font-weight: 600;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #f3ce7b;
+  color: #e5b654;
 }
 
-.lux-poster-card__bottom h3 {
-  margin: 0 0 0.5rem;
+.lux-mag-card__price {
   font-family: var(--lux-font-serif);
-  font-size: clamp(1.28rem, 1.65vw, 1.48rem);
-  font-weight: 500;
-  line-height: 1.2;
-  color: #ffffff;
-  text-shadow: 0 2px 12px rgb(0 0 0 / 35%);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: #f4d68c;
+  white-space: nowrap;
 }
 
-.lux-poster-card__meta {
+.lux-mag-card__title {
+  margin: 0 0 0.45rem;
+  font-family: var(--lux-font-serif);
+  font-size: clamp(1.2rem, 1.55vw, 1.38rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: #ffffff;
+  transition: color 200ms ease;
+}
+
+.lux-mag-card__link:hover .lux-mag-card__title {
+  color: #f6e4bc;
+}
+
+.lux-mag-card__detail {
   margin: 0 0 1.05rem;
   font-family: var(--lux-font-sans);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 300;
-  line-height: 1.5;
-  color: rgb(255 255 255 / 78%);
+  line-height: 1.62;
+  color: rgb(255 255 255 / 58%);
 }
 
-.lux-poster-card__cta {
+.lux-mag-card__cta {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgb(255 255 255 / 11%);
   display: inline-flex;
   align-items: center;
-  gap: 0.42rem;
-  height: 2.3rem;
-  padding: 0 1.15rem;
-  border-radius: 100px;
-  background: rgb(255 255 255 / 12%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgb(229 182 84 / 45%);
-  color: #ffffff;
+  gap: 0.4rem;
   font-family: var(--lux-font-sans);
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  transition:
-    background-color 220ms ease,
-    border-color 220ms ease,
-    color 220ms ease,
-    gap 220ms ease;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e5b654;
+  transition: gap 220ms ease, color 200ms ease;
 }
 
-.lux-poster-card__cta .material-symbols-rounded {
-  font-size: 0.96rem;
+.lux-mag-card__cta .material-symbols-rounded {
+  font-size: 0.98rem;
 }
 
-.lux-poster-card:hover .lux-poster-card__cta,
-.lux-poster-card__cta:hover {
-  background: #e5b654;
-  border-color: #e5b654;
-  color: #141210;
-  gap: 0.6rem;
+.lux-mag-card__link:hover .lux-mag-card__cta {
+  gap: 0.65rem;
+  color: #ffffff;
 }
