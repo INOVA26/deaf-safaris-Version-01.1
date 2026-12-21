@@ -4160,15 +4160,21 @@ body.about-page-view #page-banner {
        ANIMALS YOU'LL MEET & DARK SPLIT TESTIMONIALS
    ============================================================================ */
 
-/* Warm Linen-Cream Signature "Hakuna Matata" Hospitality Band */
+/* Rich Safari Earth Brown & Champagne Gold "Hakuna Matata" Signature Band */
 .fig-hakuna {
   position: relative;
-  background: linear-gradient(180deg, #faf6f0 0%, #f4ede2 100%) !important;
-  border-block: 1px solid #e7dfd1;
-  padding: clamp(3.5rem, 6.5vw, 5.25rem) clamp(1.25rem, 4vw, 3rem) !important;
+  background:
+    radial-gradient(ellipse 65% 75% at 50% 42%, rgb(156 102 58 / 38%) 0%, transparent 72%),
+    linear-gradient(135deg, #27170f 0%, #4a2c1b 50%, #22140d 100%) !important;
+  border-block: 1px solid rgb(229 182 84 / 24%);
+  padding: clamp(3.75rem, 6.8vw, 5.5rem) clamp(1.25rem, 4vw, 3rem) !important;
+  color: #ffffff;
+  overflow: hidden;
 }
 
 .fig-hakuna__inner {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -4179,31 +4185,36 @@ body.about-page-view #page-banner {
 
 .fig-hakuna__kicker {
   display: inline-block;
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.2rem;
+  padding: 0.28rem 0.95rem;
+  border-radius: 100px;
+  border: 1px solid rgb(229 182 84 / 38%);
+  background: rgb(229 182 84 / 10%);
   font-family: var(--lux-font-sans);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--lux-brown);
+  color: #f4d68c;
 }
 
 .fig-hakuna__inner img {
-  width: min(100%, 19.5rem) !important;
+  width: min(100%, 20rem) !important;
   height: auto;
-  mix-blend-mode: multiply;
-  margin-bottom: 1.35rem;
+  mix-blend-mode: normal;
+  filter: brightness(0) invert(1) drop-shadow(0 8px 24px rgb(0 0 0 / 32%));
+  margin-bottom: 1.45rem;
 }
 
 .fig-hakuna__quote {
-  margin: 0 0 2rem;
-  max-width: 34rem;
+  margin: 0 0 2.15rem;
+  max-width: 35rem;
   font-family: var(--lux-font-serif);
-  font-size: clamp(1.08rem, 1.55vw, 1.3rem);
+  font-size: clamp(1.12rem, 1.6vw, 1.35rem);
   font-style: italic;
   font-weight: 400;
-  line-height: 1.55;
-  color: #2f2822;
+  line-height: 1.58;
+  color: #f8efe2;
 }
 
 .fig-hakuna__pillars {
@@ -4214,35 +4225,36 @@ body.about-page-view #page-banner {
   gap: 1.15rem 0;
   list-style: none;
   margin: 0;
-  padding: 1.35rem 0 0;
-  border-top: 1px solid rgb(108 66 41 / 18%);
-  width: min(100%, 38rem);
+  padding: 1.5rem 0 0;
+  border-top: 1px solid rgb(229 182 84 / 24%);
+  width: min(100%, 40rem);
 }
 
 .fig-hakuna__pillars li {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-inline: clamp(1rem, 2.2vw, 1.85rem);
+  padding-inline: clamp(1.1rem, 2.4vw, 2rem);
 }
 
 .fig-hakuna__pillars li + li {
-  border-left: 1px solid rgb(108 66 41 / 20%);
+  border-left: 1px solid rgb(229 182 84 / 24%);
 }
 
 .fig-hakuna__pillars strong {
   font-family: var(--lux-font-sans);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  color: var(--lux-ink);
+  letter-spacing: 0.02em;
+  color: #ffffff;
 }
 
 .fig-hakuna__pillars span {
-  margin-top: 0.12rem;
+  margin-top: 0.16rem;
   font-family: var(--lux-font-sans);
   font-size: 0.72rem;
   font-weight: 400;
-  color: var(--lux-brown);
+  color: #e5b654;
 }
 
 @media (max-width: 36rem) {
@@ -4344,10 +4356,12 @@ body.about-page-view #page-banner {
 .lux-custom-tour__leopard {
   position: relative;
   z-index: 2;
-  width: min(86%, 25rem);
+  width: min(76%, 22rem);
   height: auto;
   display: block;
-  filter: drop-shadow(0 24px 40px rgb(0 0 0 / 55%));
+  filter: drop-shadow(0 24px 44px rgb(0 0 0 / 62%));
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 16%, #000 100%);
+  mask-image: linear-gradient(to top, transparent 0%, #000 16%, #000 100%);
 }
 
 .lux-custom-tour__body h2 {
