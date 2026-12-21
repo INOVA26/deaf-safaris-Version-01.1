@@ -96,19 +96,11 @@ export function Guides(id = 'guides') {
             <article class="about-page__guide-card" data-amani-profile="${idx % 2 === 1 ? 'alt' : 'default'}">
               <div class="amani-profile__visual">
                 <div class="amani-profile__stamp">${m.bannerRole}</div>
-                ${COMPASS_SVG}
+                ${idx === 0 ? COMPASS_SVG : ''}
                 <div class="amani-profile__card">
                   <div class="amani-profile__card-head">
                     <h3>${m.name}</h3>
                     <p>${m.role}</p>
-                    <div class="amani-profile__badges" aria-hidden="true">
-                      ${m.badges
-                        .map(
-                          (icon, bIdx) =>
-                            `<span class="amani-profile__badge amani-profile__badge--${bIdx}"><span class="material-symbols-rounded">${icon}</span></span>`,
-                        )
-                        .join('')}
-                    </div>
                   </div>
                   <div class="amani-profile__card-scene">
                     <img
