@@ -4254,12 +4254,15 @@ body.about-page-view #page-banner {
   color: #f4d68c;
 }
 
-.fig-hakuna__inner img {
-  width: min(100%, 20rem) !important;
-  height: auto;
-  mix-blend-mode: normal;
-  filter: brightness(0) invert(1) drop-shadow(0 8px 24px rgb(0 0 0 / 32%));
-  margin-bottom: 1.45rem;
+.fig-hakuna__wordmark {
+  margin: 0.15rem 0 1.25rem;
+  font-family: 'Sue Ellen Francisco', var(--lux-font-script), cursive;
+  font-size: clamp(3.75rem, 8.2vw, 6.2rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-shadow: 0 6px 26px rgb(0 0 0 / 34%);
 }
 
 .fig-hakuna__quote {

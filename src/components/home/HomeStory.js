@@ -1,4 +1,3 @@
-import hakunaMatataEmblem from '../../assets/images/figma/hakuna-matata-emblem.png';
 import zebraCutout from '../../assets/images/zebra-cutout.jpg';
 import reasonsBlackSand from '../../assets/images/reasons-black-sand.jpg';
 import readyBeachAerial from '../../assets/images/ready-beach-aerial.jpg';
@@ -76,14 +75,7 @@ export function About() {
     <section class="fig-hakuna" aria-label="Hakuna Matata — Tanzania">
       <div class="lux-container fig-hakuna__inner">
         <span class="fig-hakuna__kicker">Swahili Spirit of Tanzania</span>
-        <img
-          src="${hakunaMatataEmblem}"
-          alt="Hakuna Matata — no worries, enjoy your Tanzania safari journey."
-          width="340"
-          height="208"
-          loading="lazy"
-          decoding="async"
-        />
+        <p class="fig-hakuna__wordmark">Hakuna Matata</p>
         <p class="fig-hakuna__quote">
           “No worries — every trail, game drive, and summit moment is shared directly in your sign
           language.”
