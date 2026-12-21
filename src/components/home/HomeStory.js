@@ -1,6 +1,7 @@
 import zebraCutout from '../../assets/images/zebra-cutout.jpg';
 import reasonsBlackSand from '../../assets/images/reasons-black-sand.jpg';
 import readyBeachAerial from '../../assets/images/ready-beach-aerial.jpg';
+import hakunaRafikiCutout from '../../assets/images/hakuna-rafiki-cutout.png';
 
 const whyItems = [
   {
@@ -73,13 +74,25 @@ export function About() {
     </section>
 
     <section class="fig-hakuna" aria-label="Hakuna Matata — Tanzania">
-      <div class="lux-container fig-hakuna__inner">
-        <span class="fig-hakuna__kicker">Swahili Spirit of Tanzania</span>
-        <p class="fig-hakuna__wordmark">Hakuna Matata</p>
-        <p class="fig-hakuna__quote">
-          “No worries — every trail, game drive, and summit moment is shared directly in your sign
-          language.”
-        </p>
+      <div class="lux-container fig-hakuna__layout">
+        <div class="fig-hakuna__inner">
+          <span class="fig-hakuna__kicker">Swahili Spirit of Tanzania</span>
+          <p class="fig-hakuna__wordmark">Hakuna Matata</p>
+          <p class="fig-hakuna__quote">
+            “No worries — every trail, game drive, and summit moment is shared directly in your sign
+            language.”
+          </p>
+        </div>
+        <div class="fig-hakuna__art" aria-hidden="true">
+          <img
+            src="${hakunaRafikiCutout}"
+            alt=""
+            width="420"
+            height="360"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
       </div>
     </section>
 

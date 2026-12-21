@@ -5247,3 +5247,147 @@ section[tabindex='-1']:focus {
     width: min(52%, 13rem);
   }
 }
+
+/* ============================================================================
+   26. HAKUNA MATATA RAFIKI CUTOUT, CLEAN MIKE AVATAR, REMOVE BEIGE CHAT BUBBLE
+       & SLEEK FLOATING WHATSAPP CONCIERGE PILL
+   ============================================================================ */
+
+.fig-hakuna__layout {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+.fig-hakuna__layout .fig-hakuna__inner {
+  align-items: flex-start;
+  text-align: left;
+  margin-inline: 0;
+  max-width: none;
+}
+
+.fig-hakuna__art {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.fig-hakuna__art img {
+  width: min(100%, 19.5rem);
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 34px rgb(0 0 0 / 45%));
+  user-select: none;
+  pointer-events: none;
+}
+
+@media (max-width: 52rem) {
+  .fig-hakuna__layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .fig-hakuna__layout .fig-hakuna__inner {
+    align-items: center;
+    text-align: center;
+  }
+
+  .fig-hakuna__art img {
+    width: min(76%, 15.5rem);
+  }
+}
+
+/* Crisp circular framing for Mike's cropped portrait */
+.amani-profile__avatar img.amani-profile__avatar-crop {
+  transform: scale(1.06);
+  object-position: center 24%;
+}
+
+/* Remove floating beige signing-hands chat bubble */
+.chat-widget {
+  display: none !important;
+}
+
+/* Sleek, modern luxury floating WhatsApp concierge button */
+.floating-whatsapp {
+  position: fixed !important;
+  right: clamp(1rem, 2.4vw, 1.65rem) !important;
+  bottom: clamp(1rem, 2.4vw, 1.65rem) !important;
+  z-index: 95 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.65rem !important;
+  padding: 0.42rem 1.05rem 0.42rem 0.44rem !important;
+  border-radius: 999px !important;
+  background: rgb(20 18 16 / 88%) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1px solid rgb(229 182 84 / 36%) !important;
+  color: #fbfaf8 !important;
+  text-decoration: none !important;
+  box-shadow:
+    0 12px 32px rgb(0 0 0 / 28%),
+    0 2px 8px rgb(0 0 0 / 16%) !important;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease !important;
+}
+
+.floating-whatsapp:hover,
+.floating-whatsapp:focus-visible {
+  transform: translateY(-3px) !important;
+  background: #141210 !important;
+  border-color: rgb(229 182 84 / 72%) !important;
+  box-shadow:
+    0 18px 38px rgb(0 0 0 / 34%),
+    0 0 0 3px rgb(229 182 84 / 16%) !important;
+  outline: none !important;
+}
+
+.floating-whatsapp__icon {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 2.25rem !important;
+  height: 2.25rem !important;
+  border-radius: 50% !important;
+  background: linear-gradient(135deg, #25d366 0%, #169c49 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgb(37 211 102 / 34%) !important;
+  flex-shrink: 0 !important;
+}
+
+.floating-whatsapp__icon svg {
+  width: 1.18rem !important;
+  height: 1.18rem !important;
+}
+
+.floating-whatsapp__label {
+  font-family: var(--lux-font-sans) !important;
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.04em !important;
+  color: #fbfaf8 !important;
+  white-space: nowrap !important;
+  padding-right: 0.15rem !important;
+}
+
+@media (max-width: 36rem) {
+  .floating-whatsapp {
+    padding: 0.36rem !important;
+    gap: 0 !important;
+  }
+
+  .floating-whatsapp__label {
+    display: none !important;
+  }
+}
