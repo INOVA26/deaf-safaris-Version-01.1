@@ -69,26 +69,14 @@ export function IndividualTour() {
       class="lux-custom-tour"
       aria-labelledby="individual-tour-heading"
     >
-      <div class="lux-container lux-custom-tour__grid">
+      <div class="lux-custom-tour__grid">
         <div class="lux-custom-tour__visual" aria-hidden="true">
-          <svg class="lux-custom-tour__africa" viewBox="0 0 260 280" fill="none">
-            <path
-              d="M95 14h62l34 26 24 14 26 42-18 38-20 22-14 48-24 52-24 10-18-34-12-38-26-14-36-20-16-36 16-48 24-38 22-24Z"
-              fill="url(#africaGoldGrad)"
-            />
-            <defs>
-              <linearGradient id="africaGoldGrad" x1="30" y1="20" x2="230" y2="260" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ffb800" />
-                <stop offset="100%" stop-color="#d97706" />
-              </linearGradient>
-            </defs>
-          </svg>
           <img
             class="lux-custom-tour__leopard"
             src="${leopardCutout}"
             alt=""
-            width="460"
-            height="460"
+            width="520"
+            height="680"
             loading="lazy"
             decoding="async"
           />

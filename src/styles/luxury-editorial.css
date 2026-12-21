@@ -4207,7 +4207,7 @@ body.about-page-view #page-banner {
 }
 
 .fig-hakuna__quote {
-  margin: 0 0 2.15rem;
+  margin: 0;
   max-width: 35rem;
   font-family: var(--lux-font-serif);
   font-size: clamp(1.12rem, 1.6vw, 1.35rem);
@@ -4322,46 +4322,47 @@ body.about-page-view #page-banner {
   color: rgb(255 255 255 / 70%);
 }
 
-/* Create Your Individual Tour (Dark #141414 + Leopard & Africa Map) */
+/* Create Your Individual Tour (Dark #141414 + Full-Bleed Left-Edge Leopard) */
 .lux-custom-tour {
   background: #141414;
   color: #ffffff;
-  padding: clamp(4.25rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3rem);
+  padding: 0;
   overflow: hidden;
 }
 
 .lux-custom-tour__grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  align-items: center;
-  gap: clamp(2.5rem, 5vw, 4.5rem);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: stretch;
+  gap: clamp(2rem, 5vw, 4.5rem);
 }
 
 .lux-custom-tour__visual {
   position: relative;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: clamp(19rem, 34vw, 27rem);
-}
-
-.lux-custom-tour__africa {
-  position: absolute;
-  width: min(76%, 22rem);
-  height: auto;
-  opacity: 0.95;
-  transform: translate(-10%, 4%);
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding-top: clamp(2rem, 4vw, 3.5rem);
 }
 
 .lux-custom-tour__leopard {
   position: relative;
   z-index: 2;
-  width: min(76%, 22rem);
+  width: min(100%, 30rem);
   height: auto;
   display: block;
-  filter: drop-shadow(0 24px 44px rgb(0 0 0 / 62%));
-  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 16%, #000 100%);
-  mask-image: linear-gradient(to top, transparent 0%, #000 16%, #000 100%);
+  margin-left: -2px;
+  object-fit: contain;
+  object-position: left bottom;
+  filter: drop-shadow(12px 16px 36px rgb(0 0 0 / 55%));
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 18%, #000 100%);
+  mask-image: linear-gradient(to top, transparent 0%, #000 18%, #000 100%);
+}
+
+.lux-custom-tour__body {
+  align-self: center;
+  padding: clamp(3.75rem, 6.5vw, 5.5rem) clamp(1.5rem, 5vw, 5rem) clamp(3.75rem, 6.5vw, 5.5rem) 0;
+  max-width: 44rem;
 }
 
 .lux-custom-tour__body h2 {
@@ -4852,4 +4853,89 @@ body.about-page-view #page-banner {
   border-color: #e5b654;
   color: #141210;
   gap: 0.45rem;
+}
+
+/* Our Tours Chevron Carousel */
+.lux-tours-carousel {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.65rem, 1.8vw, 1.35rem);
+}
+
+.lux-tours-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3rem) / 3);
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 0.35rem 0.15rem 0.65rem;
+}
+
+.lux-tours-track::-webkit-scrollbar {
+  display: none;
+}
+
+.lux-tours-track .lux-exp-card {
+  scroll-snap-align: start;
+}
+
+.lux-tours-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 50%;
+  border: 1px solid rgb(229 182 84 / 42%);
+  background: rgb(20 18 16 / 90%);
+  color: #f4d68c;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    opacity 200ms ease;
+}
+
+.lux-tours-nav:hover:not(:disabled) {
+  background: #e5b654;
+  border-color: #e5b654;
+  color: #141210;
+}
+
+.lux-tours-nav:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+@media (max-width: 68rem) {
+  .lux-tours-track {
+    grid-auto-columns: calc((100% - 1.5rem) / 2);
+  }
+}
+
+@media (max-width: 64rem) {
+  .lux-custom-tour__body {
+    padding: 0 clamp(1.5rem, 5vw, 3rem) clamp(3.5rem, 6vw, 4.5rem);
+  }
+}
+
+@media (max-width: 44rem) {
+  .lux-tours-carousel {
+    grid-template-columns: 1fr;
+  }
+
+  .lux-tours-nav {
+    display: none;
+  }
+
+  .lux-tours-track {
+    grid-auto-columns: 86%;
+    gap: 1rem;
+  }
 }

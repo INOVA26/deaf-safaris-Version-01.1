@@ -137,12 +137,7 @@ const includedItems = [
 
 function renderCard(pkg) {
   return `
-    <article
-      class="fig-pkg-card lux-exp-card"
-      data-pkg-category="${pkg.category}"
-      data-pkg-featured="${pkg.featured ? 'true' : 'false'}"
-      ${pkg.featured ? '' : 'hidden'}
-    >
+    <article class="fig-pkg-card lux-exp-card" data-pkg-slide>
       <a class="lux-exp-card__link" href="${pkg.href}">
         <div class="lux-exp-card__media">
           <img
@@ -197,25 +192,27 @@ export function PopularPackages() {
           </h2>
         </header>
 
-        <div class="fig-pkg-tabs" role="tablist" aria-label="Filter safari and mountain packages">
-          <button type="button" class="fig-pkg-tab is-active" role="tab" aria-selected="true" data-pkg-filter="all">
-            All Packages <span>(7)</span>
+        <div class="lux-tours-carousel">
+          <button
+            type="button"
+            class="lux-tours-nav lux-tours-nav--prev"
+            data-tours-prev
+            aria-label="Previous tours"
+          >
+            <span class="material-symbols-rounded" aria-hidden="true">chevron_left</span>
           </button>
-          <button type="button" class="fig-pkg-tab" role="tab" aria-selected="false" data-pkg-filter="safari">
-            Tanzania Safaris <span>(2)</span>
-          </button>
-          <button type="button" class="fig-pkg-tab" role="tab" aria-selected="false" data-pkg-filter="mountain">
-            Kilimanjaro &amp; Meru <span>(5)</span>
-          </button>
-        </div>
 
-        <div class="fig-pkg-grid" data-pkg-grid>
-          ${packages.map(renderCard).join('')}
-        </div>
+          <div class="lux-tours-track" data-tours-track>
+            ${packages.map(renderCard).join('')}
+          </div>
 
-        <div class="fig-pkg-actions">
-          <button type="button" class="lux-btn lux-btn--outline fig-pkg-more" data-pkg-toggle aria-expanded="false">
-            View All 7 Packages
+          <button
+            type="button"
+            class="lux-tours-nav lux-tours-nav--next"
+            data-tours-next
+            aria-label="Next tours"
+          >
+            <span class="material-symbols-rounded" aria-hidden="true">chevron_right</span>
           </button>
         </div>
 
@@ -234,53 +231,42 @@ export function initPopularPackages() {
   const section = document.querySelector('#popular-packages');
   if (!section) return () => {};
 
-  const tabs = [...section.querySelectorAll('[data-pkg-filter]')];
-  const cards = [...section.querySelectorAll('.fig-pkg-card')];
-  const toggleBtn = section.querySelector('[data-pkg-toggle]');
+  const track = section.querySelector('[data-tours-track]');
+  const prevBtn = section.querySelector('[data-tours-prev]');
+  const nextBtn = section.querySelector('[data-tours-next]');
+  if (!track) return () => {};
 
-  let activeFilter = 'all';
-  let expanded = false;
-
-  const sync = () => {
-    tabs.forEach((tab) => {
-      const selected = tab.dataset.pkgFilter === activeFilter;
-      tab.classList.toggle('is-active', selected);
-      tab.setAttribute('aria-selected', String(selected));
-    });
-
-    cards.forEach((card) => {
-      const cat = card.dataset.pkgCategory;
-      const isFeatured = card.dataset.pkgFeatured === 'true';
-      const matchesFilter = activeFilter === 'all' || cat === activeFilter;
-      const shouldShow = matchesFilter && (activeFilter !== 'all' || expanded || isFeatured);
-      card.hidden = !shouldShow;
-    });
-
-    if (toggleBtn) {
-      const showToggle = activeFilter === 'all';
-      toggleBtn.hidden = !showToggle;
-      toggleBtn.setAttribute('aria-expanded', String(expanded));
-      toggleBtn.textContent = expanded ? 'Show Fewer Packages' : 'View All 7 Packages';
-    }
+  const getStep = () => {
+    const card = track.querySelector('.lux-exp-card');
+    if (!card) return 360;
+    const gap = parseFloat(getComputedStyle(track).columnGap || '24') || 24;
+    return card.getBoundingClientRect().width + gap;
   };
 
-  const onTabClick = (event) => {
-    const btn = event.currentTarget;
-    activeFilter = btn.dataset.pkgFilter || 'all';
-    sync();
+  const syncButtons = () => {
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth - 4);
+    if (prevBtn) prevBtn.disabled = track.scrollLeft <= 4;
+    if (nextBtn) nextBtn.disabled = track.scrollLeft >= maxScroll;
   };
 
-  const onToggleClick = () => {
-    expanded = !expanded;
-    sync();
+  const onPrev = () => {
+    track.scrollBy({ left: -getStep(), behavior: 'smooth' });
   };
 
-  tabs.forEach((tab) => tab.addEventListener('click', onTabClick));
-  toggleBtn?.addEventListener('click', onToggleClick);
-  sync();
+  const onNext = () => {
+    track.scrollBy({ left: getStep(), behavior: 'smooth' });
+  };
+
+  prevBtn?.addEventListener('click', onPrev);
+  nextBtn?.addEventListener('click', onNext);
+  track.addEventListener('scroll', syncButtons, { passive: true });
+  window.addEventListener('resize', syncButtons);
+  syncButtons();
 
   return () => {
-    tabs.forEach((tab) => tab.removeEventListener('click', onTabClick));
-    toggleBtn?.removeEventListener('click', onToggleClick);
+    prevBtn?.removeEventListener('click', onPrev);
+    nextBtn?.removeEventListener('click', onNext);
+    track.removeEventListener('scroll', syncButtons);
+    window.removeEventListener('resize', syncButtons);
   };
 }
