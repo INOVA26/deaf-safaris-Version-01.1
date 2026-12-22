@@ -1,4 +1,4 @@
-const RECIPIENT_EMAIL = 'info@deafsafaris.com';
+const RECIPIENT_EMAIL = 'info.deafsafaris@gmail.com';
 const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`;
 
 function buildGmailComposeUrl(subject, body) {
@@ -176,7 +176,7 @@ export function initEmailModal(doc = document) {
     if (mailLink.hasAttribute('data-native-mailto')) return;
 
     const href = mailLink.getAttribute('href') || '';
-    if (!href.toLowerCase().includes('deafsafaris.com')) return;
+    if (!href.toLowerCase().includes(RECIPIENT_EMAIL)) return;
 
     event.preventDefault();
     let parsedSubject = '';

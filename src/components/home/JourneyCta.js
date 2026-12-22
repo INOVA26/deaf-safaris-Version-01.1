@@ -37,9 +37,9 @@ export function JourneyCta() {
                   data-track="journey_whatsapp_click"
                 >+255 693 442 933</a><br />
                 <a
-                  href="mailto:info@deafsafaris.com?subject=Plan%20My%20Tanzania%20Safari"
+                  href="mailto:info.deafsafaris@gmail.com?subject=Plan%20My%20Tanzania%20Safari"
                   data-track="journey_email_click"
-                >info@deafsafaris.com</a>
+                >info.deafsafaris@gmail.com</a>
               </dd>
             </div>
           </dl>

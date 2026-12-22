@@ -70,7 +70,7 @@ export function Footer() {
               </li>
               <li>
                 <span class="material-symbols-rounded" aria-hidden="true">mail</span>
-                <a href="mailto:info@deafsafaris.com">info@deafsafaris.com</a>
+                <a href="mailto:info.deafsafaris@gmail.com">info.deafsafaris@gmail.com</a>
               </li>
               <li>
                 <span class="material-symbols-rounded" aria-hidden="true">call</span>
@@ -128,7 +128,7 @@ export function initFooter() {
     }
 
     try {
-      const res = await fetch('https://formsubmit.co/ajax/info@deafsafaris.com', {
+      const res = await fetch('https://formsubmit.co/ajax/info.deafsafaris@gmail.com', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -149,7 +149,7 @@ export function initFooter() {
         `Please send me Deaf Safaris travel updates at ${email}.`,
       );
       window.open(
-        `https://mail.google.com/mail/?view=cm&fs=1&to=info@deafsafaris.com&su=Travel%20updates&body=${body}`,
+        `https://mail.google.com/mail/?view=cm&fs=1&to=info.deafsafaris@gmail.com&su=Travel%20updates&body=${body}`,
         '_blank',
         'noopener,noreferrer',
       );
