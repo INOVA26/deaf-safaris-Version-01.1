@@ -5739,9 +5739,10 @@ body.lux-modal-open {
   color: #d49b2a;
 }
 
-.lux-star-picker__btn .material-symbols-rounded {
-  font-size: 1.55rem;
-  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+.lux-star-picker__btn svg {
+  width: 1.55rem;
+  height: 1.55rem;
+  display: block;
 }
 
 .lux-star-picker__btn:hover {
