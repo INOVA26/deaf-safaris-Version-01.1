@@ -121,8 +121,7 @@ export function Testimonials() {
             class="lux-testimonials__write-btn"
             data-review-modal-open
           >
-            <span class="material-symbols-rounded" aria-hidden="true">rate_review</span>
-            <span>Write a Review</span>
+            Write a Review
           </button>
         </div>
       </div>
@@ -235,7 +234,6 @@ export function Testimonials() {
 
             <div class="lux-email-modal__actions">
               <button class="lux-email-modal__submit" type="submit" data-quick-review-submit>
-                <span class="material-symbols-rounded" aria-hidden="true">send</span>
                 <span data-quick-review-submit-label>Submit Review</span>
               </button>
             </div>

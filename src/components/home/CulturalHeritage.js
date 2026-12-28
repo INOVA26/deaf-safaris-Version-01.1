@@ -232,8 +232,7 @@ export function CulturalHeritage() {
                     class="lux-dt-card__btn"
                     data-daytrip-open="${trip.id}"
                   >
-                    <span>Explore Details</span>
-                    <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+                    Explore Details
                   </button>
                 </div>
               </div>

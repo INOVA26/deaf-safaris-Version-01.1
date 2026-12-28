@@ -40,7 +40,6 @@ export function EmailModal() {
           <p class="lux-email-modal__to">
             To: <strong>${RECIPIENT_EMAIL}</strong>
             <button class="lux-email-modal__copy" type="button" data-email-copy>
-              <span class="material-symbols-rounded" aria-hidden="true">content_copy</span>
               <span data-email-copy-label>Copy email</span>
             </button>
           </p>
@@ -99,7 +98,6 @@ export function EmailModal() {
 
           <div class="lux-email-modal__actions">
             <button class="lux-email-modal__submit" type="submit" data-email-submit>
-              <span class="material-symbols-rounded" aria-hidden="true">send</span>
               <span data-email-submit-label>Send Email to Ernest</span>
             </button>
             <a
@@ -109,8 +107,7 @@ export function EmailModal() {
               rel="noopener noreferrer"
               data-email-gmail
             >
-              <span class="material-symbols-rounded" aria-hidden="true">mail</span>
-              <span>Open in Gmail</span>
+              Open in Gmail
             </a>
           </div>
         </form>

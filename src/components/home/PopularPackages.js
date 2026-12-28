@@ -166,10 +166,7 @@ function renderCard(pkg) {
 
           <div class="lux-exp-card__foot">
             <span class="lux-exp-card__note">${pkg.rateNote}</span>
-            <span class="lux-exp-card__btn">
-              <span>Book</span>
-              <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
-            </span>
+            <span class="lux-exp-card__btn">Book</span>
           </div>
         </div>
       </a>
