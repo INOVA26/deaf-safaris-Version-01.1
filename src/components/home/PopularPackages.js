@@ -156,12 +156,7 @@ function renderCard(pkg) {
           <h3 class="lux-exp-card__title">${pkg.title}</h3>
 
           <ul class="lux-exp-card__perks" role="list">
-            ${pkg.perks
-              .map(
-                (perk) =>
-                  `<li><span class="material-symbols-rounded" aria-hidden="true">${perk.icon}</span><span>${perk.label}</span></li>`,
-              )
-              .join('')}
+            ${pkg.perks.map((perk) => `<li>${perk.label}</li>`).join('')}
           </ul>
 
           <div class="lux-exp-card__foot">

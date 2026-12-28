@@ -1,7 +1,10 @@
 import zebraCutout from '../../assets/images/zebra-cutout.jpg';
-import reasonsBlackSand from '../../assets/images/reasons-black-sand.jpg';
 import readyBeachAerial from '../../assets/images/ready-beach-aerial.jpg';
 import hakunaRafikiCutout from '../../assets/images/hakuna-rafiki-cutout.png';
+import reasonSigningImg from '../../assets/images/hero/hero-real-safari-signing.jpg';
+import reasonSerengetiImg from '../../assets/images/destinations/serengeti-1.jpg';
+import reasonKiliImg from '../../assets/images/hero/hero-real-kili-team.jpg';
+import reasonCultureImg from '../../assets/images/destinations/culture-1.jpg';
 
 const whyItems = [
   {
@@ -28,29 +31,36 @@ const whyItems = [
 
 const safariReasons = [
   {
-    title: 'Experience',
-    copy: 'Go beyond the main streets to experience Tanzania’s wildlife, mountains, and living cultures directly in ASL, BSL, TSL, or International Sign.',
-    svg: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8l24 32M36 8L12 40"/><ellipse cx="24" cy="24" rx="8.5" ry="13" fill="#141210"/><path d="M24 11v26M16 20h16M16 28h16M19 15l10 18M29 15L19 33"/></svg>`,
+    num: '01',
+    tag: 'Barrier-Free Guiding',
+    title: 'Wildlife Shared in Your Sign Language',
+    copy: 'Every lion track, bird call, and savannah story is guided directly in ASL, BSL, TSL, or International Sign — never filtered through an interpreter.',
+    image: reasonSigningImg,
+    alt: 'Deaf Safaris guide and travellers signing together across the Tanzanian savannah.',
   },
   {
-    title: 'Escape',
-    copy: 'Leave the bustle of big cities behind and step closer to untouched savannahs, volcanic craters, and alpine trails.',
-    svg: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 41c1.5-5 1.8-12 1-19m8 19c-1.5-5-1.8-12-1-19"/><path d="M14 41h20"/><path d="M20 22c-5-1-8-4-7-8 1-3 4-4 7-4 1-3 7-3 8 0 3 0 6 1 7 4 1 4-2 7-7 8"/><path d="M24 16v8m-3-5l3 3 3-3"/></svg>`,
+    num: '02',
+    tag: 'Iconic National Parks',
+    title: 'Witness Africa’s Greatest Theatre',
+    copy: 'Explore the endless plains of Serengeti, Ngorongoro’s volcanic crater floor, and Tarangire’s ancient baobabs at an unhurried, visual pace.',
+    image: reasonSerengetiImg,
+    alt: 'Golden savannah wildlife plains in Serengeti National Park, Tanzania.',
   },
   {
-    title: 'See',
-    copy: 'Witness the Big Five, elephant herds, and Great Migration up close through unhurried, deeply visual storytelling.',
-    svg: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14c-3-2-6 1-5 5-3 3-2 9 1 12 1 5 6 9 14 9s13-4 14-9c3-3 4-9 1-12 1-4-2-7-5-5-3-4-17-4-20 0z"/><path d="M18 22h2m8 0h2"/><path d="M21 28l3 2 3-2m-3 2v4m-4-1c2 2 6 2 8 0"/></svg>`,
+    num: '03',
+    tag: 'Roof of Africa · 5,895 m',
+    title: 'Summit Kilimanjaro Safely Together',
+    copy: 'Trek to Uhuru Peak with WFR-certified mountain leaders, twice-daily oxygen checks, and clear visual briefings from trailhead to summit.',
+    image: reasonKiliImg,
+    alt: 'Deaf Safaris climbers celebrating together on Mount Kilimanjaro.',
   },
   {
-    title: 'Stay',
-    copy: 'Rest in hand-picked safari lodges, luxury tented camps, and Arusha hotels chosen for warmth, comfort, and attentive care.',
-    svg: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 39l10-25 10 25"/><path d="M8 39h32"/><path d="M19 39l5-12 5 12"/><path d="M24 14V9m-3 2h6"/></svg>`,
-  },
-  {
-    title: 'Travel',
-    copy: 'Explore with our own Deaf-led Tanzanian guides, private 4×4 Land Cruisers, and WFR-certified Kilimanjaro specialists.',
-    svg: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9h10l6 6 5 3-3 7-4 4-3 10-5 2-4-8-2-6-6-2-2-6 4-7 4-3z"/><path d="M35 31c1 2 1 5-1 6"/></svg>`,
+    num: '04',
+    tag: 'Culture & Comfort',
+    title: 'Living Heritage & Hand-Picked Lodges',
+    copy: 'Meet Deaf artisans at Shanga in Arusha, share warm portraits with Maasai hosts, and rest in carefully vetted safari lodges and camps.',
+    image: reasonCultureImg,
+    alt: 'Handmade beadwork and cultural connection at Shanga in Arusha, Tanzania.',
   },
 ];
 
@@ -160,29 +170,43 @@ export function WhyDeafSafaris() {
 
 export function ReasonsAndReady() {
   return `
-    <section class="lux-reasons" id="reasons-to-safari" aria-labelledby="reasons-safari-heading">
-      <img class="lux-reasons__bg" src="${reasonsBlackSand}" alt="" aria-hidden="true" width="1600" height="1067" loading="lazy" decoding="async" />
+    <section class="lux-reasons lux-reasons--editorial" id="reasons-to-safari" aria-labelledby="reasons-safari-heading">
       <div class="lux-container lux-reasons__inner">
         <header class="lux-reasons__head">
+          <p class="lux-reasons__eyebrow">Why Travel With Deaf Safaris</p>
           <h2 id="reasons-safari-heading">Reasons to Go on Safari</h2>
-          <div class="lux-reasons__dots" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </div>
+          <p class="lux-reasons__sub">
+            Four moments that turn a trip to Tanzania into a deeply personal, barrier-free journey you will carry for life.
+          </p>
         </header>
 
-        <ul class="lux-reasons__grid" role="list">
+        <div class="lux-reasons-bento">
           ${safariReasons
             .map(
               (item) => `
-            <li class="lux-reasons__card">
-              <span class="lux-reasons__icon" aria-hidden="true">${item.svg}</span>
-              <h3>${item.title}</h3>
-              <p>${item.copy}</p>
-            </li>
+            <article class="lux-reason-tile">
+              <img
+                src="${item.image}"
+                alt="${item.alt}"
+                width="800"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="lux-reason-tile__scrim" aria-hidden="true"></div>
+              <div class="lux-reason-tile__content">
+                <div class="lux-reason-tile__meta">
+                  <span class="lux-reason-tile__num">${item.num}</span>
+                  <span class="lux-reason-tile__tag">${item.tag}</span>
+                </div>
+                <h3>${item.title}</h3>
+                <p>${item.copy}</p>
+              </div>
+            </article>
           `,
             )
             .join('')}
-        </ul>
+        </div>
       </div>
     </section>
 

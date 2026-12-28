@@ -5882,3 +5882,203 @@ body.lux-modal-open {
   color: #ffffff !important;
   transform: translateY(-2px) !important;
 }
+
+/* ============================================================================
+   29. REFINED EDITORIAL TOUR CARD METADATA (NO CLUNKY ICONS) &
+       PINTEREST-INSPIRED VISUAL "REASONS TO GO ON SAFARI" GALLERY
+   ============================================================================ */
+
+/* Clean, refined typographic metadata on Our Tours cards */
+.lux-exp-card__kicker {
+  margin: 0 0 0.45rem !important;
+  font-family: var(--lux-font-sans) !important;
+  font-size: 0.66rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: #d4b170 !important;
+  line-height: 1.4 !important;
+}
+
+.lux-exp-card__title {
+  margin: 0 0 0.85rem !important;
+  font-family: var(--lux-font-serif) !important;
+  font-size: clamp(1.22rem, 1.65vw, 1.42rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.24 !important;
+  color: #fbfaf8 !important;
+}
+
+.lux-exp-card__perks {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 0.35rem 0.5rem !important;
+  margin: 0 0 1.25rem !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+.lux-exp-card__perks li {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  font-family: var(--lux-font-sans) !important;
+  font-size: 0.76rem !important;
+  font-weight: 400 !important;
+  color: rgb(251 250 248 / 68%) !important;
+  line-height: 1.4 !important;
+}
+
+.lux-exp-card__perks li + li::before {
+  content: '' !important;
+  width: 3px !important;
+  height: 3px !important;
+  border-radius: 50% !important;
+  background: rgb(212 177 112 / 65%) !important;
+  flex-shrink: 0 !important;
+}
+
+/* Editorial Photo Gallery: Reasons to Go on Safari (#reasons-to-safari) */
+.lux-reasons--editorial {
+  background: #0f0d0b !important;
+  padding-block: clamp(4.5rem, 8vw, 6.75rem) !important;
+  color: #fbfaf8 !important;
+}
+
+.lux-reasons--editorial .lux-reasons__head {
+  text-align: center !important;
+  max-width: 40rem !important;
+  margin: 0 auto clamp(2.5rem, 5vw, 3.75rem) !important;
+}
+
+.lux-reasons__eyebrow {
+  margin: 0 0 0.6rem !important;
+  font-family: var(--lux-font-sans) !important;
+  font-size: 0.7rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.2em !important;
+  text-transform: uppercase !important;
+  color: #d8ae6a !important;
+}
+
+.lux-reasons--editorial .lux-reasons__head h2 {
+  margin: 0 0 0.85rem !important;
+  font-family: var(--lux-font-serif) !important;
+  font-size: clamp(2rem, 3.8vw, 3rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.12 !important;
+  color: #ffffff !important;
+}
+
+.lux-reasons__sub {
+  margin: 0 !important;
+  font-family: var(--lux-font-sans) !important;
+  font-size: 0.94rem !important;
+  font-weight: 300 !important;
+  line-height: 1.7 !important;
+  color: rgb(251 250 248 / 72%) !important;
+}
+
+.lux-reasons-bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.15rem, 2.2vw, 1.75rem);
+}
+
+.lux-reason-tile {
+  position: relative;
+  min-height: clamp(20rem, 28vw, 25.5rem);
+  border-radius: 1rem;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  background: #1a1714;
+  border: 1px solid rgb(255 255 255 / 10%);
+  box-shadow: 0 22px 50px rgb(0 0 0 / 36%);
+}
+
+.lux-reason-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 35% !important;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lux-reason-tile:hover img {
+  transform: scale(1.05);
+}
+
+.lux-reason-tile__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(12 10 8 / 8%) 0%,
+    rgb(12 10 8 / 38%) 48%,
+    rgb(12 10 8 / 90%) 100%
+  );
+  z-index: 1;
+}
+
+.lux-reason-tile__content {
+  position: relative;
+  z-index: 2;
+  padding: clamp(1.4rem, 2.8vw, 2.15rem);
+  width: 100%;
+}
+
+.lux-reason-tile__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.65rem;
+}
+
+.lux-reason-tile__num {
+  font-family: var(--lux-font-serif);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #e5b654;
+}
+
+.lux-reason-tile__tag {
+  font-family: var(--lux-font-sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(251 250 248 / 78%);
+}
+
+.lux-reason-tile__content h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--lux-font-serif);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.lux-reason-tile__content p {
+  margin: 0;
+  max-width: 34ch;
+  font-family: var(--lux-font-sans);
+  font-size: 0.86rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgb(251 250 248 / 82%);
+}
+
+@media (max-width: 50rem) {
+  .lux-reasons-bento {
+    grid-template-columns: 1fr;
+  }
+
+  .lux-reason-tile {
+    min-height: 19rem;
+  }
+}
