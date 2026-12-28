@@ -6082,3 +6082,463 @@ body.lux-modal-open {
     min-height: 19rem;
   }
 }
+
+/* ============================================================================
+   30. LUXURY EXPEDITION BOOKING & CONCIERGE PAGE (#booking-request.lux-book-page)
+   ============================================================================ */
+
+#booking-request.lux-book-page {
+  background: var(--lux-ivory) !important;
+  padding: clamp(3.5rem, 6vw, 5.25rem) 0 0 !important;
+}
+
+.lux-book-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2.25rem, 4.8vw, 4.5rem);
+  align-items: start;
+  padding-bottom: clamp(4rem, 6.5vw, 5.75rem);
+}
+
+.lux-book-dossier__script {
+  margin: 0 0 0.4rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lux-brown);
+}
+
+.lux-book-dossier__title {
+  margin: 0 0 1rem !important;
+  font-family: var(--lux-font-serif) !important;
+  font-size: clamp(2rem, 3.4vw, 2.85rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.12 !important;
+  color: var(--lux-ink) !important;
+}
+
+.lux-book-dossier__lead {
+  margin: 0 0 1.75rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.78;
+  color: var(--lux-muted);
+}
+
+.lux-book-dossier__photo {
+  margin: 0 0 1.85rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #161310;
+  box-shadow: 0 22px 48px rgb(24 20 16 / 14%);
+}
+
+.lux-book-dossier__photo img {
+  width: 100% !important;
+  height: clamp(13.5rem, 20vw, 17rem) !important;
+  object-fit: cover !important;
+  object-position: center 35% !important;
+  display: block;
+}
+
+.lux-book-dossier__photo figcaption {
+  padding: 0.85rem 1.15rem;
+  background: #141210;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.lux-book-dossier__photo figcaption strong {
+  font-family: var(--lux-font-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.lux-book-dossier__photo figcaption span {
+  font-family: var(--lux-font-sans);
+  font-size: 0.74rem;
+  color: #e5b654;
+  letter-spacing: 0.04em;
+}
+
+.lux-book-assurances {
+  list-style: none;
+  margin: 0 0 1.85rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.lux-book-assurances li {
+  display: grid;
+  grid-template-columns: 2.1rem minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+  padding-top: 1.05rem;
+  border-top: 1px solid #e6ddd0;
+}
+
+.lux-book-assurances li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.lux-book-assurances__num {
+  font-family: var(--lux-font-serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--lux-brown);
+  line-height: 1.3;
+}
+
+.lux-book-assurances strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--lux-ink);
+}
+
+.lux-book-assurances p {
+  margin: 0;
+  font-family: var(--lux-font-sans);
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--lux-muted);
+}
+
+.lux-book-direct {
+  padding: 1.15rem 1.3rem;
+  border-radius: 0.85rem;
+  background: #f3ede3;
+  border: 1px solid #e3d7c5;
+}
+
+.lux-book-direct__label {
+  margin: 0 0 0.5rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lux-brown);
+}
+
+.lux-book-direct__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.25rem;
+}
+
+.lux-book-direct__links a {
+  font-family: var(--lux-font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--lux-ink);
+  text-decoration: underline;
+  text-decoration-color: rgb(108 66 41 / 38%);
+  text-underline-offset: 4px;
+}
+
+.lux-book-direct__links a:hover {
+  color: var(--lux-brown);
+}
+
+/* Elevated Concierge Form Card */
+#booking-request .lux-book-form-card {
+  background: #ffffff !important;
+  border: 1px solid #e5dccf !important;
+  border-radius: 1.15rem !important;
+  padding: clamp(1.65rem, 3.2vw, 2.5rem) !important;
+  box-shadow: 0 24px 60px rgb(24 20 16 / 8%) !important;
+}
+
+#booking-request .booking-group__label {
+  font-family: var(--lux-font-serif) !important;
+  font-size: 1.12rem !important;
+  font-weight: 600 !important;
+  color: var(--lux-ink) !important;
+  border-bottom: 1px solid #efe7db !important;
+  padding-bottom: 0.55rem !important;
+  margin-bottom: 1.1rem !important;
+}
+
+#booking-request .booking-group__num {
+  color: var(--lux-brown) !important;
+  font-style: italic !important;
+}
+
+#booking-request .booking-field input,
+#booking-request .booking-field select,
+#booking-request .booking-field textarea {
+  border-radius: 0.6rem !important;
+  border: 1px solid #d9cfc2 !important;
+  background: #fbfaf8 !important;
+  font-family: var(--lux-font-sans) !important;
+  font-size: 0.9rem !important;
+  padding: 0.72rem 0.9rem !important;
+}
+
+#booking-request .booking-field input:focus,
+#booking-request .booking-field select:focus,
+#booking-request .booking-field textarea:focus {
+  background: #ffffff !important;
+  border-color: var(--lux-brown) !important;
+  box-shadow: 0 0 0 3px rgb(108 66 41 / 12%) !important;
+  outline: none !important;
+}
+
+.lux-book-checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 0.9rem;
+  margin-top: 0.45rem;
+}
+
+.lux-book-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #3f362d;
+  cursor: pointer;
+}
+
+.lux-book-check input {
+  margin-top: 0.2rem;
+  accent-color: var(--lux-brown);
+}
+
+.lux-book-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.85rem !important;
+  align-items: center !important;
+}
+
+.lux-book-email-btn {
+  padding: 0.82rem 1.45rem !important;
+  border-radius: 999px !important;
+  border: 1px solid rgb(108 66 41 / 38%) !important;
+  background: transparent !important;
+  color: #6c4229 !important;
+  font-family: var(--lux-font-sans) !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+  cursor: pointer !important;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease !important;
+}
+
+.lux-book-email-btn:hover:not(:disabled) {
+  background: #f4eee4 !important;
+  border-color: #6c4229 !important;
+  color: #53311d !important;
+}
+
+/* Dark Full-Width Kilimanjaro & Safari Support Band */
+.lux-book-support {
+  background: #110f0d;
+  color: #fbfaf8;
+  padding-block: clamp(4.25rem, 7vw, 6rem);
+}
+
+.lux-book-support__head {
+  text-align: center;
+  max-width: 42rem;
+  margin: 0 auto clamp(2.5rem, 4.5vw, 3.5rem);
+}
+
+.lux-book-support__eyebrow {
+  margin: 0 0 0.5rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e5b654;
+}
+
+.lux-book-support__head h3 {
+  margin: 0 0 0.75rem !important;
+  font-family: var(--lux-font-serif) !important;
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem) !important;
+  font-weight: 500 !important;
+  color: #ffffff !important;
+}
+
+.lux-book-support__head p:last-child {
+  margin: 0;
+  font-family: var(--lux-font-sans);
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.72;
+  color: rgb(251 250 248 / 74%);
+}
+
+.lux-book-support__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.15rem, 2.2vw, 1.75rem);
+}
+
+.lux-book-support__card {
+  padding: clamp(1.5rem, 2.8vw, 2.1rem);
+  border-radius: 1rem;
+  background: #1a1714;
+  border: 1px solid rgb(229 182 84 / 16%);
+}
+
+.lux-book-support__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.7rem;
+}
+
+.lux-book-support__num {
+  font-family: var(--lux-font-serif);
+  font-size: 1rem;
+  font-style: italic;
+  color: #e5b654;
+}
+
+.lux-book-support__kicker {
+  font-family: var(--lux-font-sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(251 250 248 / 62%);
+}
+
+.lux-book-support__card h4 {
+  margin: 0 0 0.6rem;
+  font-family: var(--lux-font-serif);
+  font-size: 1.28rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.lux-book-support__card p {
+  margin: 0;
+  font-family: var(--lux-font-sans);
+  font-size: 0.86rem;
+  font-weight: 300;
+  line-height: 1.72;
+  color: rgb(251 250 248 / 76%);
+}
+
+/* Official Rates Summary Band */
+.lux-book-rates {
+  background: #f5efe6;
+  padding-block: clamp(3.75rem, 6vw, 5.25rem);
+}
+
+.lux-book-rates__head {
+  text-align: center;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.lux-book-rates__eyebrow {
+  margin: 0 0 0.45rem;
+  font-family: var(--lux-font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lux-brown);
+}
+
+.lux-book-rates__head h3 {
+  margin: 0 !important;
+  font-family: var(--lux-font-serif) !important;
+  font-size: clamp(1.75rem, 3vw, 2.35rem) !important;
+  font-weight: 500 !important;
+  color: var(--lux-ink) !important;
+}
+
+.lux-book-rates__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.lux-book-rates__col {
+  background: #ffffff;
+  border: 1px solid #e4d9c9;
+  border-radius: 1rem;
+  padding: clamp(1.5rem, 2.8vw, 2.15rem);
+}
+
+.lux-book-rates__col h4 {
+  margin: 0 0 1.1rem;
+  font-family: var(--lux-font-serif);
+  font-size: 1.28rem;
+  font-weight: 600;
+  color: var(--lux-ink);
+}
+
+.lux-book-rates__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lux-book-rates__list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.72rem 0;
+  border-top: 1px solid #efe7db;
+  font-family: var(--lux-font-sans);
+  font-size: 0.85rem;
+  color: #3f362d;
+}
+
+.lux-book-rates__list li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.lux-book-rates__list strong {
+  color: var(--lux-brown);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lux-book-rates__note {
+  margin: 1.1rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid #efe7db;
+  font-family: var(--lux-font-sans);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--lux-muted);
+}
+
+@media (max-width: 60rem) {
+  .lux-book-split,
+  .lux-book-support__grid,
+  .lux-book-rates__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 36rem) {
+  .lux-book-checks {
+    grid-template-columns: 1fr;
+  }
+}
