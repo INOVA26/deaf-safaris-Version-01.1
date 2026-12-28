@@ -128,20 +128,23 @@ export function initFooter() {
     }
 
     try {
-      const res = await fetch('https://formsubmit.co/ajax/info.deafsafaris@gmail.com', {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
+          access_key: '01d3b84b-b493-4e3a-a138-80a8f2a61ff1',
+          from_name: 'Deaf Safaris Website',
           email,
-          _replyto: email,
-          _subject: '[Deaf Safaris Website] Newsletter Subscription',
+          replyto: email,
+          subject: '[Deaf Safaris Website] Newsletter Subscription',
           message: `Please send Deaf Safaris travel updates to ${email}.`,
         }),
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok || !result.success) throw new Error(result.message || `HTTP ${res.status}`);
       form.reset();
       if (button) button.textContent = 'Subscribed!';
     } catch {

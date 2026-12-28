@@ -1,5 +1,6 @@
 const RECIPIENT_EMAIL = 'info.deafsafaris@gmail.com';
-const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`;
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+const WEB3FORMS_ACCESS_KEY = '01d3b84b-b493-4e3a-a138-80a8f2a61ff1';
 
 function buildGmailComposeUrl(subject, body) {
   const params = new URLSearchParams({
@@ -224,24 +225,26 @@ export function initEmailModal(doc = document) {
     statusEl.hidden = true;
 
     try {
-      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          from_name: 'Deaf Safaris Website',
           name,
           email,
-          _replyto: email,
-          _subject: `[Deaf Safaris Website] ${subject}`,
+          replyto: email,
+          subject: `[Deaf Safaris Website] ${subject}`,
           message,
-          _template: 'table',
         }),
       });
 
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || `HTTP ${response.status}`);
       }
 
       statusEl.textContent = `Message sent directly to Ernest (${RECIPIENT_EMAIL})! We will reply to ${email} shortly.`;
